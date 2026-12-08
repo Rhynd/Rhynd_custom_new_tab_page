@@ -1,9 +1,10 @@
-import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS } from './settings.js';
+import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS, ACCENT_MODES } from './settings.js';
 import { setCustomBackground, resetBackground, hasCustomBackground, onBackgroundChanged } from './backgroundManager.js';
 
 const SELECT_OPTIONS = {
     searchEngine: SEARCH_ENGINES,
-    aiAssistant: AI_ASSISTANTS
+    aiAssistant: AI_ASSISTANTS,
+    accentMode: ACCENT_MODES
 };
 
 function getControls(dialog) {
@@ -28,6 +29,9 @@ function syncControls(dialog) {
             if (output) output.value = formatRangeValue(control);
         }
     }
+    // The colour picker only applies to a custom accent colour.
+    const accentColorRow = dialog.querySelector('#accent-color-row');
+    if (accentColorRow) accentColorRow.hidden = settings.accentMode !== 'custom';
 }
 
 /** Names the chosen engine in the suggestions setting, and says if the browser hasn't allowed its suggestions. */
@@ -66,8 +70,8 @@ function bindControls(dialog) {
             }
         }
 
-        if (control.type === 'range') {
-            // Preview while dragging, save once released.
+        if (control.type === 'range' || control.type === 'color') {
+            // Preview while dragging (or picking a colour), save once released.
             control.addEventListener('input', () => {
                 const output = control.parentElement.querySelector('output');
                 if (output) output.value = formatRangeValue(control);
