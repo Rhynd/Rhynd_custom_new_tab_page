@@ -74,6 +74,14 @@ function init() {
         }
     });
 
+    // The Gemini button is a div with role="button", so it needs its own keyboard activation.
+    elements.geminiButton.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            performSearch('https://gemini.google.com/', event.ctrlKey || event.metaKey);
+        }
+    });
+
     document.addEventListener('mousedown', (event) => {
         if (!elements.searchContainer.contains(event.target)) {
             clearSuggestions();
