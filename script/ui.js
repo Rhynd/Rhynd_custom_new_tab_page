@@ -11,6 +11,46 @@ export const elements = {
     get searchContainer() { return document.querySelector('.search-container'); }
 };
 
+// --- Screen reader support ---
+// The selected row is changed in several places (keyboard, mouse, deletions), so its ARIA state is kept in sync
+// here by watching the list, instead of in each of those places.
+let optionIdCounter = 0;
+
+function syncListAccessibility() {
+    let selected = null;
+    for (const item of elements.matchesList.querySelectorAll('[role="option"]')) {
+        const isSelected = item.classList.contains('selected');
+        item.setAttribute('aria-selected', String(isSelected));
+        if (item.classList.contains('suggestion-group')) {
+            item.setAttribute('aria-expanded', String(item.classList.contains('expanded')));
+        }
+        if (isSelected) selected = item;
+    }
+    if (selected) {
+        selected.id ||= `suggestion-option-${++optionIdCounter}`;
+        elements.searchInput.setAttribute('aria-activedescendant', selected.id);
+    } else {
+        elements.searchInput.removeAttribute('aria-activedescendant');
+    }
+}
+
+/** Starts keeping the suggestion list's ARIA state (selected row, expanded groups) up to date. */
+export function initListAccessibility() {
+    // Only class changes and added/removed rows matter; the ARIA attributes set above don't retrigger it.
+    new MutationObserver(syncListAccessibility).observe(elements.matchesList, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['class']
+    });
+}
+
+/** Tells screen readers how many suggestions are shown (the list itself isn't announced when it opens). */
+function announce(message) {
+    const announcer = document.getElementById('search-announcer');
+    if (announcer && announcer.textContent !== message) announcer.textContent = message;
+}
+
 export function clearSuggestions() {
     // Cancel pending requests so a late response can't reopen the list.
     state.abortController.abort();
@@ -21,6 +61,7 @@ export function clearSuggestions() {
     elements.matchesList.innerHTML = '';
     elements.searchInput.setAttribute('aria-expanded', 'false');
     state.expandedGroups.clear();
+    announce('');
 }
 
 export function displaySuggestions(suggestions, isInitial = false) {
@@ -90,6 +131,9 @@ export function displaySuggestions(suggestions, isInitial = false) {
                 state.expandedGroups.delete(key);
             }
         }
+
+        const count = suggestions.length;
+        announce(`${count} ${count === 1 ? 'suggestion' : 'suggestions'}, use the up and down arrow keys to choose`);
     } else {
         clearSuggestions();
     }
@@ -200,14 +244,17 @@ export function createSuggestionItem(suggestion) {
     if (suggestion.isGroup) {
         const arrow = document.createElement('div');
         arrow.className = 'suggestion-arrow';
-        arrow.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>`;
+        arrow.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>`;
         rightContainer.appendChild(arrow);
     }
 
     if (suggestion.type === 'history' && !suggestion.isGroup) {
         const deleteButton = document.createElement('button');
         deleteButton.className = 'suggestion-delete-button';
-        deleteButton.title = `Remove this history item`;
+        deleteButton.type = 'button';
+        deleteButton.title = 'Remove this history item';
+        deleteButton.setAttribute('aria-label', 'Remove this history item');
+        deleteButton.tabIndex = -1; // From the keyboard, the Delete key removes the selected row.
         deleteButton.addEventListener('mousedown', (e) => {
             e.preventDefault();
             if (e.button !== 0) return; // Only the left button deletes.

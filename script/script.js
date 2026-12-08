@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { elements, clearSuggestions } from './ui.js';
+import { elements, clearSuggestions, initListAccessibility } from './ui.js';
 import { fetchSuggestions, showInitialSuggestions } from './api.js';
 import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
@@ -148,6 +148,7 @@ async function init() {
         }
     });
 
+    initListAccessibility();
     initQuickLinks();
     initRecentlyClosed();
     initHistoryUndo();
