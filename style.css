@@ -468,6 +468,12 @@ body {
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
 }
 
+/* Highlighted on hover like the other panels. The backdrop counts as part of the dialog, so this checks the
+   content (which fills the dialog) rather than the dialog itself. */
+.panel-dialog:has(> .dialog-content:hover) {
+    border-color: var(--primary-accent);
+}
+
 .panel-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.45);
 }
