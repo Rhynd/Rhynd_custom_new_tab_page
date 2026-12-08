@@ -1,5 +1,6 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
+import { deleteDomainHistory } from './history.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
@@ -213,12 +214,24 @@ export async function handleDeleteSuggestion(suggestion, element) {
     selectNextItemAfterDeletion(deletedIndex);
 
     if (parentGroupElement && sublist && sublist.classList.contains('suggestion-sublist')) {
+        // Keep the group's data in sync so deleting the whole group later doesn't use stale items.
+        const groupData = parentGroupElement.suggestionData;
+        if (groupData?.items) {
+            groupData.items = groupData.items.filter(item => item.url !== suggestion.url);
+        }
+
         if (sublist.childElementCount <= 1) {
             const remainingItemElement = sublist.querySelector('.suggestion-item');
             if (remainingItemElement && remainingItemElement.suggestionData) {
+                // Only one page left: replace the group with a plain row and select it (and nothing else).
                 const newItem = createSuggestionItem(remainingItemElement.suggestionData);
+                state.expandedGroups.delete(parentGroupElement.dataset.groupKey);
                 parentGroupElement.replaceWith(newItem);
+                elements.matchesList.querySelectorAll('.suggestion-item.selected').forEach(el => el.classList.remove('selected'));
                 newItem.classList.add('selected');
+                if (!state.isDisplayingInitialSuggestions) {
+                    elements.searchInput.value = newItem.suggestionData.text;
+                }
                 return;
             } else {
                 parentGroupElement.remove();
@@ -237,18 +250,13 @@ export async function handleDeleteSuggestion(suggestion, element) {
 export async function handleDeleteGroupSuggestion(groupSuggestion, groupElement) {
     if (!groupSuggestion.isGroup || !groupSuggestion.items) return;
 
-    const deletePromises = groupSuggestion.items.map(item => {
-        if (item.url && chrome.history) {
-            return new Promise(resolve => chrome.history.deleteUrl({ url: item.url }, resolve));
-        }
-        return Promise.resolve();
-    });
-
-    await Promise.all(deletePromises);
+    // The group's text is the site's domain; remove all of its history, not only the pages listed.
+    await deleteDomainHistory(groupSuggestion.text, groupSuggestion.items.map(item => item.url).filter(Boolean));
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
     const deletedIndex = visibleItems.findIndex(item => item === groupElement);
 
+    state.expandedGroups.delete(groupElement.dataset.groupKey);
     groupElement.remove();
     selectNextItemAfterDeletion(deletedIndex);
 }

@@ -9,6 +9,10 @@ export function handleSearchInputKeyDown(event) {
     switch (event.key) {
         case 'Escape':
             if (elements.searchContainer.classList.contains('has-suggestions')) {
+                // Arrowing through suggestions replaces the input text; put back what the user typed.
+                if (selectedItem && !state.isDisplayingInitialSuggestions) {
+                    elements.searchInput.value = state.originalUserQuery;
+                }
                 clearSuggestions();
             } else {
                 elements.searchInput.blur();

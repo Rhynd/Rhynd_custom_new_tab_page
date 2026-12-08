@@ -42,8 +42,12 @@ function init() {
         }
     });
 
-    elements.searchInput.addEventListener('blur', () => {
+    elements.searchInput.addEventListener('blur', (event) => {
         state.userFocusedInput = false;
+        // Focus moved to another control (e.g. with Tab): close the list. Clicks elsewhere are handled on mousedown.
+        if (event.relatedTarget && !elements.searchContainer.contains(event.relatedTarget)) {
+            clearSuggestions();
+        }
     });
 
     const debouncedFetchSuggestions = debounce(fetchSuggestions, DEBOUNCE_DELAY);
