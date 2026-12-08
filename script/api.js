@@ -74,8 +74,10 @@ export function showInitialSuggestions() {
     if (typeof chrome.history === 'undefined') return;
     state.abortController.abort();
     state.abortController = new AbortController();
+    const { signal } = state.abortController;
 
     chrome.history.search({ text: '', maxResults: MAX_INITIAL_HISTORY }, (historyItems) => {
+        if (signal.aborted) return;
         const filtered = historyItems.filter(item => item.url && item.title !== 'New Tab');
         const suggestions = groupHistoryItems(filtered);
         displaySuggestions(suggestions, true);

@@ -44,6 +44,9 @@ export function displayTopSites() {
 }
 
 export function clearSuggestions() {
+    // Cancel pending requests so a late response can't reopen the list.
+    state.abortController.abort();
+    state.abortController = new AbortController();
     state.isDisplayingInitialSuggestions = false;
     elements.searchContainer.classList.remove('has-suggestions');
     elements.searchForm.classList.remove('suggestions-active');
@@ -53,6 +56,8 @@ export function clearSuggestions() {
 }
 
 export function displaySuggestions(suggestions, isInitial = false) {
+    // Results can arrive after the user has left the search bar (e.g. a debounced request firing late).
+    if (document.activeElement !== elements.searchInput) return;
     state.isDisplayingInitialSuggestions = isInitial;
     elements.matchesList.innerHTML = '';
     if (suggestions.length > 0) {
