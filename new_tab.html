@@ -50,18 +50,18 @@
 
     </div>
 
-    <!-- In new_tab.html -->
-    <div id="icon-templates" style="display: none;">
-        <svg id="template-search-icon" class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+    <!-- Icons cloned into suggestion items (a <template> is never rendered, and its IDs don't leak into the page) -->
+    <template id="icon-templates">
+        <svg data-icon="search" class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24">
             <path
                 d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
         </svg>
-        <svg id="template-bookmark-icon" class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+        <svg data-icon="bookmark" class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24">
             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
-    </div>
+    </template>
 
     <!-- Hidden file input for background image -->
     <input type="file" id="bg-upload" accept="image/*" style="display: none;">
