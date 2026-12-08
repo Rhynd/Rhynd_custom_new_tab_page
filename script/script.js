@@ -5,90 +5,17 @@ import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
 import { initBackgroundManager } from './backgroundManager.js';
 import { settings, loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
-
-const getAssistantKey = () => settings.aiAssistant;
 import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
 import { initRecentlyClosed } from './recentlyClosed.js';
 import { extendInlineCompletion, clearInlineCompletion } from './autocomplete.js';
 import { initHistoryUndo, onDeletionUndone } from './history.js';
 
-/** URL of the browser's cached icon for a page. */
-function faviconUrl(pageUrl) {
-    return chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&size=32`);
-}
-
-/** Pixels of an image as a data URL, to compare two icons. Null if it can't be loaded. */
-async function imageData(src) {
-    try {
-        const img = new Image();
-        img.src = src;
-        await img.decode();
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 32;
-        canvas.getContext('2d').drawImage(img, 0, 0, 32, 32);
-        return canvas.toDataURL();
-    } catch {
-        return null;
-    }
-}
-
-// The icon the browser returns for sites it has no icon for (a grey globe), loaded once.
-let defaultFaviconData;
-function getDefaultFaviconData() {
-    defaultFaviconData ??= imageData(faviconUrl('https://unknown-site.invalid/'));
-    return defaultFaviconData;
-}
-
-/** URL of the assistant's logo in src/ai, or null if there is no such file. */
-async function findLogo(key) {
-    const url = chrome.runtime.getURL(`src/ai/${key}.svg`);
-    try {
-        const response = await fetch(url);
-        return response.ok ? url : null;
-    } catch {
-        return null; // Missing files make fetch fail in extension pages.
-    }
-}
-
-/** Shows one of the AI button's icons: 'gemini', 'mask', 'favicon' or 'generic'. */
+/** Shows the chosen assistant's logo on the AI button. */
 function showAiIcon(name) {
     for (const icon of elements.aiButton.querySelectorAll('[data-ai-icon]')) {
         // An attribute rather than .hidden, which SVG elements don't have.
         icon.toggleAttribute('hidden', icon.dataset.aiIcon !== name);
-    }
-}
-
-let aiIconRequest = 0;
-
-/**
- * Shows the chosen assistant's icon: the built-in one, its logo from src/ai (in the theme colour), its site
- * icon, or a generic chat icon.
- */
-async function applyAiIcon(assistant) {
-    const request = ++aiIconRequest;
-    if (assistant.icon || !assistant.url) {
-        showAiIcon(assistant.icon ?? 'gemini');
-        return;
-    }
-
-    const logo = await findLogo(getAssistantKey());
-    if (request !== aiIconRequest) return;
-    if (logo) {
-        elements.aiButton.style.setProperty('--ai-logo', `url("${logo}")`);
-        showAiIcon('mask');
-        return;
-    }
-
-    const src = faviconUrl(assistant.url);
-    const [data, defaultData] = await Promise.all([imageData(src), getDefaultFaviconData()]);
-    if (request !== aiIconRequest) return; // The setting changed again meanwhile.
-
-    if (data && data !== defaultData) {
-        elements.aiButton.querySelector('[data-ai-icon="favicon"]').src = src;
-        showAiIcon('favicon');
-    } else {
-        showAiIcon('generic');
     }
 }
 
@@ -106,7 +33,7 @@ function applyAiAssistant() {
     elements.aiButton.hidden = !assistant.url;
     elements.aiButton.title = `Open ${assistant.name}`;
     elements.aiButton.setAttribute('aria-label', `Open ${assistant.name}`);
-    applyAiIcon(assistant).finally(() => elements.aiButton.classList.remove('icon-pending'));
+    showAiIcon(settings.aiAssistant);
 }
 
 function openAiAssistant(inNewTab) {

@@ -20,11 +20,6 @@ $files = @(
     'icons',
     'src\SC_BG.png'
 )
-
-# Included only when present: the AI assistants' logos (src\ai\<assistant>.svg).
-$optionalFiles = @('src\ai')
-$files += $optionalFiles | Where-Object { Test-Path (Join-Path $root $_) }
-
 $dist = Join-Path $root 'dist'
 $unpacked = Join-Path $dist 'unpacked'
 $zipPath = Join-Path $dist "NewTab_Extension-$version.zip"

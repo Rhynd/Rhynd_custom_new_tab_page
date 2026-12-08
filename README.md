@@ -62,8 +62,6 @@ The new tab page is designed to be fully navigable with your keyboard.
 *   **CSS3**: For all custom styling, including Flexbox, Grid, and custom properties.
 *   **JavaScript (ES6+)**: For all interactive logic, including:
     *   Fetching data from `chrome.*` APIs (`topSites`, `history`, `bookmarks`, `sessions`, `storage`).
-
-The AI button shows Gemini's sparkle built in. For the other assistants, put their logo in `src/ai/<assistant>.svg` (`copilot.svg`, `chatgpt.svg` or `claude.svg`) and it is shown in the same colour; without one, the site's own icon is used.
     *   Making `fetch` requests to Google's suggestion endpoint.
     *   DOM manipulation to dynamically render suggestions and links.
     *   Event handling for a responsive user experience.
@@ -85,21 +83,6 @@ To install and use this extension locally, you need to load it as an unpacked ex
     *   For Edge: `edge://extensions`
 3.  **Enable Developer Mode**: Find and turn on the "Developer mode" toggle, usually located in the top-right corner of the page.
 4.  **Load Unpacked**: Click the "Load unpacked" button that appears.
-5.  **Select Folder**: In the file selection dialog, navigate to and select the root folder of this project (the one containing `manifest.json`), or the `dist\unpacked` folder created by the packaging script below.
+5.  **Select Folder**: In the file selection dialog, navigate to and select the root folder of this project (the one containing `manifest.json`).
 
 The extension should now be installed. Open a new tab to see it in action! After changing the code, click **Reload** on the extension's card in `edge://extensions` and open a new tab.
-
-## Packaging for the Store
-
-Run the packaging script from the project root in PowerShell:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\package.ps1
-```
-
-It creates:
-
-*   `dist\unpacked\`: only the files the extension needs, ready to load with **Load unpacked** for a final test.
-*   `dist\NewTab_Extension-<version>.zip`: the package to upload in [Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview).
-
-The version comes from `manifest.json`; increase it before each store submission. Store listing text and the 300×300 store logo are in the `store` folder, and `node tools/make-icons.mjs` regenerates the icons and logo.

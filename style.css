@@ -172,25 +172,6 @@ body {
     fill: var(--text-color-light);
 }
 
-.ai-favicon {
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-}
-
-/* An assistant's logo from src/ai, drawn in the same colour as the Gemini sparkle (the SVG is used as a mask). */
-.ai-mask {
-    width: 24px;
-    height: 24px;
-    background-color: var(--text-color-light);
-    -webkit-mask: var(--ai-logo) center / contain no-repeat;
-    mask: var(--ai-logo) center / contain no-repeat;
-}
-
-/* Hides the icon until the chosen assistant's one is ready, so Gemini's doesn't flash first. */
-.ai-bubble.icon-pending > * {
-    visibility: hidden;
-}
 
 /* --- Suggestions Dropdown List --- */
 #matches-list {
