@@ -32,10 +32,12 @@
                     <input type="search" id="search-input" name="q" title="Search Google or type a URL"
                         aria-label="Search Google or type a URL" placeholder="Search Google or type a URL"
                         autocomplete="off" spellcheck="false" role="combobox" aria-controls="matches-list"
-                        aria-expanded="false" aria-live="polite">
+                        aria-autocomplete="both" aria-expanded="false">
                 </form>
                 <!-- Container for search suggestions, hidden by default -->
-                <div id="matches-list" role="listbox"></div>
+                <div id="matches-list" role="listbox" aria-label="Suggestions"></div>
+                <!-- Read out by screen readers when suggestions appear -->
+                <div id="search-announcer" class="visually-hidden" role="status"></div>
             </div>
 
             <!-- A separate button to open the chosen AI assistant (Gemini by default) -->

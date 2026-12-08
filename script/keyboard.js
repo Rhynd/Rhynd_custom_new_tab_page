@@ -4,6 +4,11 @@ import { showInitialSuggestions, fetchSuggestions } from './api.js';
 import { performSearch } from './utils.js';
 import { clearInlineCompletion, getInlineCompletionUrl } from './autocomplete.js';
 
+/** Smooth scrolling, unless the system asks for reduced motion. */
+function scrollBehavior() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 export function handleSearchInputKeyDown(event) {
     const selectedItem = elements.matchesList.querySelector('.suggestion-item.selected');
 
@@ -68,7 +73,7 @@ export function handleSearchInputKeyDown(event) {
                 if (!state.isDisplayingInitialSuggestions) {
                     elements.searchInput.value = group.suggestionData.text;
                 }
-                group.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                group.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
             }
             break;
 
@@ -148,7 +153,7 @@ export function navigateSuggestions(key) {
         }
 
         newItem.scrollIntoView({
-            behavior: 'smooth',
+            behavior: scrollBehavior(),
             block: 'nearest'
         });
     }

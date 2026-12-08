@@ -407,6 +407,7 @@ body {
 
 .link-item span {
     font-size: 12px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8); /* Readable on bright backgrounds */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -975,4 +976,29 @@ body {
 .toast .text-button:focus-visible {
     outline: 2px solid var(--primary-accent);
     outline-offset: 2px;
+}
+
+/* --- Accessibility --- */
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Respect the system's "reduce animations" setting */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
