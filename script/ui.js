@@ -127,6 +127,19 @@ export function displaySuggestions(suggestions, isInitial = false) {
     }
 }
 
+function createSuggestionIcon(suggestion) {
+    if (suggestion.type === 'history' && suggestion.url) {
+        const img = document.createElement('img');
+        img.className = 'favicon';
+        img.src = chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(suggestion.url)}&size=32`);
+        img.alt = '';
+        return img;
+    }
+    const iconName = suggestion.type === 'bookmark' ? 'bookmark' : 'search';
+    const templates = document.getElementById('icon-templates').content;
+    return templates.querySelector(`[data-icon="${iconName}"]`).cloneNode(true);
+}
+
 export function createSuggestionItem(suggestion) {
     const item = document.createElement('div');
     item.suggestionData = suggestion;
@@ -136,23 +149,11 @@ export function createSuggestionItem(suggestion) {
     }
     item.setAttribute('role', 'option');
 
-    const searchIconTemplate = document.getElementById('template-search-icon');
-    const bookmarkIconTemplate = document.getElementById('template-bookmark-icon');
-
-    let iconHtml;
-    if (suggestion.type === 'history' && suggestion.url) {
-        iconHtml = `<img class="favicon" src="${chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(suggestion.url)}&size=32`)}" alt="">`;
-    } else if (suggestion.type === 'bookmark') {
-        iconHtml = bookmarkIconTemplate.outerHTML;
-    } else {
-        iconHtml = searchIconTemplate.outerHTML;
-    }
-
     let displayText = suggestion.text.length > 70 ? suggestion.text.substring(0, 70) + '...' : suggestion.text;
 
     const content = document.createElement('div');
     content.className = 'suggestion-content';
-    content.innerHTML = iconHtml;
+    content.appendChild(createSuggestionIcon(suggestion));
     item.appendChild(content);
     const textSpan = document.createElement('span');
     textSpan.className = 'suggestion-text';
