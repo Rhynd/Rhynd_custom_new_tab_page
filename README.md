@@ -14,7 +14,7 @@ This is a browser extension that overrides the default new tab page with a custo
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
 *   **Quick Links**: Displays a grid of your top 8 most visited websites for one-click access.
 *   **Gemini Shortcut**: A dedicated button to quickly open Google Gemini (left-click for current tab, middle-click for new tab).
-*   **History Management**: You can remove a specific page or an entire group of pages from your browser history directly from the suggestions list.
+*   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list.
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
 *   **Custom Background**: Hover over the bottom-right corner to reveal a hidden settings button. Click it to upload your own custom background image, or right-click it to instantly reset to the default Star Citizen wallpaper.
@@ -39,8 +39,8 @@ The new tab page is designed to be fully navigable with your keyboard.
 | `ArrowLeft` | Collapses an expanded history group. |
 | `Enter` | Navigates to the selected suggestion or performs a search. |
 | `Shift` + `Enter` | Opens the selected suggestion in a new background tab. |
-| `Delete` | Deletes the selected history item or history group. |
-| `Escape` | Clears the suggestions or blurs the search input. |
+| `Delete` | Deletes the selected history item, or all history for the selected site group. |
+| `Escape` | Closes the suggestions (restoring what you typed) or blurs the search input. |
 
 ## Tech Stack
 
