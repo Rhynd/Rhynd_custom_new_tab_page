@@ -626,3 +626,138 @@ body {
     height: 20px;
     fill: currentColor;
 }
+
+/* --- Shortcut tiles: options button, menu, add tile, drag and drop --- */
+.link-tile {
+    position: relative;
+    border-radius: 8px;
+}
+
+.link-tile.dragging {
+    opacity: 0.4;
+}
+
+/* Insertion marker shown while dragging a tile over another */
+.link-tile.drop-before::before,
+.link-tile.drop-after::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 2px;
+    background-color: var(--primary-accent);
+}
+
+.link-tile.drop-before::before {
+    left: -8px;
+}
+
+.link-tile.drop-after::after {
+    right: -8px;
+}
+
+.link-menu-button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-light);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, background-color 0.15s;
+}
+
+.link-tile:hover .link-menu-button,
+.link-menu-button:focus-visible,
+.link-menu-button[aria-expanded="true"] {
+    opacity: 1;
+}
+
+.link-menu-button:hover,
+.link-menu-button:focus-visible {
+    background-color: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.link-menu-button svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.link-item:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: -2px;
+}
+
+.add-link-item {
+    font: inherit;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.add-link-item .link-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text-color-light);
+}
+
+.link-menu {
+    position: fixed;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    padding: 6px;
+    background-color: var(--surface-color);
+    border: 2px solid var(--secondary-accent);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    text-align: left;
+}
+
+.link-menu button {
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    color: var(--text-color);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.link-menu button:hover:not(:disabled),
+.link-menu button:focus-visible {
+    background-color: var(--hover-color);
+    outline: none;
+}
+
+.link-menu button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* --- Small dialogs (add / edit shortcut) --- */
+.panel-dialog.small {
+    width: min(380px, calc(100vw - 32px));
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+    font-size: 14px;
+}

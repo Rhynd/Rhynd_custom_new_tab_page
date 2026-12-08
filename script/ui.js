@@ -1,7 +1,6 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
 import { deleteDomainHistory } from './history.js';
-import { settings } from './settings.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
@@ -11,40 +10,6 @@ export const elements = {
     get quickLinksGrid() { return document.getElementById('quick-links-grid'); },
     get searchContainer() { return document.querySelector('.search-container'); }
 };
-
-export function displayTopSites() {
-    const maxQuickLinks = settings.quickLinksCount;
-    elements.quickLinksGrid.hidden = maxQuickLinks === 0;
-    if (chrome.topSites) {
-        chrome.topSites.get((sites) => {
-            const topSites = sites.slice(0, maxQuickLinks);
-            elements.quickLinksGrid.innerHTML = '';
-            topSites.forEach(site => {
-                const linkItem = document.createElement('a');
-                linkItem.href = site.url;
-                linkItem.className = 'link-item';
-                linkItem.title = site.title;
-
-                const faviconUrl = chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(site.url)}&size=32`);
-
-                const linkIcon = document.createElement('div');
-                linkIcon.className = 'link-icon';
-                const img = document.createElement('img');
-                img.src = faviconUrl;
-                img.alt = `Favicon for ${site.title || site.url}`;
-                linkIcon.appendChild(img);
-
-                const linkTitle = document.createElement('span');
-                linkTitle.textContent = site.title || new URL(site.url).hostname;
-
-                linkItem.appendChild(linkIcon);
-                linkItem.appendChild(linkTitle);
-
-                elements.quickLinksGrid.appendChild(linkItem);
-            });
-        });
-    }
-}
 
 export function clearSuggestions() {
     // Cancel pending requests so a late response can't reopen the list.

@@ -27,7 +27,7 @@ To provide its features, the extension needs permission to access certain data s
 4.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
     *   **Why?** To allow you to upload and save a custom background image for your new tab page, and to save your settings.
     *   **Usage:** The image you upload is converted and saved entirely locally within your browser's extension storage. This data never leaves your device and is not sent to any external server.
-    *   **Settings:** Your preferences (search engine, AI assistant button, shortcut count, background dim and blur) are saved in the browser's extension sync storage. If you have browser sync turned on, your browser syncs them to your other devices through your browser account; they are never sent to the developer.
+    *   **Settings:** Your preferences (search engine, AI assistant button, shortcut count, background dim and blur) and your custom shortcuts (the addresses and names of shortcuts you add, pin or remove) are saved in the browser's extension sync storage. If you have browser sync turned on, your browser syncs them to your other devices through your browser account; they are never sent to the developer.
 
 
 ## Information Transmitted to Third Parties

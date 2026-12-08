@@ -1,11 +1,12 @@
 import { state } from './state.js';
-import { elements, displayTopSites, clearSuggestions } from './ui.js';
+import { elements, clearSuggestions } from './ui.js';
 import { fetchSuggestions, showInitialSuggestions } from './api.js';
 import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
 import { initBackgroundManager } from './backgroundManager.js';
 import { loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
 import { initSettingsPanel } from './settingsPanel.js';
+import { initQuickLinks } from './quickLinks.js';
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
@@ -44,7 +45,6 @@ async function init() {
     onSettingsChanged((changed) => {
         if ('searchEngine' in changed) applySearchEngine();
         if ('aiAssistant' in changed) applyAiAssistant();
-        if ('quickLinksCount' in changed) displayTopSites();
     });
 
     const DEBOUNCE_DELAY = 200;
@@ -127,7 +127,7 @@ async function init() {
         }
     });
 
-    displayTopSites();
+    initQuickLinks();
 }
 
 if (document.readyState === 'loading') {

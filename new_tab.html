@@ -48,7 +48,7 @@
             </div>
         </div>
 
-        <!-- Grid container for displaying top sites (quick links) -->
+        <!-- Grid of shortcuts: pinned/added shortcuts first, then most visited sites -->
         <div id="quick-links-grid" class="quick-links-grid"></div>
 
     </div>
@@ -65,6 +65,38 @@
             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
     </template>
+
+    <!-- Options menu for a shortcut tile (positioned next to the tile's button when opened) -->
+    <div id="link-menu" class="link-menu" role="menu" aria-label="Shortcut options" hidden>
+        <button type="button" role="menuitem" data-action="pin">Pin</button>
+        <button type="button" role="menuitem" data-action="unpin">Unpin</button>
+        <button type="button" role="menuitem" data-action="edit">Edit…</button>
+        <button type="button" role="menuitem" data-action="move-left">Move left</button>
+        <button type="button" role="menuitem" data-action="move-right">Move right</button>
+        <button type="button" role="menuitem" data-action="remove">Remove</button>
+    </div>
+
+    <!-- Add / edit shortcut dialog -->
+    <dialog id="link-dialog" class="panel-dialog small" aria-labelledby="link-dialog-title">
+        <form id="link-form" class="dialog-content" novalidate>
+            <div class="dialog-header">
+                <h2 id="link-dialog-title">Add shortcut</h2>
+            </div>
+            <label class="field">
+                <span>Name</span>
+                <input type="text" id="link-name" maxlength="100" autocomplete="off">
+            </label>
+            <label class="field">
+                <span>URL</span>
+                <input type="text" id="link-url" autocomplete="off" spellcheck="false" placeholder="example.com">
+            </label>
+            <p id="link-error" class="setting-status" role="alert"></p>
+            <div class="dialog-footer">
+                <button type="button" id="link-cancel" class="text-button">Cancel</button>
+                <button type="submit" class="text-button primary">Save</button>
+            </div>
+        </form>
+    </dialog>
 
     <!-- Settings button (bottom right, revealed on hover or keyboard focus) -->
     <button id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings">
@@ -114,6 +146,13 @@
                         <output></output>
                     </span>
                 </label>
+                <div class="setting-row">
+                    <span>Removed and rearranged shortcuts</span>
+                    <span class="button-group">
+                        <button type="button" id="restore-hidden-btn" class="text-button">Restore removed</button>
+                        <button type="button" id="reset-shortcuts-btn" class="text-button">Reset</button>
+                    </span>
+                </div>
             </section>
 
             <section class="settings-section" aria-labelledby="settings-background-title">

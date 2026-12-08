@@ -13,6 +13,8 @@ This is a browser extension that overrides the default new tab page with a custo
     *   **Browser History**: Matching pages from your browsing history.
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
 *   **Quick Links**: Displays a grid of your most visited websites for one-click access (8 by default, adjustable in settings).
+    *   **Customisable**: Add your own shortcuts, and pin, edit, remove or reorder any tile from its `⋮` menu (or drag tiles around). Pinned shortcuts come first; the remaining slots are filled with your most visited sites.
+    *   Removed sites can be brought back from the settings panel.
 *   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click for new tab), or hide it.
 *   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list.
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
