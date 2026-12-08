@@ -18,7 +18,7 @@ $files = @(
     'style.css',
     'script',
     'icons',
-    'src\SC_BG.png'
+    'src\SC_BG.webp'
 )
 $dist = Join-Path $root 'dist'
 $unpacked = Join-Path $dist 'unpacked'

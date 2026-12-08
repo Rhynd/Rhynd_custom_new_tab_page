@@ -43,7 +43,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--bg-color) url("/src/SC_BG.png") center / cover no-repeat;
+    background: var(--bg-color) url("/src/SC_BG.webp") center / cover no-repeat;
     filter: blur(var(--bg-blur, 0px));
     transform: scale(var(--bg-scale, 1));
 }
