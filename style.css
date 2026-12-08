@@ -549,8 +549,81 @@ body {
     padding: 6px 8px;
 }
 
+/* Bright border on hover or focus, like the search bar */
+.panel-dialog select:hover,
 .panel-dialog select:focus-visible,
-.panel-dialog input:focus-visible,
+.panel-dialog input[type="text"]:hover,
+.panel-dialog input[type="text"]:focus,
+.panel-dialog input[type="url"]:hover,
+.panel-dialog input[type="url"]:focus {
+    border-color: var(--primary-accent);
+    outline: none;
+}
+
+/* Dropdowns (newer Edge versions): the open list joins the box under one bright border, like the search
+   bar's suggestions. Older versions keep the standard dropdown. */
+@supports (appearance: base-select) {
+    .panel-dialog select,
+    .panel-dialog select::picker(select) {
+        appearance: base-select;
+    }
+
+    .panel-dialog select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-width: 140px;
+        cursor: pointer;
+    }
+
+    .panel-dialog select::picker-icon {
+        color: var(--text-color-light);
+        transition: none;
+    }
+
+    .panel-dialog select:open {
+        border-color: var(--primary-accent);
+        border-bottom-color: transparent;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .panel-dialog select::picker(select) {
+        width: anchor-size(width);
+        margin: 0;
+        padding: 0 4px 4px;
+        color: var(--text-color);
+        background-color: var(--hover-color);
+        border: 1px solid var(--primary-accent);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel-dialog select option {
+        padding: 6px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .panel-dialog select option:hover,
+    .panel-dialog select option:focus-visible {
+        background-color: var(--sub-hover-color);
+        outline: none;
+    }
+
+    .panel-dialog select option:checked {
+        color: var(--primary-accent);
+    }
+
+    .panel-dialog select option::checkmark {
+        display: none;
+    }
+}
+
+.panel-dialog input[type="checkbox"]:focus-visible,
+.panel-dialog input[type="range"]:focus-visible,
 .panel-dialog button:focus-visible {
     outline: 2px solid var(--primary-accent);
     outline-offset: 2px;
@@ -738,6 +811,11 @@ body {
     border-radius: 18px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     text-align: left;
+}
+
+/* Hover only: the menu has keyboard focus whenever it's open */
+.link-menu:hover {
+    border-color: var(--primary-accent);
 }
 
 .link-menu button {
