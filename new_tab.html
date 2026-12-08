@@ -10,10 +10,13 @@
 </head>
 
 <body>
+    <!-- Background image layer (separate from the body so it can be dimmed and blurred) -->
+    <div id="background" aria-hidden="true"></div>
+
     <!-- Main container for all content -->
     <div class="container">
 
-        <!-- Wrapper for the search bar and the Gemini button, arranging them side-by-side -->
+        <!-- Wrapper for the search bar and the AI assistant button, arranging them side-by-side -->
         <div class="search-wrapper">
             <!-- Search Container: Wraps the form and suggestion list for positioning -->
             <div class="search-container">
@@ -35,10 +38,10 @@
                 <div id="matches-list" role="listbox"></div>
             </div>
 
-            <!-- A separate button to open Google Gemini -->
-            <div id="gemini-icon-button" class="gemini-bubble" role="button" tabindex="0"
-                aria-label="Open Google Gemini">
-                <svg class="gemini-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65" aria-hidden="true">
+            <!-- A separate button to open the chosen AI assistant (Gemini by default) -->
+            <div id="ai-button" class="ai-bubble" role="button" tabindex="0"
+                aria-label="Open Gemini" title="Open Gemini">
+                <svg class="ai-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65" aria-hidden="true">
                     <path
                         d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 001.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 005.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 00-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 00-2 5.906 1.485 1.485 0 01-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 00-2-5.905c-2.151-5-5.103-9.375-8.854-13.125-3.75-3.749-8.125-6.702-13.125-8.854a38.973 38.973 0 00-5.905-2A1.485 1.485 0 010 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 005.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 001.999-5.905A1.485 1.485 0 0132.447 0z" />
                 </svg>
@@ -63,14 +66,88 @@
         </svg>
     </template>
 
-    <!-- Hidden file input for background image -->
-    <input type="file" id="bg-upload" accept="image/*" style="display: none;">
-    <!-- Background settings button (bottom right) -->
-    <button id="change-bg-btn" class="bg-settings-btn" aria-label="Change Background" title="Change Background">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/>
+    <!-- Settings button (bottom right, revealed on hover or keyboard focus) -->
+    <button id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
         </svg>
     </button>
+
+    <!-- Settings panel -->
+    <dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="settings-title">Settings</h2>
+                <button type="button" id="settings-close" class="icon-button" aria-label="Close settings" title="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <section class="settings-section" aria-labelledby="settings-search-title">
+                <h3 id="settings-search-title">Search</h3>
+                <label class="setting-row">
+                    <span>Search engine</span>
+                    <select data-setting="searchEngine"></select>
+                </label>
+                <label class="setting-row">
+                    <span>Show Google suggestions while typing</span>
+                    <input type="checkbox" data-setting="googleSuggestions">
+                </label>
+                <label class="setting-row">
+                    <span>Show recent history when the search bar is focused</span>
+                    <input type="checkbox" data-setting="historyOnFocus">
+                </label>
+                <label class="setting-row">
+                    <span>AI assistant button</span>
+                    <select data-setting="aiAssistant"></select>
+                </label>
+            </section>
+
+            <section class="settings-section" aria-labelledby="settings-shortcuts-title">
+                <h3 id="settings-shortcuts-title">Shortcuts</h3>
+                <label class="setting-row">
+                    <span>Number of shortcuts</span>
+                    <span class="range-control">
+                        <input type="range" min="0" max="16" step="1" data-setting="quickLinksCount">
+                        <output></output>
+                    </span>
+                </label>
+            </section>
+
+            <section class="settings-section" aria-labelledby="settings-background-title">
+                <h3 id="settings-background-title">Background</h3>
+                <div class="setting-row">
+                    <span>Image</span>
+                    <span class="button-group">
+                        <button type="button" id="bg-upload-btn" class="text-button">Upload image…</button>
+                        <button type="button" id="bg-reset-btn" class="text-button">Use default</button>
+                    </span>
+                    <input type="file" id="bg-upload" accept="image/*" hidden>
+                </div>
+                <p id="bg-status" class="setting-status" role="status"></p>
+                <label class="setting-row">
+                    <span>Dim</span>
+                    <span class="range-control">
+                        <input type="range" min="0" max="80" step="5" data-setting="backgroundDim" data-unit="%">
+                        <output></output>
+                    </span>
+                </label>
+                <label class="setting-row">
+                    <span>Blur</span>
+                    <span class="range-control">
+                        <input type="range" min="0" max="20" step="1" data-setting="backgroundBlur" data-unit="px">
+                        <output></output>
+                    </span>
+                </label>
+            </section>
+
+            <div class="dialog-footer">
+                <button type="button" id="settings-reset" class="text-button">Reset settings</button>
+            </div>
+        </div>
+    </dialog>
 </body>
 
 </html>

@@ -1,5 +1,6 @@
 import { state } from './state.js';
-import { displaySuggestions } from './ui.js';
+import { displaySuggestions, clearSuggestions } from './ui.js';
+import { settings } from './settings.js';
 
 const MAX_INITIAL_HISTORY = 100;
 const MAX_QUERY_HISTORY = 50;
@@ -73,6 +74,11 @@ export function groupHistoryItems(historyItems) {
 
 export function showInitialSuggestions() {
     if (typeof chrome.history === 'undefined') return;
+    if (!settings.historyOnFocus) {
+        // Still close any list left over from a previous query (e.g. after clearing the input).
+        clearSuggestions();
+        return;
+    }
     state.abortController.abort();
     state.abortController = new AbortController();
     const { signal } = state.abortController;
@@ -91,6 +97,7 @@ export async function fetchSuggestions(query) {
     const signal = state.abortController.signal;
 
     const fetchGoogleSuggestions = async () => {
+        if (!settings.googleSuggestions) return [];
         try {
             const endpoint = `https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}`;
             const res = await fetch(endpoint, { signal });

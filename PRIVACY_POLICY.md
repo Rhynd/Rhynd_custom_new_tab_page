@@ -25,8 +25,9 @@ To provide its features, the extension needs permission to access certain data s
     *   **Usage:** Your bookmarks are queried locally to be included in the search suggestions. The extension only reads bookmark data; it does not modify or delete your bookmarks.
 
 4.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
-    *   **Why?** To allow you to upload and save a custom background image for your new tab page.
+    *   **Why?** To allow you to upload and save a custom background image for your new tab page, and to save your settings.
     *   **Usage:** The image you upload is converted and saved entirely locally within your browser's extension storage. This data never leaves your device and is not sent to any external server.
+    *   **Settings:** Your preferences (search engine, AI assistant button, shortcut count, background dim and blur) are saved in the browser's extension sync storage. If you have browser sync turned on, your browser syncs them to your other devices through your browser account; they are never sent to the developer.
 
 
 ## Information Transmitted to Third Parties
@@ -36,22 +37,22 @@ Certain features require sending data to external services. This is limited to w
 1.  **Google Search Suggestions**:
     *   **What is sent?** The text you type into the search bar.
     *   **Where is it sent?** To Google's suggestion service (`suggestqueries.google.com`).
-    *   **Why?** To fetch real-time search suggestions, similar to how Chrome's omnibox works.
+    *   **Why?** To fetch real-time search suggestions, similar to how Chrome's omnibox works. You can turn this off in the settings panel, in which case nothing you type is sent until you submit a search.
 
 2.  **Search Execution**:
     *   **What is sent?** Your search query.
-    *   **Where is it sent?** To Google Search (`google.com`).
+    *   **Where is it sent?** To the search engine you choose in the settings: Google Search (`google.com`, the default), Bing (`bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ecosia.org`).
     *   **Why?** To perform a search when you submit the search form.
 
-3.  **Opening Google Gemini**:
-    *   **What is sent?** No data is sent automatically. Clicking the Gemini icon opens the Google Gemini website in a new tab.
-    *   **Where is it sent?** To Google Gemini (`gemini.google.com`).
-    *   **Why?** To provide a convenient shortcut to Google's AI chat service.
+3.  **Opening an AI Assistant**:
+    *   **What is sent?** No data is sent automatically. Clicking the AI assistant button opens the assistant's website (in the current tab, or a new tab with a middle-click or Ctrl+click).
+    *   **Where is it sent?** To the assistant you choose in the settings: Google Gemini (`gemini.google.com`, the default), Microsoft Copilot (`copilot.microsoft.com`), ChatGPT (`chatgpt.com`) or Claude (`claude.ai`). The button can also be hidden.
+    *   **Why?** To provide a convenient shortcut to an AI chat service.
 
 
 ## Data Security
 
-The extension operates entirely within your browser. No personal data is ever collected or stored on any server controlled by the developer. The transmission of data to third-party services like Google is handled over secure HTTPS connections.
+The extension operates entirely within your browser. No personal data is ever collected or stored on any server controlled by the developer. The transmission of data to third-party services like your search engine is handled over secure HTTPS connections.
 
 ## Changes to This Privacy Policy
 

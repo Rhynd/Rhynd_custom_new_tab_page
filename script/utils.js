@@ -1,3 +1,5 @@
+import { getSearchEngine } from './settings.js';
+
 export function debounce(func, delay) {
     let timeoutId; 
     const debouncedFunc = function(...args) {
@@ -74,7 +76,7 @@ export function performSearch(queryOrUrl, inNewTab = false) {
     const query = (queryOrUrl || '').trim();
     if (!query) return;
 
-    const targetUrl = toNavigableUrl(query) ?? `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    const targetUrl = toNavigableUrl(query) ?? getSearchEngine().searchUrl.replace('%s', encodeURIComponent(query));
 
     if (inNewTab) {
         chrome.tabs.create({ url: targetUrl, active: false });

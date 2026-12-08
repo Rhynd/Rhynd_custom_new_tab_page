@@ -1,72 +1,86 @@
+import { settings, onSettingsChanged } from './settings.js';
+
+const STORAGE_KEY = 'customBackground';
+const listeners = new Set();
+
+function getLayer() {
+    return document.getElementById('background');
+}
+
+function setLayerImage(dataUrl) {
+    const layer = getLayer();
+    if (layer) layer.style.backgroundImage = dataUrl ? `url("${dataUrl}")` : '';
+}
+
+/** Applies the dim and blur settings to the background layer. */
+function applyBackgroundEffects() {
+    const root = document.documentElement.style;
+    root.setProperty('--bg-dim', String(settings.backgroundDim / 100));
+    root.setProperty('--bg-blur', `${settings.backgroundBlur}px`);
+    // Blurring softens the edges of the image, so zoom in slightly to keep them off-screen.
+    root.setProperty('--bg-scale', String(1 + settings.backgroundBlur * 0.004));
+}
+
+function notify(hasCustom) {
+    listeners.forEach(listener => listener(hasCustom));
+}
+
 export function initBackgroundManager() {
-    const bgUploadInput = document.getElementById('bg-upload');
-    const changeBgBtn = document.getElementById('change-bg-btn');
+    applyBackgroundEffects();
+    onSettingsChanged((changed) => {
+        if ('backgroundDim' in changed || 'backgroundBlur' in changed) {
+            applyBackgroundEffects();
+        }
+    });
 
-    if (!bgUploadInput || !changeBgBtn) return;
+    if (!chrome.storage?.local) return;
+    chrome.storage.local.get(STORAGE_KEY, (result) => {
+        if (result?.[STORAGE_KEY]) {
+            setLayerImage(result[STORAGE_KEY]);
+            notify(true);
+        }
+    });
+}
 
-    // Load saved background on startup
-    if (chrome.storage && chrome.storage.local) {
-        chrome.storage.local.get(['customBackground'], (result) => {
-            if (result.customBackground) {
-                document.body.style.backgroundImage = `url(${result.customBackground})`;
-                document.body.style.backgroundSize = 'cover';
-                document.body.style.backgroundPosition = 'center';
-                document.body.style.backgroundRepeat = 'no-repeat';
-                document.body.style.backgroundAttachment = 'fixed';
+export async function hasCustomBackground() {
+    if (!chrome.storage?.local) return false;
+    const result = await chrome.storage.local.get(STORAGE_KEY);
+    return Boolean(result?.[STORAGE_KEY]);
+}
+
+/** Reads an image file, shows it as the background and saves it locally. */
+export function setCustomBackground(file) {
+    return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Please choose an image file.'));
+            return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(reader.error);
+        reader.onload = async () => {
+            const dataUrl = reader.result;
+            setLayerImage(dataUrl);
+            try {
+                await chrome.storage?.local.set({ [STORAGE_KEY]: dataUrl });
+                notify(true);
+                resolve();
+            } catch (error) {
+                console.error('Error saving background:', error);
+                reject(error);
             }
-        });
-    }
-
-    // Click button to open file selector
-    changeBgBtn.addEventListener('click', () => {
-        bgUploadInput.click();
+        };
+        reader.readAsDataURL(file);
     });
+}
 
-    // Right-click to reset background to default
-    changeBgBtn.addEventListener('contextmenu', (event) => {
-        event.preventDefault(); // Prevent standard right-click menu
-        
-        // Clear inline styles so the CSS default returns
-        document.body.style.backgroundImage = '';
-        document.body.style.backgroundSize = '';
-        document.body.style.backgroundPosition = '';
-        document.body.style.backgroundRepeat = '';
-        document.body.style.backgroundAttachment = '';
-        
-        // Clear from storage
-        if (chrome.storage && chrome.storage.local) {
-            chrome.storage.local.remove(['customBackground']);
-        }
-    });
+/** Restores the default Star Citizen wallpaper. */
+export async function resetBackground() {
+    setLayerImage(null);
+    await chrome.storage?.local.remove(STORAGE_KEY);
+    notify(false);
+}
 
-    // When file is selected
-    bgUploadInput.addEventListener('change', (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const dataUrl = e.target.result;
-                // Update body background immediately
-                document.body.style.backgroundImage = `url(${dataUrl})`;
-                document.body.style.backgroundSize = 'cover';
-                document.body.style.backgroundPosition = 'center';
-                document.body.style.backgroundRepeat = 'no-repeat';
-                document.body.style.backgroundAttachment = 'fixed';
-                
-                // Save to storage
-                if (chrome.storage && chrome.storage.local) {
-                    chrome.storage.local.set({ customBackground: dataUrl }, () => {
-                        if (chrome.runtime.lastError) {
-                            console.error("Error saving background:", chrome.runtime.lastError);
-                        }
-                    });
-                }
-            };
-            // Read image as Data URL
-            reader.readAsDataURL(file);
-
-            // Reset the input value so the same file can be selected again if needed
-            event.target.value = '';
-        }
-    });
+/** Registers a callback receiving whether a custom background is set, whenever that changes. */
+export function onBackgroundChanged(listener) {
+    listeners.add(listener);
 }

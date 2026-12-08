@@ -4,14 +4,48 @@ import { fetchSuggestions, showInitialSuggestions } from './api.js';
 import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
 import { initBackgroundManager } from './backgroundManager.js';
+import { loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
+import { initSettingsPanel } from './settingsPanel.js';
 
-function init() {
+/** Updates the search bar's placeholder and labels for the chosen search engine. */
+function applySearchEngine() {
+    const label = `Search ${getSearchEngine().name} or type a URL`;
+    elements.searchInput.placeholder = label;
+    elements.searchInput.title = label;
+    elements.searchInput.setAttribute('aria-label', label);
+}
+
+/** Shows the AI button for the chosen assistant, or hides it. */
+function applyAiAssistant() {
+    const assistant = getAiAssistant();
+    elements.aiButton.hidden = !assistant.url;
+    elements.aiButton.title = `Open ${assistant.name}`;
+    elements.aiButton.setAttribute('aria-label', `Open ${assistant.name}`);
+}
+
+function openAiAssistant(inNewTab) {
+    const { url } = getAiAssistant();
+    if (url) performSearch(url, inNewTab);
+}
+
+async function init() {
+    await loadSettings();
     initBackgroundManager();
 
-    if (!elements.searchForm || !elements.searchInput || !elements.geminiButton || !elements.matchesList || !elements.quickLinksGrid || !elements.searchContainer) {
+    if (!elements.searchForm || !elements.searchInput || !elements.aiButton || !elements.matchesList || !elements.quickLinksGrid || !elements.searchContainer) {
         console.error("Required elements not found. Check your HTML IDs and classes.");
         return;
     }
+
+    initSettingsPanel();
+    applySearchEngine();
+    applyAiAssistant();
+
+    onSettingsChanged((changed) => {
+        if ('searchEngine' in changed) applySearchEngine();
+        if ('aiAssistant' in changed) applyAiAssistant();
+        if ('quickLinksCount' in changed) displayTopSites();
+    });
 
     const DEBOUNCE_DELAY = 200;
 
@@ -21,14 +55,11 @@ function init() {
         performSearch(elements.searchInput.value);
     });
 
-    elements.geminiButton.addEventListener('mousedown', (e) => {
+    elements.aiButton.addEventListener('mousedown', (e) => {
         e.preventDefault();
         // Left click opens, middle click opens in a new tab; ignore right click and other buttons.
         if (e.button !== 0 && e.button !== 1) return;
-        const geminiUrl = 'https://gemini.google.com/';
-        const openInNewTab = e.button === 1 || e.ctrlKey || e.metaKey;
-
-        performSearch(geminiUrl, openInNewTab);
+        openAiAssistant(e.button === 1 || e.ctrlKey || e.metaKey);
     });
 
     elements.searchInput.addEventListener('focus', () => {
@@ -54,7 +85,7 @@ function init() {
 
     elements.searchInput.addEventListener('input', () => {
         const query = elements.searchInput.value.trim();
-        state.originalUserQuery = query; 
+        state.originalUserQuery = query;
         if (query.length > 0) {
             debouncedFetchSuggestions(query);
         } else {
@@ -71,11 +102,11 @@ function init() {
         }
     });
 
-    // The Gemini button is a div with role="button", so it needs its own keyboard activation.
-    elements.geminiButton.addEventListener('keydown', (event) => {
+    // The AI button is a div with role="button", so it needs its own keyboard activation.
+    elements.aiButton.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            performSearch('https://gemini.google.com/', event.ctrlKey || event.metaKey);
+            openAiAssistant(event.ctrlKey || event.metaKey);
         }
     });
 

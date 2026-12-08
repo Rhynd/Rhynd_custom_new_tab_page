@@ -6,18 +6,24 @@ This is a browser extension that overrides the default new tab page with a custo
 
 ## Features
 
-*   **Unified Search Bar**: Search Google or type a URL directly. The input field automatically detects whether your query is a search term or a web address.
+*   **Unified Search Bar**: Search with your chosen engine (Google by default) or type a URL directly. The input field automatically detects whether your query is a search term or a web address.
 *   **Dynamic Suggestions**: As you type, a dropdown appears with a combined list of:
-    *   **Google Search Suggestions**: Real-time suggestions from Google.
+    *   **Google Search Suggestions**: Real-time suggestions from Google (can be turned off in settings).
     *   **Browser Bookmarks**: Your saved bookmarks appear for quick access.
     *   **Browser History**: Matching pages from your browsing history.
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
-*   **Quick Links**: Displays a grid of your top 8 most visited websites for one-click access.
-*   **Gemini Shortcut**: A dedicated button to quickly open Google Gemini (left-click for current tab, middle-click for new tab).
+*   **Quick Links**: Displays a grid of your most visited websites for one-click access (8 by default, adjustable in settings).
+*   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click for new tab), or hide it.
 *   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list.
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
-*   **Custom Background**: Hover over the bottom-right corner to reveal a hidden settings button. Click it to upload your own custom background image, or right-click it to instantly reset to the default Star Citizen wallpaper.
+*   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button. From there you can:
+    *   Choose the search engine (Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button.
+    *   Turn Google suggestions, or recent history when focusing the search bar, on or off.
+    *   Set how many shortcuts are shown.
+    *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
+
+    Settings are saved with `chrome.storage.sync`, so they follow your browser profile if sync is on.
 
 ## Keyboard Shortcuts
 

@@ -16,9 +16,6 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg-color);
-    background-image: url("/src/SC_BG.png");
-    background-size: cover;
-    background-position: center;
     color: var(--text-color);
     margin: 0;
     padding: 0;
@@ -28,13 +25,36 @@ body {
     text-align: center;
 }
 
+/* Elements with display rules still need to disappear when hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* --- Background Layer --- */
+/* Separate from the body so it can be blurred and dimmed without affecting the page content. */
+#background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg-color) url("/src/SC_BG.png") center / cover no-repeat;
+    filter: blur(var(--bg-blur, 0px));
+    transform: scale(var(--bg-scale, 1));
+}
+
+#background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, var(--bg-dim, 0));
+}
+
 .container {
     width: 70vw;
     max-width: 1000px;
     padding: 20px;
 }
 
-/* --- Search Bar and Gemini Button Layout --- */
+/* --- Search Bar and AI Button Layout --- */
 .search-wrapper {
     display: flex;
     align-items: flex-start; /* Align items to the top */
@@ -119,8 +139,8 @@ body {
     opacity: 1;
 }
 
-/* --- Gemini Bubble Button --- */
-.gemini-bubble {
+/* --- AI Assistant Bubble Button --- */
+.ai-bubble {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -134,11 +154,12 @@ body {
     transition: border-color 0.2s;
 }
 
-.gemini-bubble:hover {
+.ai-bubble:hover,
+.ai-bubble:focus-visible {
     border-color: var(--primary-accent);
 }
 
-.gemini-icon {
+.ai-icon {
     width: 24px;
     height: 24px;
     fill: var(--text-color-light);
@@ -394,8 +415,8 @@ body {
     display: block; /* Shown when the class is present */
 }
 
-/* --- Background Settings Button --- */
-.bg-settings-btn {
+/* --- Settings Button --- */
+.settings-btn {
     position: fixed;
     bottom: 20px;
     right: 20px;
@@ -413,13 +434,195 @@ body {
     z-index: 100;
 }
 
-.bg-settings-btn:hover {
-    opacity: 1; /* Visible on hover */
+.settings-btn:hover,
+.settings-btn:focus-visible {
+    opacity: 1; /* Visible on hover or keyboard focus */
     border-color: var(--primary-accent);
+    outline: none;
 }
 
-.bg-settings-btn svg {
+.settings-btn svg {
     width: 24px;
     height: 24px;
     fill: var(--text-color-light);
+}
+
+/* --- Dialogs (settings panel) --- */
+.panel-dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    padding: 0;
+    border: 3px solid var(--secondary-accent);
+    border-radius: 18px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    text-align: left;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.panel-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.dialog-content {
+    padding: 16px 24px 20px;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-section {
+    padding: 8px 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-section h3 {
+    margin: 6px 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-accent);
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 36px;
+    font-size: 14px;
+}
+
+.setting-status:empty {
+    display: none;
+}
+
+.setting-status {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--primary-accent);
+}
+
+.panel-dialog select,
+.panel-dialog input[type="text"],
+.panel-dialog input[type="url"] {
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-color);
+    background-color: var(--hover-color);
+    border: 1px solid var(--secondary-accent);
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+.panel-dialog select:focus-visible,
+.panel-dialog input:focus-visible,
+.panel-dialog button:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: 2px;
+}
+
+.panel-dialog input[type="checkbox"],
+.panel-dialog input[type="range"] {
+    accent-color: var(--primary-accent);
+}
+
+.panel-dialog input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.range-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.range-control input {
+    width: 140px;
+}
+
+.range-control output {
+    min-width: 3em;
+    text-align: right;
+    color: var(--icon-secondary-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+.text-button {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-color);
+    background-color: var(--hover-color);
+    border: 1px solid var(--secondary-accent);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.text-button:hover:not(:disabled) {
+    border-color: var(--primary-accent);
+}
+
+.text-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.text-button.primary {
+    background-color: var(--primary-accent);
+    border-color: var(--primary-accent);
+    color: var(--surface-color);
+    font-weight: 600;
+}
+
+.icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-light);
+    cursor: pointer;
+}
+
+.icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.icon-button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
 }

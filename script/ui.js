@@ -1,21 +1,23 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
 import { deleteDomainHistory } from './history.js';
+import { settings } from './settings.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
     get searchInput() { return document.getElementById('search-input'); },
-    get geminiButton() { return document.getElementById('gemini-icon-button'); },
+    get aiButton() { return document.getElementById('ai-button'); },
     get matchesList() { return document.getElementById('matches-list'); },
     get quickLinksGrid() { return document.getElementById('quick-links-grid'); },
     get searchContainer() { return document.querySelector('.search-container'); }
 };
 
 export function displayTopSites() {
-    const MAX_QUICK_LINKS = 8;
+    const maxQuickLinks = settings.quickLinksCount;
+    elements.quickLinksGrid.hidden = maxQuickLinks === 0;
     if (chrome.topSites) {
         chrome.topSites.get((sites) => {
-            const topSites = sites.slice(0, MAX_QUICK_LINKS);
+            const topSites = sites.slice(0, maxQuickLinks);
             elements.quickLinksGrid.innerHTML = '';
             topSites.forEach(site => {
                 const linkItem = document.createElement('a');

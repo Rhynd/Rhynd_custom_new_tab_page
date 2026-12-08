@@ -78,6 +78,8 @@ export function handleSearchInputKeyDown(event) {
 
 export function handleGlobalKeyDown(event) {
     const target = event.target;
+    // Leave keys alone inside dialogs (e.g. the settings panel), so their controls work normally.
+    if (target.closest?.('dialog')) return;
     const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
     const isActionKey = event.key.length === 1 || event.key === 'Enter';
     // Enter and Space activate focused links and buttons, so leave those keys to them.
