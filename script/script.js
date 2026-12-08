@@ -15,19 +15,10 @@ function init() {
 
     const DEBOUNCE_DELAY = 200;
 
+    // Enter is handled in keyboard.js (it needs to know about Shift); this only covers any other form submission.
     elements.searchForm.addEventListener('submit', (event) => {
         event.preventDefault();
-        const openInNewTab = event.shiftKey; 
-        const selectedItem = elements.matchesList.querySelector('.suggestion-item.selected');
-
-        if (selectedItem) {
-            const data = selectedItem.suggestionData;
-            if (data) {
-                performSearch(data.url || data.text, openInNewTab);
-            }
-        } else {
-            performSearch(elements.searchInput.value, openInNewTab);
-        }
+        performSearch(elements.searchInput.value);
     });
 
     elements.geminiButton.addEventListener('mousedown', (e) => {

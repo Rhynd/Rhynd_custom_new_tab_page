@@ -16,12 +16,14 @@ export function handleSearchInputKeyDown(event) {
             break;
 
         case 'Enter':
+            if (event.isComposing) break; // Enter confirms an IME composition, not a search.
+            event.preventDefault();
             if (selectedItem?.suggestionData) {
-                event.preventDefault();
-                const openInNewTab = event.shiftKey;
-                performSearch(selectedItem.suggestionData.url || selectedItem.suggestionData.text, openInNewTab);
-            } else if (!elements.searchInput.value.trim()) {
-                event.preventDefault();
+                performSearch(selectedItem.suggestionData.url || selectedItem.suggestionData.text, event.shiftKey);
+            } else if (elements.searchInput.value.trim()) {
+                // Handled here rather than in the form's submit event, which has no shiftKey.
+                performSearch(elements.searchInput.value, event.shiftKey);
+            } else {
                 showInitialSuggestions();
             }
             break;
