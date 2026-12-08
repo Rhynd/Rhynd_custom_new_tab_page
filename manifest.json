@@ -27,7 +27,13 @@
   "host_permissions": [
     "https://suggestqueries.google.com/*"
   ],
+  "optional_host_permissions": [
+    "https://api.bing.com/*",
+    "https://duckduckgo.com/ac/*",
+    "https://search.brave.com/api/suggest*",
+    "https://ac.ecosia.org/*"
+  ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com; img-src 'self' data:"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://api.bing.com https://duckduckgo.com https://search.brave.com https://ac.ecosia.org; img-src 'self' data:"
   }
 }

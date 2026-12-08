@@ -6,7 +6,7 @@ Thank you for using Rhynd's Custom New Tab Page. This privacy policy explains wh
 
 ## Summary
 
-This extension **does not** collect, store, or sell any of your personal data. All data accessed is used locally within your browser to provide the extension's features or is transmitted to the third-party services described below (Google for search suggestions, and the search engine and AI assistant you choose) to enable core functionality.
+This extension **does not** collect, store, or sell any of your personal data. All data accessed is used locally within your browser to provide the extension's features or is transmitted to the third-party services described below (the search engine you choose, for suggestions and searches, and the AI assistant you choose) to enable core functionality.
 
 ## Information We Access Locally
 
@@ -42,10 +42,10 @@ To provide its features, the extension needs permission to access certain data s
 
 Certain features require sending data to external services. This is limited to what is necessary for the feature to work.
 
-1.  **Google Search Suggestions**:
-    *   **What is sent?** The text you type into the search bar.
-    *   **Where is it sent?** To Google's suggestion service (`suggestqueries.google.com`).
-    *   **Why?** To fetch real-time search suggestions, similar to how Chrome's omnibox works. You can turn this off in the settings panel, in which case nothing you type is sent until you submit a search.
+1.  **Search Suggestions**:
+    *   **What is sent?** The text you type into the search bar. No cookies or other information are sent with it.
+    *   **Where is it sent?** To the suggestion service of the search engine you choose in the settings: Google (`suggestqueries.google.com`, the default), Bing (`api.bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ac.ecosia.org`). For engines other than Google, your browser first asks for your permission; if you decline, nothing is sent.
+    *   **Why?** To fetch real-time search suggestions, similar to how the browser's address bar works. You can turn this off in the settings panel, in which case nothing you type is sent until you submit a search.
 
 2.  **Search Execution**:
     *   **What is sent?** Your search query.

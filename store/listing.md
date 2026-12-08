@@ -29,7 +29,7 @@ Replace the default new tab page with a clean, dark start page inspired by Chrom
 
 SEARCH
 • Search with Google, Bing, DuckDuckGo, Brave Search or Ecosia, or type an address directly.
-• Suggestions combine your bookmarks, your history and Google suggestions, with matching text in bold.
+• Suggestions combine your bookmarks, your history and your search engine's suggestions, with matching text in bold.
 • History is ranked by how often and how recently you visit a site, and pages from the same site are grouped together.
 • Start typing a site you use often and its address is completed for you, like in the address bar.
 • Remove a page, or all history for a site, straight from the suggestions, with Undo if you change your mind.
@@ -45,7 +45,7 @@ ALSO
 • Fully usable with the keyboard: start typing anywhere to search.
 
 PRIVACY
-Everything stays in your browser. The extension has no servers and collects nothing. The only data sent anywhere is what you type in the search bar (to Google for suggestions, which you can turn off) and the searches you make with your chosen search engine.
+Everything stays in your browser. The extension has no servers and collects nothing. The only data sent anywhere is what you type in the search bar (to your chosen search engine for suggestions, which you can turn off) and the searches you make with your chosen search engine.
 
 ### Search terms
 
@@ -56,7 +56,7 @@ new tab, start page, homepage, search, shortcuts, star citizen, dark theme
 Take them after installing version 2.0, at 1280 × 800 (or 640 × 480). Suggested shots:
 
 1. The new tab page with the shortcuts and recently closed tabs.
-2. The suggestion list while typing (history, bookmarks and Google suggestions).
+2. The suggestion list while typing (history, bookmarks and search suggestions).
 3. The settings panel.
 4. The page with a custom, dimmed background.
 
@@ -76,4 +76,5 @@ Permissions:
 *   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
 *   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise). Open tabs are not read or changed.
 *   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally; images can exceed the default storage quota).
-*   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (can be turned off in the settings).
+*   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (Google is the default search engine; suggestions can be turned off in the settings).
+*   Optional host permissions for `api.bing.com`, `duckduckgo.com/ac/`, `search.brave.com/api/suggest` and `ac.ecosia.org`: requested only when the user chooses that search engine in the settings, to fetch its suggestions instead of Google's.

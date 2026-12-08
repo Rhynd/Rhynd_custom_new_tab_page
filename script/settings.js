@@ -3,12 +3,45 @@
 const STORAGE_AREA = chrome.storage?.sync ? 'sync' : 'local';
 const STORAGE_KEY = 'settings';
 
+// suggestUrl: where suggestions come from while typing. suggestPermission: the host permission needed to read them
+// (Google's is granted at install; the others are optional and requested when the engine is chosen).
+// suggestFormat: 'list' is ["query", ["suggestion", ...]]; Bing has its own format.
 export const SEARCH_ENGINES = {
-    google: { name: 'Google', searchUrl: 'https://www.google.com/search?q=%s' },
-    bing: { name: 'Bing', searchUrl: 'https://www.bing.com/search?q=%s' },
-    duckduckgo: { name: 'DuckDuckGo', searchUrl: 'https://duckduckgo.com/?q=%s' },
-    brave: { name: 'Brave Search', searchUrl: 'https://search.brave.com/search?q=%s' },
-    ecosia: { name: 'Ecosia', searchUrl: 'https://www.ecosia.org/search?q=%s' }
+    google: {
+        name: 'Google',
+        searchUrl: 'https://www.google.com/search?q=%s',
+        suggestUrl: 'https://suggestqueries.google.com/complete/search?client=chrome&q=%s',
+        suggestPermission: 'https://suggestqueries.google.com/*',
+        suggestFormat: 'list'
+    },
+    bing: {
+        name: 'Bing',
+        searchUrl: 'https://www.bing.com/search?q=%s',
+        suggestUrl: 'https://api.bing.com/qsonhs.aspx?type=cb&q=%s',
+        suggestPermission: 'https://api.bing.com/*',
+        suggestFormat: 'bing'
+    },
+    duckduckgo: {
+        name: 'DuckDuckGo',
+        searchUrl: 'https://duckduckgo.com/?q=%s',
+        suggestUrl: 'https://duckduckgo.com/ac/?q=%s&type=list',
+        suggestPermission: 'https://duckduckgo.com/ac/*',
+        suggestFormat: 'list'
+    },
+    brave: {
+        name: 'Brave Search',
+        searchUrl: 'https://search.brave.com/search?q=%s',
+        suggestUrl: 'https://search.brave.com/api/suggest?q=%s',
+        suggestPermission: 'https://search.brave.com/api/suggest*',
+        suggestFormat: 'list'
+    },
+    ecosia: {
+        name: 'Ecosia',
+        searchUrl: 'https://www.ecosia.org/search?q=%s',
+        suggestUrl: 'https://ac.ecosia.org/autocomplete?q=%s&type=list',
+        suggestPermission: 'https://ac.ecosia.org/*',
+        suggestFormat: 'list'
+    }
 };
 
 export const AI_ASSISTANTS = {
@@ -21,7 +54,7 @@ export const AI_ASSISTANTS = {
 
 export const DEFAULT_SETTINGS = Object.freeze({
     searchEngine: 'google',
-    googleSuggestions: true,
+    googleSuggestions: true, // Suggestions from the chosen search engine (the name predates the engine choice).
     historyOnFocus: true,
     aiAssistant: 'gemini',
     quickLinksCount: 8,
@@ -101,6 +134,15 @@ export function onSettingsChanged(listener) {
 
 export function getSearchEngine() {
     return SEARCH_ENGINES[settings.searchEngine];
+}
+
+/** Whether the extension may read suggestions from the chosen search engine. */
+export async function hasSuggestPermission(engine = getSearchEngine()) {
+    try {
+        return await chrome.permissions.contains({ origins: [engine.suggestPermission] });
+    } catch {
+        return false;
+    }
 }
 
 export function getAiAssistant() {

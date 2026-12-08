@@ -8,7 +8,7 @@ This is a browser extension that overrides the default new tab page with a custo
 
 *   **Unified Search Bar**: Search with your chosen engine (Google by default) or type a URL directly. The input field automatically detects whether your query is a search term or a web address.
 *   **Dynamic Suggestions**: As you type, a dropdown appears with a combined list of:
-    *   **Google Search Suggestions**: Real-time suggestions from Google (can be turned off in settings).
+    *   **Search Suggestions**: Real-time suggestions from your chosen search engine (can be turned off in settings). For engines other than Google, the browser asks for permission the first time.
     *   **Browser Bookmarks**: Your saved bookmarks appear for quick access.
     *   **Browser History**: Matching pages from your browsing history.
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
@@ -24,7 +24,7 @@ This is a browser extension that overrides the default new tab page with a custo
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
 *   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button. From there you can:
     *   Choose the search engine (Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button.
-    *   Turn Google suggestions, or recent history when focusing the search bar, on or off.
+    *   Turn search suggestions, or recent history when focusing the search bar, on or off.
     *   Set how many shortcuts are shown, and show or hide recently closed tabs.
     *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
 
@@ -62,7 +62,7 @@ The new tab page is designed to be fully navigable with your keyboard.
 *   **CSS3**: For all custom styling, including Flexbox, Grid, and custom properties.
 *   **JavaScript (ES6+)**: For all interactive logic, including:
     *   Fetching data from `chrome.*` APIs (`topSites`, `history`, `bookmarks`, `sessions`, `storage`).
-    *   Making `fetch` requests to Google's suggestion endpoint.
+    *   Making `fetch` requests to the chosen search engine's suggestion endpoint.
     *   DOM manipulation to dynamically render suggestions and links.
     *   Event handling for a responsive user experience.
 

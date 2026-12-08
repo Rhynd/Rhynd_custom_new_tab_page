@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { displaySuggestions, clearSuggestions } from './ui.js';
-import { settings } from './settings.js';
+import { settings, getSearchEngine, hasSuggestPermission } from './settings.js';
 import { scoreHistoryItem, findInlineCompletion, applyInlineCompletion } from './autocomplete.js';
 import { isPendingDeletion } from './history.js';
 
@@ -115,14 +115,19 @@ export async function fetchSuggestions(query) {
     state.abortController = new AbortController();
     const signal = state.abortController.signal;
 
-    const fetchGoogleSuggestions = async () => {
+    const fetchEngineSuggestions = async () => {
         if (!settings.googleSuggestions) return [];
+        const engine = getSearchEngine();
+        // Without permission the browser would still send the request (and only hide the answer), so don't send it.
+        if (!(await hasSuggestPermission(engine))) return [];
         try {
-            const endpoint = `https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}`;
-            const res = await fetch(endpoint, { signal });
+            const endpoint = engine.suggestUrl.replace('%s', encodeURIComponent(query));
+            const res = await fetch(endpoint, { signal, credentials: 'omit' });
             if (!res.ok) return [];
             const data = await res.json();
-            const list = Array.isArray(data?.[1]) ? data[1] : [];
+            const list = engine.suggestFormat === 'bing'
+                ? (data?.AS?.Results ?? []).flatMap(result => result.Suggests ?? []).map(s => s?.Txt)
+                : (Array.isArray(data?.[1]) ? data[1] : []);
             return list
                 .map(s => (typeof s === 'string' ? s : s?.[0]))
                 .filter(Boolean)
@@ -179,9 +184,9 @@ export async function fetchSuggestions(query) {
         }
     };
 
-    const [history, googleSuggestions, bookmarkSuggestions] = await Promise.all([
+    const [history, engineSuggestions, bookmarkSuggestions] = await Promise.all([
         fetchHistorySuggestions(),
-        fetchGoogleSuggestions(),
+        fetchEngineSuggestions(),
         fetchBookmarkSuggestions()
     ]);
 
@@ -201,7 +206,7 @@ export async function fetchSuggestions(query) {
     const historySuggestions = history.suggestions;
     bookmarkSuggestions.slice(0, MAX_LEADING_BOOKMARKS).forEach(addSuggestion);
     historySuggestions.slice(0, MAX_LEADING_HISTORY).forEach(addSuggestion);
-    googleSuggestions.forEach(addSuggestion);
+    engineSuggestions.forEach(addSuggestion);
     historySuggestions.slice(MAX_LEADING_HISTORY).forEach(addSuggestion);
     bookmarkSuggestions.slice(MAX_LEADING_BOOKMARKS).forEach(addSuggestion);
 

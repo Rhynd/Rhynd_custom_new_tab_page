@@ -1,4 +1,4 @@
-import { settings, updateSettings, resetSettings, onSettingsChanged, SEARCH_ENGINES, AI_ASSISTANTS } from './settings.js';
+import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS } from './settings.js';
 import { setCustomBackground, resetBackground, hasCustomBackground, onBackgroundChanged } from './backgroundManager.js';
 
 const SELECT_OPTIONS = {
@@ -30,6 +30,26 @@ function syncControls(dialog) {
     }
 }
 
+/** Names the chosen engine in the suggestions setting, and says if the browser hasn't allowed its suggestions. */
+async function syncSuggestionsInfo(dialog) {
+    const engine = getSearchEngine();
+    dialog.querySelector('#suggestions-label').textContent = `Show ${engine.name} suggestions while typing`;
+    const allowed = !settings.googleSuggestions || await hasSuggestPermission(engine);
+    dialog.querySelector('#suggestions-status').textContent = allowed
+        ? ''
+        : `Suggestions from ${engine.name} need your permission. Turn this setting off and on again to allow them.`;
+}
+
+/**
+ * Asks the browser for permission to read the engine's suggestions. Must be called straight from the user's
+ * click or key press (before any await), or the browser refuses to ask.
+ */
+function requestSuggestPermission(engineKey) {
+    const engine = SEARCH_ENGINES[engineKey];
+    if (!engine) return Promise.resolve(false);
+    return chrome.permissions.request({ origins: [engine.suggestPermission] }).catch(() => false);
+}
+
 function readControlValue(control) {
     if (control.type === 'checkbox') return control.checked;
     if (control.type === 'range') return Number(control.value);
@@ -55,8 +75,16 @@ function bindControls(dialog) {
             });
         }
 
-        control.addEventListener('change', () => {
-            updateSettings({ [key]: readControlValue(control) });
+        control.addEventListener('change', async () => {
+            const value = readControlValue(control);
+            // Choosing an engine, or turning suggestions on, asks for permission to read that engine's suggestions.
+            let permissionRequest;
+            if (key === 'searchEngine' && settings.googleSuggestions) permissionRequest = requestSuggestPermission(value);
+            if (key === 'googleSuggestions' && value) permissionRequest = requestSuggestPermission(settings.searchEngine);
+
+            await updateSettings({ [key]: value });
+            await permissionRequest;
+            syncSuggestionsInfo(dialog);
         });
     }
 }
@@ -106,10 +134,15 @@ export function initSettingsPanel() {
     bindControls(dialog);
     bindBackgroundControls(dialog);
     syncControls(dialog);
-    onSettingsChanged(() => syncControls(dialog));
+    syncSuggestionsInfo(dialog);
+    onSettingsChanged(() => {
+        syncControls(dialog);
+        syncSuggestionsInfo(dialog);
+    });
 
     openButton.addEventListener('click', () => {
         syncControls(dialog);
+        syncSuggestionsInfo(dialog);
         dialog.showModal();
     });
 
