@@ -126,6 +126,33 @@ function bindBackgroundControls(dialog) {
     });
 }
 
+/** Opens the settings panel (from the gear button, the browser's toolbar button, or a #settings link). */
+export function openSettingsPanel() {
+    const dialog = document.getElementById('settings-dialog');
+    if (!dialog || dialog.open) return;
+    syncControls(dialog);
+    syncSuggestionsInfo(dialog);
+    dialog.showModal();
+}
+
+/** Lets the toolbar button open the panel in this tab, and opens it when the page is loaded as new_tab.html#settings. */
+function bindExternalOpening() {
+    let thisTabId;
+    chrome.tabs?.getCurrent?.((tab) => { thisTabId = tab?.id; });
+
+    chrome.runtime.onMessage?.addListener((message, sender, sendResponse) => {
+        if (message?.type !== 'open-settings' || message.tabId !== thisTabId) return false; // Another tab's.
+        openSettingsPanel();
+        sendResponse(true);
+        return false;
+    });
+
+    if (location.hash === '#settings') {
+        history.replaceState(null, '', location.pathname + location.search);
+        openSettingsPanel();
+    }
+}
+
 export function initSettingsPanel() {
     const dialog = document.getElementById('settings-dialog');
     const openButton = document.getElementById('settings-btn');
@@ -140,11 +167,7 @@ export function initSettingsPanel() {
         syncSuggestionsInfo(dialog);
     });
 
-    openButton.addEventListener('click', () => {
-        syncControls(dialog);
-        syncSuggestionsInfo(dialog);
-        dialog.showModal();
-    });
+    openButton.addEventListener('click', openSettingsPanel);
 
     dialog.querySelector('#settings-close').addEventListener('click', () => dialog.close());
     dialog.querySelector('#settings-reset').addEventListener('click', () => resetSettings());
@@ -159,4 +182,6 @@ export function initSettingsPanel() {
         if (pressedOnBackdrop && event.target === dialog) dialog.close();
         pressedOnBackdrop = false;
     });
+
+    bindExternalOpening();
 }

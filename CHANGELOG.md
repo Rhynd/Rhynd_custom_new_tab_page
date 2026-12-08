@@ -4,7 +4,7 @@
 
 ### New
 
-*   **Settings panel** (gear button, bottom-right corner): choose the search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia) and the AI assistant button (Gemini, Copilot, ChatGPT, Claude or hidden), turn search suggestions and recent history on focus on or off, set the number of shortcuts, and upload, dim or blur the background. Settings sync with your browser profile.
+*   **Settings panel** (gear button in the bottom-right corner, or the extension's toolbar button): choose the search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia) and the AI assistant button (Gemini, Copilot, ChatGPT, Claude or hidden), turn search suggestions and recent history on focus on or off, set the number of shortcuts, and upload, dim or blur the background. Settings sync with your browser profile.
 *   **Customisable shortcuts**: add your own shortcuts, and pin, edit, move or remove any tile from its `⋮` menu, or drag tiles to reorder them. Removed sites can be restored from the settings.
 *   **Recently closed tabs** under the shortcuts, reopened with one click.
 *   **Suggestions from your search engine**: suggestions now come from the engine you choose instead of always from Google.

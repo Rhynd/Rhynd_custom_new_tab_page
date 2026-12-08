@@ -22,7 +22,7 @@ This is a browser extension that overrides the default new tab page with a custo
 *   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list. A toast lets you undo it for a few seconds (or press `Ctrl` + `Z`).
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
-*   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button. From there you can:
+*   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button, or click the extension in the browser's Extensions menu (pin it to get a toolbar button). From there you can:
     *   Choose the search engine (Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button.
     *   Turn search suggestions, or recent history when focusing the search bar, on or off.
     *   Set how many shortcuts are shown, and show or hide recently closed tabs.
