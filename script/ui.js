@@ -108,6 +108,65 @@ function createSuggestionIcon(suggestion) {
     return templates.querySelector(`[data-icon="${iconName}"]`).cloneNode(true);
 }
 
+function escapeRegExp(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Appends `text` to `parent`, bolding the parts that match the query. For search suggestions, like the
+ * browser's address bar, the part the suggestion adds after the typed text is bolded instead.
+ */
+function appendHighlighted(parent, text, query, { emphasiseCompletion = false } = {}) {
+    const bold = (part) => {
+        const strong = document.createElement('strong');
+        strong.textContent = part;
+        parent.appendChild(strong);
+    };
+    const q = (query || '').trim();
+    if (!q) {
+        parent.append(text);
+        return;
+    }
+
+    if (emphasiseCompletion) {
+        if (text.toLowerCase().startsWith(q.toLowerCase()) && text.length > q.length) {
+            parent.append(text.slice(0, q.length));
+            bold(text.slice(q.length));
+        } else {
+            parent.append(text);
+        }
+        return;
+    }
+
+    const words = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length).map(escapeRegExp);
+    // With a capturing group, split() puts the matches at the odd indexes.
+    text.split(new RegExp(`(${words.join('|')})`, 'gi')).forEach((part, index) => {
+        if (!part) return;
+        if (index % 2 === 1) {
+            bold(part);
+        } else {
+            parent.append(part);
+        }
+    });
+}
+
+/** Secondary text shown after a suggestion: the site for pages, the page count for site groups. */
+function getSuggestionDetail(suggestion) {
+    if (suggestion.isGroup) {
+        return `${suggestion.items.length} pages`;
+    }
+    if (suggestion.url && (suggestion.type === 'history' || suggestion.type === 'bookmark')) {
+        try {
+            const host = new URL(suggestion.url).hostname.replace(/^www\./, '');
+            // Untitled pages already show their URL as the text.
+            return host && suggestion.text !== suggestion.url ? host : '';
+        } catch {
+            return '';
+        }
+    }
+    return '';
+}
+
 export function createSuggestionItem(suggestion) {
     const item = document.createElement('div');
     item.suggestionData = suggestion;
@@ -117,15 +176,21 @@ export function createSuggestionItem(suggestion) {
     }
     item.setAttribute('role', 'option');
 
-    let displayText = suggestion.text.length > 70 ? suggestion.text.substring(0, 70) + '...' : suggestion.text;
-
     const content = document.createElement('div');
     content.className = 'suggestion-content';
     content.appendChild(createSuggestionIcon(suggestion));
     item.appendChild(content);
     const textSpan = document.createElement('span');
     textSpan.className = 'suggestion-text';
-    textSpan.textContent = displayText;
+    // Long text is cut off with an ellipsis by CSS.
+    appendHighlighted(textSpan, suggestion.text, state.suggestionQuery, { emphasiseCompletion: suggestion.type === 'search' });
+    const detail = getSuggestionDetail(suggestion);
+    if (detail) {
+        const detailSpan = document.createElement('span');
+        detailSpan.className = 'suggestion-detail';
+        detailSpan.textContent = detail;
+        textSpan.appendChild(detailSpan);
+    }
     content.appendChild(textSpan);
 
     const rightContainer = document.createElement('div');
@@ -185,6 +250,8 @@ export async function handleDeleteSuggestion(suggestion, element) {
         const groupData = parentGroupElement.suggestionData;
         if (groupData?.items) {
             groupData.items = groupData.items.filter(item => item.url !== suggestion.url);
+            const countLabel = parentGroupElement.querySelector(':scope > .suggestion-content .suggestion-detail');
+            if (countLabel) countLabel.textContent = `${groupData.items.length} pages`;
         }
 
         if (sublist.childElementCount <= 1) {

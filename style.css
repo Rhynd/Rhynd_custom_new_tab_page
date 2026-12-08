@@ -761,3 +761,19 @@ body {
     margin: 12px 0;
     font-size: 14px;
 }
+
+/* --- Suggestion text: matched parts and secondary detail (site or page count) --- */
+.suggestion-text strong {
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+.suggestion-detail {
+    color: var(--icon-secondary-color);
+    font-size: 14px;
+}
+
+.suggestion-detail::before {
+    content: "·";
+    margin: 0 8px;
+}

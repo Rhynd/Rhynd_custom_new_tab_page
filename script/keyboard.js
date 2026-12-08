@@ -2,15 +2,21 @@ import { state } from './state.js';
 import { elements, clearSuggestions, handleDeleteGroupSuggestion, handleDeleteSuggestion } from './ui.js';
 import { showInitialSuggestions, fetchSuggestions } from './api.js';
 import { performSearch } from './utils.js';
+import { clearInlineCompletion, getInlineCompletionUrl } from './autocomplete.js';
 
 export function handleSearchInputKeyDown(event) {
     const selectedItem = elements.matchesList.querySelector('.suggestion-item.selected');
 
     switch (event.key) {
         case 'Escape':
-            if (elements.searchContainer.classList.contains('has-suggestions')) {
+            if (state.inlineCompletion && !selectedItem) {
+                // First Escape removes the inline completion, like the browser's address bar.
+                event.preventDefault(); // Otherwise the search input clears itself on Escape.
+                clearInlineCompletion({ removeText: true });
+            } else if (elements.searchContainer.classList.contains('has-suggestions')) {
                 // Arrowing through suggestions replaces the input text; put back what the user typed.
                 if (selectedItem && !state.isDisplayingInitialSuggestions) {
+                    event.preventDefault(); // Otherwise the search input clears itself on Escape.
                     elements.searchInput.value = state.originalUserQuery;
                 }
                 clearSuggestions();
@@ -24,6 +30,9 @@ export function handleSearchInputKeyDown(event) {
             event.preventDefault();
             if (selectedItem?.suggestionData) {
                 performSearch(selectedItem.suggestionData.url || selectedItem.suggestionData.text, event.shiftKey);
+            } else if (getInlineCompletionUrl()) {
+                // Open the page the completion came from (keeps http:// sites on http).
+                performSearch(getInlineCompletionUrl(), event.shiftKey);
             } else if (elements.searchInput.value.trim()) {
                 // Handled here rather than in the form's submit event, which has no shiftKey.
                 performSearch(elements.searchInput.value, event.shiftKey);
@@ -104,6 +113,9 @@ export function navigateSuggestions(key) {
     let currentIndex = items.findIndex(item => item.classList.contains('selected'));
 
     if (currentIndex === -1) {
+        // Moving into the list drops any inline completion, so the typed text can be restored later.
+        clearInlineCompletion({ removeText: true });
+        state.allowInlineCompletion = false;
         state.originalUserQuery = elements.searchInput.value;
     }
 

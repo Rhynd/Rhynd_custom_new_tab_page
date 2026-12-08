@@ -12,6 +12,8 @@ This is a browser extension that overrides the default new tab page with a custo
     *   **Browser Bookmarks**: Your saved bookmarks appear for quick access.
     *   **Browser History**: Matching pages from your browsing history.
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
+    *   **Smart Ranking**: History is ranked by how often and how recently you visit a site (typed visits count extra), matching text is shown in bold, and each page shows its site next to the title.
+*   **Inline Autocomplete**: Start typing a site you use often (e.g. `you`) and it completes to the address (`youtube.com`), like the browser's address bar. Press `Enter` to go there, keep typing to ignore it, or `Backspace`/`Escape` to remove it.
 *   **Quick Links**: Displays a grid of your most visited websites for one-click access (8 by default, adjustable in settings).
     *   **Customisable**: Add your own shortcuts, and pin, edit, remove or reorder any tile from its `⋮` menu (or drag tiles around). Pinned shortcuts come first; the remaining slots are filled with your most visited sites.
     *   Removed sites can be brought back from the settings panel.
@@ -49,7 +51,7 @@ The new tab page is designed to be fully navigable with your keyboard.
 | `Enter` | Navigates to the selected suggestion or performs a search. |
 | `Shift` + `Enter` | Opens the selected suggestion in a new background tab. |
 | `Delete` | Deletes the selected history item, or all history for the selected site group. |
-| `Escape` | Closes the suggestions (restoring what you typed) or blurs the search input. |
+| `Escape` | Removes an inline completion, then closes the suggestions (restoring what you typed), then blurs the search input. |
 
 ## Tech Stack
 

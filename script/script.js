@@ -7,6 +7,7 @@ import { initBackgroundManager } from './backgroundManager.js';
 import { loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
 import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
+import { extendInlineCompletion, clearInlineCompletion } from './autocomplete.js';
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
@@ -64,6 +65,7 @@ async function init() {
 
     elements.searchInput.addEventListener('focus', () => {
         state.userFocusedInput = true;
+        state.allowInlineCompletion = false;
         const query = elements.searchInput.value.trim();
         if (query.length > 0) {
             fetchSuggestions(query);
@@ -83,8 +85,16 @@ async function init() {
 
     const debouncedFetchSuggestions = debounce(fetchSuggestions, DEBOUNCE_DELAY);
 
-    elements.searchInput.addEventListener('input', () => {
+    elements.searchInput.addEventListener('input', (event) => {
+        // Offer inline URL completion only while typing forwards; deleting text shouldn't bring it back.
+        const isInsertion = event.inputType?.startsWith('insert') ?? false;
+        state.allowInlineCompletion = isInsertion;
         const query = elements.searchInput.value.trim();
+        if (isInsertion) {
+            extendInlineCompletion();
+        } else {
+            clearInlineCompletion();
+        }
         state.originalUserQuery = query;
         if (query.length > 0) {
             debouncedFetchSuggestions(query);
