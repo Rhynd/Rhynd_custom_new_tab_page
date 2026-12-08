@@ -4,6 +4,7 @@ import { displaySuggestions } from './ui.js';
 const MAX_INITIAL_HISTORY = 100;
 const MAX_QUERY_HISTORY = 50;
 const MAX_SUGGESTIONS = 10;
+// chrome.history.search only covers the last 24 hours unless a startTime is given, so searches pass startTime: 0.
 
 export function groupHistoryItems(historyItems) {
     const uniqueHistoryItems = [];
@@ -75,7 +76,7 @@ export function showInitialSuggestions() {
     state.abortController.abort();
     state.abortController = new AbortController();
 
-    chrome.history.search({ text: '', maxResults: MAX_INITIAL_HISTORY }, (historyItems) => {
+    chrome.history.search({ text: '', startTime: 0, maxResults: MAX_INITIAL_HISTORY }, (historyItems) => {
         const filtered = historyItems.filter(item => item.url && item.title !== 'New Tab');
         const suggestions = groupHistoryItems(filtered);
         displaySuggestions(suggestions, true);
@@ -108,7 +109,7 @@ export async function fetchSuggestions(query) {
         if (typeof chrome.history === 'undefined') return [];
         try {
             const items = await new Promise((resolve, reject) => {
-                chrome.history.search({ text: query, maxResults: MAX_QUERY_HISTORY }, (results) => {
+                chrome.history.search({ text: query, startTime: 0, maxResults: MAX_QUERY_HISTORY }, (results) => {
                     if (chrome.runtime.lastError) {
                         return reject(chrome.runtime.lastError);
                     }
