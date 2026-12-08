@@ -104,6 +104,12 @@
         </form>
     </dialog>
 
+    <!-- Undo toast shown after removing history -->
+    <div id="toast" class="toast" role="status" hidden>
+        <span id="toast-message"></span>
+        <button type="button" id="toast-undo" class="text-button">Undo</button>
+    </div>
+
     <!-- Settings button (bottom right, revealed on hover or keyboard focus) -->
     <button id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">

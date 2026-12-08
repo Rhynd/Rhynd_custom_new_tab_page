@@ -9,6 +9,7 @@ import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
 import { initRecentlyClosed } from './recentlyClosed.js';
 import { extendInlineCompletion, clearInlineCompletion } from './autocomplete.js';
+import { initHistoryUndo, onDeletionUndone } from './history.js';
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
@@ -140,6 +141,19 @@ async function init() {
 
     initQuickLinks();
     initRecentlyClosed();
+    initHistoryUndo();
+
+    // After undoing a history deletion, show the entries again if the suggestions are open.
+    onDeletionUndone(() => {
+        if (document.activeElement !== elements.searchInput) return;
+        if (!elements.searchContainer.classList.contains('has-suggestions')) return;
+        if (state.isDisplayingInitialSuggestions) {
+            showInitialSuggestions();
+        } else {
+            elements.searchInput.value = state.originalUserQuery;
+            fetchSuggestions(state.originalUserQuery.trim());
+        }
+    });
 }
 
 if (document.readyState === 'loading') {

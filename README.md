@@ -19,7 +19,7 @@ This is a browser extension that overrides the default new tab page with a custo
     *   Removed sites can be brought back from the settings panel.
 *   **Recently Closed**: The last few tabs and windows you closed are listed under the shortcuts; click one to reopen it (can be turned off in settings).
 *   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click for new tab), or hide it.
-*   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list.
+*   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list. A toast lets you undo it for a few seconds (or press `Ctrl` + `Z`).
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
 *   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button. From there you can:
@@ -52,6 +52,7 @@ The new tab page is designed to be fully navigable with your keyboard.
 | `Enter` | Navigates to the selected suggestion or performs a search. |
 | `Shift` + `Enter` | Opens the selected suggestion in a new background tab. |
 | `Delete` | Deletes the selected history item, or all history for the selected site group. |
+| `Ctrl` + `Z` | Undoes the last history deletion while its toast is showing. |
 | `Escape` | Removes an inline completion, then closes the suggestions (restoring what you typed), then blurs the search input. |
 
 ## Tech Stack

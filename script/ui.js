@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
-import { deleteDomainHistory } from './history.js';
+import { scheduleHistoryDeletion } from './history.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
@@ -232,8 +232,9 @@ export function createSuggestionItem(suggestion) {
 }
 
 export async function handleDeleteSuggestion(suggestion, element) {
-    if (suggestion.type === 'history' && suggestion.url && chrome.history) {
-        await new Promise(resolve => chrome.history.deleteUrl({ url: suggestion.url }, resolve));
+    if (suggestion.type === 'history' && suggestion.url) {
+        // Deleted after a short delay, so it can still be undone from the toast.
+        scheduleHistoryDeletion({ urls: [suggestion.url], message: 'Page removed from history' });
     }
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
@@ -285,7 +286,12 @@ export async function handleDeleteGroupSuggestion(groupSuggestion, groupElement)
     if (!groupSuggestion.isGroup || !groupSuggestion.items) return;
 
     // The group's text is the site's domain; remove all of its history, not only the pages listed.
-    await deleteDomainHistory(groupSuggestion.text, groupSuggestion.items.map(item => item.url).filter(Boolean));
+    // Deleted after a short delay, so it can still be undone from the toast.
+    scheduleHistoryDeletion({
+        urls: groupSuggestion.items.map(item => item.url).filter(Boolean),
+        domain: groupSuggestion.text,
+        message: `All history for ${groupSuggestion.text} removed`
+    });
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
     const deletedIndex = visibleItems.findIndex(item => item === groupElement);

@@ -2,6 +2,7 @@ import { state } from './state.js';
 import { displaySuggestions, clearSuggestions } from './ui.js';
 import { settings } from './settings.js';
 import { scoreHistoryItem, findInlineCompletion, applyInlineCompletion } from './autocomplete.js';
+import { isPendingDeletion } from './history.js';
 
 const MAX_INITIAL_HISTORY = 100;
 const MAX_QUERY_HISTORY = 50;
@@ -103,7 +104,7 @@ export function showInitialSuggestions() {
 
     chrome.history.search({ text: '', startTime: 0, maxResults: MAX_INITIAL_HISTORY }, (historyItems) => {
         if (signal.aborted) return;
-        const filtered = historyItems.filter(item => item.url && item.title !== 'New Tab');
+        const filtered = historyItems.filter(item => item.url && item.title !== 'New Tab' && !isPendingDeletion(item.url));
         const suggestions = groupHistoryItems(filtered);
         displaySuggestions(suggestions, true);
     });
@@ -140,7 +141,8 @@ export async function fetchSuggestions(query) {
                     if (chrome.runtime.lastError) {
                         return reject(chrome.runtime.lastError);
                     }
-                    resolve(results);
+                    // Leave out entries that were just removed but can still be undone.
+                    resolve(results.filter(item => !isPendingDeletion(item.url)));
                 });
             });
             return { suggestions: groupHistoryItems(items, query), items };
