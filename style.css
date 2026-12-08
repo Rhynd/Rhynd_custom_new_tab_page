@@ -815,7 +815,6 @@ body {
     background-color: rgba(44, 37, 12, 0.85); /* --surface-color, slightly see-through */
     border: 2px solid var(--secondary-accent);
     border-radius: 14px;
-    transition: border-color 0.2s;
 }
 
 /* Highlighted like the search bar and buttons, on hover or when an entry has keyboard focus */
