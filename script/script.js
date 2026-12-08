@@ -32,6 +32,8 @@ function init() {
 
     elements.geminiButton.addEventListener('mousedown', (e) => {
         e.preventDefault();
+        // Left click opens, middle click opens in a new tab; ignore right click and other buttons.
+        if (e.button !== 0 && e.button !== 1) return;
         const geminiUrl = 'https://gemini.google.com/';
         const openInNewTab = e.button === 1 || e.ctrlKey || e.metaKey;
 

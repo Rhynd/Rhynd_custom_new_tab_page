@@ -86,6 +86,7 @@ export function displaySuggestions(suggestions, isInitial = false) {
                 if (arrow) {
                     arrow.addEventListener('mousedown', (e) => {
                         e.preventDefault();
+                        if (e.button !== 0) return; // Only the left button toggles the group.
                         e.stopPropagation();
                         const isCurrentlyExpanded = item.classList.contains('expanded');
 
@@ -170,6 +171,7 @@ export function createSuggestionItem(suggestion) {
         deleteButton.title = `Remove this history item`;
         deleteButton.addEventListener('mousedown', (e) => {
             e.preventDefault();
+            if (e.button !== 0) return; // Only the left button deletes.
             e.stopPropagation();
             handleDeleteSuggestion(suggestion, item);
         });
@@ -181,6 +183,8 @@ export function createSuggestionItem(suggestion) {
             return;
         }
         e.preventDefault();
+        // Left click opens, middle click opens in a new tab; ignore right click and other buttons.
+        if (e.button !== 0 && e.button !== 1) return;
         e.stopPropagation();
         performSearch(suggestion.url || suggestion.text, e.button === 1 || e.ctrlKey || e.metaKey);
     });
