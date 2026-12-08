@@ -11,6 +11,7 @@ export function handleSearchInputKeyDown(event) {
             if (elements.searchContainer.classList.contains('has-suggestions')) {
                 // Arrowing through suggestions replaces the input text; put back what the user typed.
                 if (selectedItem && !state.isDisplayingInitialSuggestions) {
+                    event.preventDefault(); // Otherwise the search input clears itself on Escape.
                     elements.searchInput.value = state.originalUserQuery;
                 }
                 clearSuggestions();
