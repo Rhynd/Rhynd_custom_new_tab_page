@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Tab</title>
+    <!-- Applies the saved accent colour before the page is drawn -->
+    <script src="script/theme-preload.js"></script>
     <link rel="stylesheet" href="style.css">
     <script type="module" src="script/script.js"></script>
 </head>
@@ -207,6 +209,18 @@
                         <input type="range" min="0" max="20" step="1" data-setting="backgroundBlur" data-unit="px">
                         <output></output>
                     </span>
+                </label>
+            </section>
+
+            <section class="settings-section" aria-labelledby="settings-colours-title">
+                <h3 id="settings-colours-title">Colours</h3>
+                <label class="setting-row">
+                    <span>Accent colour</span>
+                    <select data-setting="accentMode"></select>
+                </label>
+                <label class="setting-row" id="accent-color-row" hidden>
+                    <span>Custom colour</span>
+                    <input type="color" data-setting="accentColor">
                 </label>
             </section>
 

@@ -457,8 +457,10 @@ body {
 
 /* --- Dialogs (settings panel) --- */
 .panel-dialog {
-    width: min(480px, calc(100vw - 32px));
+    width: min(520px, calc(100vw - 32px));
     max-height: calc(100vh - 64px);
+    scrollbar-width: thin; /* Shown when the window is too short for the whole panel */
+    scrollbar-color: var(--secondary-accent) transparent;
     padding: 0;
     border: 3px solid var(--secondary-accent);
     border-radius: 18px;
@@ -627,6 +629,31 @@ body {
 .panel-dialog button:focus-visible {
     outline: 2px solid var(--primary-accent);
     outline-offset: 2px;
+}
+
+.panel-dialog input[type="color"] {
+    width: 48px;
+    height: 30px;
+    padding: 3px;
+    background-color: var(--hover-color);
+    border: 1px solid var(--secondary-accent);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.panel-dialog input[type="color"]:hover,
+.panel-dialog input[type="color"]:focus-visible {
+    border-color: var(--primary-accent);
+    outline: none;
+}
+
+.panel-dialog input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.panel-dialog input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 5px;
 }
 
 .panel-dialog input[type="checkbox"],

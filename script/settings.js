@@ -52,6 +52,12 @@ export const AI_ASSISTANTS = {
     none: { name: 'Hidden', url: null }
 };
 
+export const ACCENT_MODES = {
+    default: { name: 'Gold (default)' },
+    custom: { name: 'Custom colour' },
+    background: { name: 'Match background' }
+};
+
 export const DEFAULT_SETTINGS = Object.freeze({
     searchEngine: 'google',
     googleSuggestions: true, // Suggestions from the chosen search engine (the name predates the engine choice).
@@ -60,7 +66,9 @@ export const DEFAULT_SETTINGS = Object.freeze({
     quickLinksCount: 8,
     showRecentlyClosed: true,
     backgroundDim: 0, // Percent of black overlay.
-    backgroundBlur: 0 // Pixels.
+    backgroundBlur: 0, // Pixels.
+    accentMode: 'default',
+    accentColor: '#dec663' // The picker's colour for accentMode 'custom'; starts as the default gold.
 });
 
 // Live settings object; always holds a complete, valid set of values.
@@ -72,6 +80,8 @@ function isValid(key, value) {
     if (!(key in DEFAULT_SETTINGS) || typeof value !== typeof DEFAULT_SETTINGS[key]) return false;
     if (key === 'searchEngine') return value in SEARCH_ENGINES;
     if (key === 'aiAssistant') return value in AI_ASSISTANTS;
+    if (key === 'accentMode') return value in ACCENT_MODES;
+    if (key === 'accentColor') return /^#[0-9a-f]{6}$/i.test(value);
     if (typeof value === 'number') return Number.isFinite(value) && value >= 0;
     return true;
 }

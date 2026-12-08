@@ -4,6 +4,7 @@ import { fetchSuggestions, showInitialSuggestions } from './api.js';
 import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
 import { initBackgroundManager } from './backgroundManager.js';
+import { initTheme } from './theme.js';
 import { settings, loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
 import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
@@ -44,6 +45,7 @@ function openAiAssistant(inNewTab) {
 async function init() {
     await loadSettings();
     initBackgroundManager();
+    initTheme();
 
     if (!elements.searchForm || !elements.searchInput || !elements.aiButton || !elements.matchesList || !elements.quickLinksGrid || !elements.searchContainer) {
         console.error("Required elements not found. Check your HTML IDs and classes.");

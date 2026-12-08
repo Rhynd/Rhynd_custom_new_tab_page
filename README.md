@@ -27,6 +27,7 @@ This is a browser extension that overrides the default new tab page with a custo
     *   Turn search suggestions, or recent history when focusing the search bar, on or off.
     *   Set how many shortcuts are shown, and show or hide recently closed tabs.
     *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
+    *   Change the accent colour: the default gold, a colour of your choice, or one matched to the background image.
 
     Settings are saved with `chrome.storage.sync`, so they follow your browser profile if sync is on.
 

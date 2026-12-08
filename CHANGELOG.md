@@ -10,6 +10,7 @@
 *   **Suggestions from your search engine**: suggestions now come from the engine you choose instead of always from Google.
 *   **Smarter suggestions**: history ranked by how often and how recently you visit a site, matching text in bold, the site shown next to each page, and inline address completion (`you` → `youtube.com`).
 *   **Undo for history deletion**: a toast (or `Ctrl` + `Z`) brings removed history back for a few seconds.
+*   **Accent colour**: keep the gold theme, pick your own colour, or match it to the background image.
 *   Extension icons.
 
 ### Fixed
