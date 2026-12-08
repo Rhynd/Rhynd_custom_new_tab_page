@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     historyOnFocus: true,
     aiAssistant: 'gemini',
     quickLinksCount: 8,
+    showRecentlyClosed: true,
     backgroundDim: 0, // Percent of black overlay.
     backgroundBlur: 0 // Pixels.
 });

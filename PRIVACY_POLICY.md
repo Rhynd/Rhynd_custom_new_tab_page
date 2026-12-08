@@ -24,7 +24,11 @@ To provide its features, the extension needs permission to access certain data s
     *   **Why?** To provide relevant suggestions from your saved bookmarks as you type in the search bar.
     *   **Usage:** Your bookmarks are queried locally to be included in the search suggestions. The extension only reads bookmark data; it does not modify or delete your bookmarks.
 
-4.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
+4.  **Recently Closed Tabs (`sessions` permission)**:
+    *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click.
+    *   **Usage:** The list is read locally from your browser when the page opens and is never stored or sent anywhere. It can be turned off in the settings panel.
+
+5.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
     *   **Why?** To allow you to upload and save a custom background image for your new tab page, and to save your settings.
     *   **Usage:** The image you upload is converted and saved entirely locally within your browser's extension storage. This data never leaves your device and is not sent to any external server.
     *   **Settings:** Your preferences (search engine, AI assistant button, shortcut count, background dim and blur) and your custom shortcuts (the addresses and names of shortcuts you add, pin or remove) are saved in the browser's extension sync storage. If you have browser sync turned on, your browser syncs them to your other devices through your browser account; they are never sent to the developer.

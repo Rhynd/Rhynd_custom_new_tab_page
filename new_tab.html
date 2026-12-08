@@ -51,6 +51,12 @@
         <!-- Grid of shortcuts: pinned/added shortcuts first, then most visited sites -->
         <div id="quick-links-grid" class="quick-links-grid"></div>
 
+        <!-- Recently closed tabs and windows (hidden when there are none or it's turned off in settings) -->
+        <section id="recently-closed" class="recently-closed" aria-labelledby="recently-closed-title" hidden>
+            <h2 id="recently-closed-title">Recently closed</h2>
+            <ul id="recently-closed-list" class="recently-closed-list"></ul>
+        </section>
+
     </div>
 
     <!-- Icons cloned into suggestion items (a <template> is never rendered, and its IDs don't leak into the page) -->
@@ -153,6 +159,10 @@
                         <button type="button" id="reset-shortcuts-btn" class="text-button">Reset</button>
                     </span>
                 </div>
+                <label class="setting-row">
+                    <span>Show recently closed tabs</span>
+                    <input type="checkbox" data-setting="showRecentlyClosed">
+                </label>
             </section>
 
             <section class="settings-section" aria-labelledby="settings-background-title">

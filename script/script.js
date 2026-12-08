@@ -7,6 +7,7 @@ import { initBackgroundManager } from './backgroundManager.js';
 import { loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
 import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
+import { initRecentlyClosed } from './recentlyClosed.js';
 import { extendInlineCompletion, clearInlineCompletion } from './autocomplete.js';
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
@@ -138,6 +139,7 @@ async function init() {
     });
 
     initQuickLinks();
+    initRecentlyClosed();
 }
 
 if (document.readyState === 'loading') {

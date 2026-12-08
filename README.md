@@ -17,6 +17,7 @@ This is a browser extension that overrides the default new tab page with a custo
 *   **Quick Links**: Displays a grid of your most visited websites for one-click access (8 by default, adjustable in settings).
     *   **Customisable**: Add your own shortcuts, and pin, edit, remove or reorder any tile from its `⋮` menu (or drag tiles around). Pinned shortcuts come first; the remaining slots are filled with your most visited sites.
     *   Removed sites can be brought back from the settings panel.
+*   **Recently Closed**: The last few tabs and windows you closed are listed under the shortcuts; click one to reopen it (can be turned off in settings).
 *   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click for new tab), or hide it.
 *   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list.
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
@@ -24,7 +25,7 @@ This is a browser extension that overrides the default new tab page with a custo
 *   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button. From there you can:
     *   Choose the search engine (Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button.
     *   Turn Google suggestions, or recent history when focusing the search bar, on or off.
-    *   Set how many shortcuts are shown.
+    *   Set how many shortcuts are shown, and show or hide recently closed tabs.
     *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
 
     Settings are saved with `chrome.storage.sync`, so they follow your browser profile if sync is on.

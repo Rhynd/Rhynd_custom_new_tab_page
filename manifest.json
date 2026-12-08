@@ -12,7 +12,8 @@
     "bookmarks",
     "storage",
     "unlimitedStorage",
-    "favicon"
+    "favicon",
+    "sessions"
   ],
   "host_permissions": [
     "https://suggestqueries.google.com/*"
