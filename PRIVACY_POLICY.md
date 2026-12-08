@@ -1,6 +1,6 @@
 # Privacy Policy for Rhynd's Custom New Tab Page
 
-**Last Updated:** `09/05/2026`
+**Last Updated:** `08/12/2026`
 
 Thank you for using Rhynd's Custom New Tab Page. This privacy policy explains what information the extension accesses and how it is used. Your privacy is important to us, and this extension is designed to be as transparent as possible.
 
@@ -24,11 +24,7 @@ To provide its features, the extension needs permission to access certain data s
     *   **Why?** To provide relevant suggestions from your saved bookmarks as you type in the search bar.
     *   **Usage:** Your bookmarks are queried locally to be included in the search suggestions. The extension only reads bookmark data; it does not modify or delete your bookmarks.
 
-4.  **Network Request Modification (`declarativeNetRequest` permission)**:
-    *   **Why?** To ensure that search suggestions from Google are fetched correctly and securely.
-    *   **Usage:** The extension uses this permission to apply a rule that modifies the Google suggestion service URL. This is a secure method that does not involve reading or intercepting the content of your network traffic.
-
-5.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
+4.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
     *   **Why?** To allow you to upload and save a custom background image for your new tab page.
     *   **Usage:** The image you upload is converted and saved entirely locally within your browser's extension storage. This data never leaves your device and is not sent to any external server.
 

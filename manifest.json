@@ -10,26 +10,14 @@
     "history",
     "topSites",
     "bookmarks",
-    "declarativeNetRequest",
     "storage",
     "unlimitedStorage",
     "favicon"
   ],
   "host_permissions": [
-    "https://www.google.com/*",
-    "https://suggestqueries.google.com/*",
-    "https://t2.gstatic.com/*"
+    "https://suggestqueries.google.com/*"
   ],
-  "declarative_net_request": {
-    "rule_resources": [
-      {
-        "id": "rules",
-        "enabled": true,
-        "path": "rules.json"
-      }
-    ]
-  },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://www.google.com; img-src 'self' data: https://t2.gstatic.com"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com; img-src 'self' data:"
   }
 }
