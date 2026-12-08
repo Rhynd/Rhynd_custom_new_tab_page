@@ -74,8 +74,11 @@ export function handleGlobalKeyDown(event) {
     const target = event.target;
     const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
     const isActionKey = event.key.length === 1 || event.key === 'Enter';
+    // Enter and Space activate focused links and buttons, so leave those keys to them.
+    const isOnControl = Boolean(target.closest?.('a[href], button, [role="button"]'));
+    const activatesControl = event.key === 'Enter' || event.key === ' ';
 
-    if (!isTyping && isActionKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (!isTyping && isActionKey && !(isOnControl && activatesControl) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         if (event.key === 'Enter') {
             event.preventDefault();
             elements.searchInput.focus();

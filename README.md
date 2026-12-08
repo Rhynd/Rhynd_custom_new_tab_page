@@ -28,7 +28,8 @@ The new tab page is designed to be fully navigable with your keyboard.
 | Key | Action |
 | --- | --- |
 | Any Character (`a`, `b`, `1`, etc.) | Focuses the search bar and starts typing. |
-| `Enter` | Focuses the search bar and shows history suggestions. |
+| `Enter` | Focuses the search bar and shows history suggestions (when no link or button is focused). |
+| `Tab`, then `Enter` | Opens the focused quick link or activates the focused button (e.g. Gemini). |
 
 ### In the Search Bar
 
