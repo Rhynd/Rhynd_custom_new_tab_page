@@ -3,6 +3,7 @@
 // Model: `pinned` shortcuts are shown first, in the user's order. The remaining slots are filled with
 // most visited sites that are neither pinned nor `hidden`. Stored in chrome.storage.sync.
 
+import { t, onLanguageChanged } from './i18n.js';
 import { settings, onSettingsChanged } from './settings.js';
 import { toNavigableUrl } from './utils.js';
 
@@ -98,10 +99,10 @@ function createTile(tile, index) {
     const menuButton = document.createElement('button');
     menuButton.type = 'button';
     menuButton.className = 'link-menu-button';
-    menuButton.setAttribute('aria-label', `Options for ${label.textContent}`);
+    menuButton.setAttribute('aria-label', t('optionsFor', { name: label.textContent }));
     menuButton.setAttribute('aria-haspopup', 'menu');
     menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.title = 'Options';
+    menuButton.title = t('options');
     menuButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>';
     menuButton.addEventListener('click', () => openMenu(index, menuButton));
 
@@ -113,14 +114,14 @@ function createAddTile() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'link-item add-link-item';
-    button.title = 'Add shortcut';
+    button.title = t('addShortcut');
 
     const icon = document.createElement('div');
     icon.className = 'link-icon';
     icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
 
     const label = document.createElement('span');
-    label.textContent = 'Add shortcut';
+    label.textContent = t('addShortcutTile');
 
     button.append(icon, label);
     button.addEventListener('click', () => openLinkDialog(null));
@@ -330,7 +331,7 @@ function openLinkDialog(index) {
     const tile = index === null ? null : allTiles[index];
 
     dialog.editIndex = index;
-    dialog.querySelector('#link-dialog-title').textContent = tile ? 'Edit shortcut' : 'Add shortcut';
+    dialog.querySelector('#link-dialog-title').textContent = tile ? t('editShortcut') : t('addShortcut');
     dialog.querySelector('#link-name').value = tile?.title ?? '';
     dialog.querySelector('#link-url').value = tile?.url ?? '';
     dialog.querySelector('#link-error').textContent = '';
@@ -349,7 +350,7 @@ function bindLinkDialog() {
         const rawUrl = dialog.querySelector('#link-url').value.trim();
         const url = toNavigableUrl(rawUrl);
         if (!url || !/^https?:/i.test(url)) {
-            error.textContent = 'Enter a web address, like example.com';
+            error.textContent = t('linkUrlError');
             dialog.querySelector('#link-url').focus();
             return;
         }
@@ -436,8 +437,8 @@ function bindSettingsButtons() {
         if (restoreButton) {
             restoreButton.disabled = model.hidden.length === 0;
             restoreButton.textContent = model.hidden.length > 0
-                ? `Restore removed (${model.hidden.length})`
-                : 'Restore removed';
+                ? t('restoreRemovedCount', { count: model.hidden.length })
+                : t('restoreRemoved');
         }
         if (resetButton) resetButton.disabled = model.hidden.length === 0 && model.pinned.length === 0;
     };
@@ -463,6 +464,10 @@ export async function initQuickLinks() {
 
     onSettingsChanged((changed) => {
         if ('quickLinksCount' in changed) render();
+    });
+    onLanguageChanged(() => {
+        listeners.forEach(listener => listener()); // Settings buttons' labels.
+        render();
     });
 
     // Keep other open new tab pages in sync.

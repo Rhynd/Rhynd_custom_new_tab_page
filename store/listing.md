@@ -43,6 +43,7 @@ ALSO
 • A button for your AI assistant: Gemini, Copilot, ChatGPT or Claude.
 • Upload your own background, and dim or blur it.
 • Fully usable with the keyboard: start typing anywhere to search.
+• Available in English and French.
 
 PRIVACY
 Everything stays in your browser. The extension has no servers and collects nothing. The only data sent anywhere is what you type in the search bar (to your chosen search engine for suggestions, which you can turn off) and the searches you make with your chosen search engine.

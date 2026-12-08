@@ -1,4 +1,5 @@
 import { settings, onSettingsChanged } from './settings.js';
+import { t } from './i18n.js';
 
 const STORAGE_KEY = 'customBackground';
 const listeners = new Set();
@@ -52,7 +53,7 @@ export async function hasCustomBackground() {
 export function setCustomBackground(file) {
     return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith('image/')) {
-            reject(new Error('Please choose an image file.'));
+            reject(new Error(t('imageNotImage')));
             return;
         }
         const reader = new FileReader();

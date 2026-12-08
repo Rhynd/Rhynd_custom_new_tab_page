@@ -32,6 +32,11 @@ body {
     overscroll-behavior: none;
 }
 
+/* Hidden until translated (set by preload.js when the page will be shown in French) */
+html.translating body {
+    visibility: hidden;
+}
+
 /* Elements with display rules still need to disappear when hidden */
 [hidden] {
     display: none !important;

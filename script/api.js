@@ -4,6 +4,9 @@ import { settings, getSearchEngine, hasSuggestPermission } from './settings.js';
 import { scoreHistoryItem, findInlineCompletion, applyInlineCompletion } from './autocomplete.js';
 import { isPendingDeletion } from './history.js';
 
+// Titles of new tab pages in history, which aren't worth suggesting.
+const NEW_TAB_TITLES = new Set(['New Tab', 'New tab', 'Nouvel onglet']);
+
 const MAX_INITIAL_HISTORY = 100;
 const MAX_QUERY_HISTORY = 50;
 const MAX_SUGGESTIONS = 10;
@@ -104,7 +107,7 @@ export function showInitialSuggestions() {
 
     chrome.history.search({ text: '', startTime: 0, maxResults: MAX_INITIAL_HISTORY }, (historyItems) => {
         if (signal.aborted) return;
-        const filtered = historyItems.filter(item => item.url && item.title !== 'New Tab' && !isPendingDeletion(item.url));
+        const filtered = historyItems.filter(item => item.url && !NEW_TAB_TITLES.has(item.title) && !isPendingDeletion(item.url));
         const suggestions = groupHistoryItems(filtered);
         displaySuggestions(suggestions, true);
     });

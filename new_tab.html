@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Tab</title>
-    <!-- Applies the saved accent colour before the page is drawn -->
-    <script src="script/theme-preload.js"></script>
+    <!-- Applies the saved accent colour and language before the page is drawn -->
+    <script src="script/preload.js"></script>
     <link rel="stylesheet" href="style.css">
     <script type="module" src="script/script.js"></script>
 </head>
@@ -37,7 +37,7 @@
                         aria-autocomplete="both" aria-expanded="false">
                 </form>
                 <!-- Container for search suggestions, hidden by default -->
-                <div id="matches-list" role="listbox" aria-label="Suggestions"></div>
+                <div id="matches-list" role="listbox" aria-label="Suggestions" data-i18n-attr="aria-label:suggestionsListLabel"></div>
                 <!-- Read out by screen readers when suggestions appear -->
                 <div id="search-announcer" class="visually-hidden" role="status"></div>
             </div>
@@ -68,7 +68,7 @@
 
         <!-- Recently closed tabs and windows (hidden when there are none or it's turned off in settings) -->
         <section id="recently-closed" class="recently-closed" aria-labelledby="recently-closed-title" hidden>
-            <h2 id="recently-closed-title">Recently closed</h2>
+            <h2 id="recently-closed-title" data-i18n="recentlyClosed">Recently closed</h2>
             <ul id="recently-closed-list" class="recently-closed-list"></ul>
         </section>
 
@@ -88,13 +88,13 @@
     </template>
 
     <!-- Options menu for a shortcut tile (positioned next to the tile's button when opened) -->
-    <div id="link-menu" class="link-menu" role="menu" aria-label="Shortcut options" hidden>
-        <button type="button" role="menuitem" data-action="pin">Pin</button>
-        <button type="button" role="menuitem" data-action="unpin">Unpin</button>
-        <button type="button" role="menuitem" data-action="edit">Edit…</button>
-        <button type="button" role="menuitem" data-action="move-left">Move left</button>
-        <button type="button" role="menuitem" data-action="move-right">Move right</button>
-        <button type="button" role="menuitem" data-action="remove">Remove</button>
+    <div id="link-menu" class="link-menu" role="menu" aria-label="Shortcut options" data-i18n-attr="aria-label:shortcutOptions" hidden>
+        <button type="button" role="menuitem" data-action="pin" data-i18n="menuPin">Pin</button>
+        <button type="button" role="menuitem" data-action="unpin" data-i18n="menuUnpin">Unpin</button>
+        <button type="button" role="menuitem" data-action="edit" data-i18n="menuEdit">Edit…</button>
+        <button type="button" role="menuitem" data-action="move-left" data-i18n="menuMoveLeft">Move left</button>
+        <button type="button" role="menuitem" data-action="move-right" data-i18n="menuMoveRight">Move right</button>
+        <button type="button" role="menuitem" data-action="remove" data-i18n="menuRemove">Remove</button>
     </div>
 
     <!-- Add / edit shortcut dialog -->
@@ -104,17 +104,17 @@
                 <h2 id="link-dialog-title">Add shortcut</h2>
             </div>
             <label class="field">
-                <span>Name</span>
+                <span data-i18n="linkName">Name</span>
                 <input type="text" id="link-name" maxlength="100" autocomplete="off">
             </label>
             <label class="field">
-                <span>URL</span>
+                <span data-i18n="linkUrl">URL</span>
                 <input type="text" id="link-url" autocomplete="off" spellcheck="false" placeholder="example.com">
             </label>
             <p id="link-error" class="setting-status" role="alert"></p>
             <div class="dialog-footer">
-                <button type="button" id="link-cancel" class="text-button">Cancel</button>
-                <button type="submit" class="text-button primary">Save</button>
+                <button type="button" id="link-cancel" class="text-button" data-i18n="cancel">Cancel</button>
+                <button type="submit" class="text-button primary" data-i18n="save">Save</button>
             </div>
         </form>
     </dialog>
@@ -122,11 +122,11 @@
     <!-- Undo toast shown after removing history -->
     <div id="toast" class="toast" role="status" hidden>
         <span id="toast-message"></span>
-        <button type="button" id="toast-undo" class="text-button">Undo</button>
+        <button type="button" id="toast-undo" class="text-button" data-i18n="undo">Undo</button>
     </div>
 
     <!-- Settings button (bottom right, revealed on hover or keyboard focus) -->
-    <button id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings">
+    <button id="settings-btn" class="settings-btn" aria-label="Settings" title="Settings" data-i18n-attr="aria-label:settings;title:settings">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
         </svg>
@@ -136,8 +136,8 @@
     <dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-title">
         <div class="dialog-content">
             <div class="dialog-header">
-                <h2 id="settings-title">Settings</h2>
-                <button type="button" id="settings-close" class="icon-button" aria-label="Close settings" title="Close">
+                <h2 id="settings-title" data-i18n="settings">Settings</h2>
+                <button type="button" id="settings-close" class="icon-button" aria-label="Close settings" title="Close" data-i18n-attr="aria-label:closeSettings;title:close">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                     </svg>
@@ -145,9 +145,9 @@
             </div>
 
             <section class="settings-section" aria-labelledby="settings-search-title">
-                <h3 id="settings-search-title">Search</h3>
+                <h3 id="settings-search-title" data-i18n="sectionSearch">Search</h3>
                 <label class="setting-row">
-                    <span>Search engine</span>
+                    <span data-i18n="searchEngine">Search engine</span>
                     <select data-setting="searchEngine"></select>
                 </label>
                 <label class="setting-row">
@@ -156,57 +156,57 @@
                 </label>
                 <p id="suggestions-status" class="setting-status" role="status"></p>
                 <label class="setting-row">
-                    <span>Show recent history when the search bar is focused</span>
+                    <span data-i18n="historyOnFocus">Show recent history when the search bar is focused</span>
                     <input type="checkbox" data-setting="historyOnFocus">
                 </label>
                 <label class="setting-row">
-                    <span>AI assistant button</span>
+                    <span data-i18n="aiButton">AI assistant button</span>
                     <select data-setting="aiAssistant"></select>
                 </label>
             </section>
 
             <section class="settings-section" aria-labelledby="settings-shortcuts-title">
-                <h3 id="settings-shortcuts-title">Shortcuts</h3>
+                <h3 id="settings-shortcuts-title" data-i18n="sectionShortcuts">Shortcuts</h3>
                 <label class="setting-row">
-                    <span>Number of shortcuts</span>
+                    <span data-i18n="shortcutCount">Number of shortcuts</span>
                     <span class="range-control">
                         <input type="range" min="0" max="16" step="1" data-setting="quickLinksCount">
                         <output></output>
                     </span>
                 </label>
                 <div class="setting-row">
-                    <span>Removed and rearranged shortcuts</span>
+                    <span data-i18n="removedShortcuts">Removed and rearranged shortcuts</span>
                     <span class="button-group">
                         <button type="button" id="restore-hidden-btn" class="text-button">Restore removed</button>
-                        <button type="button" id="reset-shortcuts-btn" class="text-button">Reset</button>
+                        <button type="button" id="reset-shortcuts-btn" class="text-button" data-i18n="reset">Reset</button>
                     </span>
                 </div>
                 <label class="setting-row">
-                    <span>Show recently closed tabs</span>
+                    <span data-i18n="showRecentlyClosed">Show recently closed tabs</span>
                     <input type="checkbox" data-setting="showRecentlyClosed">
                 </label>
             </section>
 
             <section class="settings-section" aria-labelledby="settings-background-title">
-                <h3 id="settings-background-title">Background</h3>
+                <h3 id="settings-background-title" data-i18n="sectionBackground">Background</h3>
                 <div class="setting-row">
-                    <span>Image</span>
+                    <span data-i18n="image">Image</span>
                     <span class="button-group">
-                        <button type="button" id="bg-upload-btn" class="text-button">Upload image…</button>
-                        <button type="button" id="bg-reset-btn" class="text-button">Use default</button>
+                        <button type="button" id="bg-upload-btn" class="text-button" data-i18n="uploadImage">Upload image…</button>
+                        <button type="button" id="bg-reset-btn" class="text-button" data-i18n="useDefault">Use default</button>
                     </span>
                     <input type="file" id="bg-upload" accept="image/*" hidden>
                 </div>
                 <p id="bg-status" class="setting-status" role="status"></p>
                 <label class="setting-row">
-                    <span>Dim</span>
+                    <span data-i18n="dim">Dim</span>
                     <span class="range-control">
                         <input type="range" min="0" max="80" step="5" data-setting="backgroundDim" data-unit="%">
                         <output></output>
                     </span>
                 </label>
                 <label class="setting-row">
-                    <span>Blur</span>
+                    <span data-i18n="blur">Blur</span>
                     <span class="range-control">
                         <input type="range" min="0" max="20" step="1" data-setting="backgroundBlur" data-unit="px">
                         <output></output>
@@ -215,19 +215,27 @@
             </section>
 
             <section class="settings-section" aria-labelledby="settings-colours-title">
-                <h3 id="settings-colours-title">Colours</h3>
+                <h3 id="settings-colours-title" data-i18n="sectionColours">Colours</h3>
                 <label class="setting-row">
-                    <span>Accent colour</span>
+                    <span data-i18n="accentColour">Accent colour</span>
                     <select data-setting="accentMode"></select>
                 </label>
                 <label class="setting-row" id="accent-color-row" hidden>
-                    <span>Custom colour</span>
+                    <span data-i18n="customColour">Custom colour</span>
                     <input type="color" data-setting="accentColor">
                 </label>
             </section>
 
+            <section class="settings-section" aria-labelledby="settings-language-title">
+                <h3 id="settings-language-title" data-i18n="sectionLanguage">Language</h3>
+                <label class="setting-row">
+                    <span data-i18n="language">Language</span>
+                    <select data-setting="language"></select>
+                </label>
+            </section>
+
             <div class="dialog-footer">
-                <button type="button" id="settings-reset" class="text-button">Reset settings</button>
+                <button type="button" id="settings-reset" class="text-button" data-i18n="resetSettings">Reset settings</button>
             </div>
         </div>
     </dialog>

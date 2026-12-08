@@ -1,11 +1,20 @@
-import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS, ACCENT_MODES } from './settings.js';
+import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS, ACCENT_MODES, LANGUAGES } from './settings.js';
+import { t, onLanguageChanged } from './i18n.js';
 import { setCustomBackground, resetBackground, hasCustomBackground, onBackgroundChanged } from './backgroundManager.js';
 
 const SELECT_OPTIONS = {
     searchEngine: SEARCH_ENGINES,
     aiAssistant: AI_ASSISTANTS,
-    accentMode: ACCENT_MODES
+    accentMode: ACCENT_MODES,
+    language: LANGUAGES
 };
+
+/** Fills a settings dropdown with its options, named in the current language. */
+function fillSelect(control, options) {
+    control.replaceChildren(...Object.entries(options).map(([value, option]) =>
+        new Option(option.nameKey ? t(option.nameKey) : option.name, value)));
+    control.value = String(settings[control.dataset.setting]);
+}
 
 function getControls(dialog) {
     return Array.from(dialog.querySelectorAll('[data-setting]'));
@@ -37,11 +46,11 @@ function syncControls(dialog) {
 /** Names the chosen engine in the suggestions setting, and says if the browser hasn't allowed its suggestions. */
 async function syncSuggestionsInfo(dialog) {
     const engine = getSearchEngine();
-    dialog.querySelector('#suggestions-label').textContent = `Show ${engine.name} suggestions while typing`;
+    dialog.querySelector('#suggestions-label').textContent = t('showSuggestions', { engine: engine.name });
     const allowed = !settings.googleSuggestions || await hasSuggestPermission(engine);
     dialog.querySelector('#suggestions-status').textContent = allowed
         ? ''
-        : `Suggestions from ${engine.name} need your permission. Turn this setting off and on again to allow them.`;
+        : t('suggestionsPermission', { engine: engine.name });
 }
 
 /**
@@ -65,9 +74,8 @@ function bindControls(dialog) {
         const key = control.dataset.setting;
 
         if (control.tagName === 'SELECT' && SELECT_OPTIONS[key]) {
-            for (const [value, { name }] of Object.entries(SELECT_OPTIONS[key])) {
-                control.add(new Option(name, value));
-            }
+            fillSelect(control, SELECT_OPTIONS[key]);
+            onLanguageChanged(() => fillSelect(control, SELECT_OPTIONS[key]));
         }
 
         if (control.type === 'range' || control.type === 'color') {
@@ -120,7 +128,7 @@ function bindBackgroundControls(dialog) {
             await setCustomBackground(file);
             setStatus('');
         } catch (error) {
-            setStatus(error.message || 'The image could not be saved.');
+            setStatus(error.message || t('imageSaveFailed'));
         }
     });
 
@@ -188,4 +196,5 @@ export function initSettingsPanel() {
     });
 
     bindExternalOpening();
+    onLanguageChanged(() => syncSuggestionsInfo(dialog));
 }

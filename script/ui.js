@@ -1,6 +1,7 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
 import { scheduleHistoryDeletion } from './history.js';
+import { t } from './i18n.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
@@ -133,7 +134,7 @@ export function displaySuggestions(suggestions, isInitial = false) {
         }
 
         const count = suggestions.length;
-        announce(`${count} ${count === 1 ? 'suggestion' : 'suggestions'}, use the up and down arrow keys to choose`);
+        announce(t('suggestionsAnnounce', { count }));
     } else {
         clearSuggestions();
     }
@@ -197,7 +198,7 @@ function appendHighlighted(parent, text, query, { emphasiseCompletion = false } 
 /** Secondary text shown after a suggestion: the site for pages, the page count for site groups. */
 function getSuggestionDetail(suggestion) {
     if (suggestion.isGroup) {
-        return `${suggestion.items.length} pages`;
+        return t('groupPages', { count: suggestion.items.length });
     }
     if (suggestion.url && (suggestion.type === 'history' || suggestion.type === 'bookmark')) {
         try {
@@ -252,8 +253,8 @@ export function createSuggestionItem(suggestion) {
         const deleteButton = document.createElement('button');
         deleteButton.className = 'suggestion-delete-button';
         deleteButton.type = 'button';
-        deleteButton.title = 'Remove this history item';
-        deleteButton.setAttribute('aria-label', 'Remove this history item');
+        deleteButton.title = t('removeHistoryItem');
+        deleteButton.setAttribute('aria-label', t('removeHistoryItem'));
         deleteButton.tabIndex = -1; // From the keyboard, the Delete key removes the selected row.
         deleteButton.addEventListener('mousedown', (e) => {
             e.preventDefault();
@@ -281,7 +282,7 @@ export function createSuggestionItem(suggestion) {
 export async function handleDeleteSuggestion(suggestion, element) {
     if (suggestion.type === 'history' && suggestion.url) {
         // Deleted after a short delay, so it can still be undone from the toast.
-        scheduleHistoryDeletion({ urls: [suggestion.url], message: 'Page removed from history' });
+        scheduleHistoryDeletion({ urls: [suggestion.url], message: t('pageRemoved') });
     }
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
@@ -299,7 +300,7 @@ export async function handleDeleteSuggestion(suggestion, element) {
         if (groupData?.items) {
             groupData.items = groupData.items.filter(item => item.url !== suggestion.url);
             const countLabel = parentGroupElement.querySelector(':scope > .suggestion-content .suggestion-detail');
-            if (countLabel) countLabel.textContent = `${groupData.items.length} pages`;
+            if (countLabel) countLabel.textContent = t('groupPages', { count: groupData.items.length });
         }
 
         if (sublist.childElementCount <= 1) {
@@ -337,7 +338,7 @@ export async function handleDeleteGroupSuggestion(groupSuggestion, groupElement)
     scheduleHistoryDeletion({
         urls: groupSuggestion.items.map(item => item.url).filter(Boolean),
         domain: groupSuggestion.text,
-        message: `All history for ${groupSuggestion.text} removed`
+        message: t('siteHistoryRemoved', { site: groupSuggestion.text })
     });
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));

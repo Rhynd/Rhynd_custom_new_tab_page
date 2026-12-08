@@ -1,3 +1,5 @@
+// First, so the page's text is translated before anything else runs.
+import { setLanguage, onLanguageChanged, t } from './i18n.js';
 import { state } from './state.js';
 import { elements, clearSuggestions, initListAccessibility } from './ui.js';
 import { fetchSuggestions, showInitialSuggestions } from './api.js';
@@ -22,7 +24,7 @@ function showAiIcon(name) {
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
-    const label = `Search ${getSearchEngine().name} or type a URL`;
+    const label = t('searchPlaceholder', { engine: getSearchEngine().name });
     elements.searchInput.placeholder = label;
     elements.searchInput.title = label;
     elements.searchInput.setAttribute('aria-label', label);
@@ -32,8 +34,8 @@ function applySearchEngine() {
 function applyAiAssistant() {
     const assistant = getAiAssistant();
     elements.aiButton.hidden = !assistant.url;
-    elements.aiButton.title = `Open ${assistant.name}`;
-    elements.aiButton.setAttribute('aria-label', `Open ${assistant.name}`);
+    elements.aiButton.title = t('openAssistant', { name: assistant.name });
+    elements.aiButton.setAttribute('aria-label', t('openAssistant', { name: assistant.name }));
     showAiIcon(settings.aiAssistant);
 }
 
@@ -44,6 +46,7 @@ function openAiAssistant(inNewTab) {
 
 async function init() {
     await loadSettings();
+    setLanguage(settings.language);
     initBackgroundManager();
     initTheme();
 
@@ -59,6 +62,11 @@ async function init() {
     onSettingsChanged((changed) => {
         if ('searchEngine' in changed) applySearchEngine();
         if ('aiAssistant' in changed) applyAiAssistant();
+        if ('language' in changed) setLanguage(settings.language);
+    });
+    onLanguageChanged(() => {
+        applySearchEngine();
+        applyAiAssistant();
     });
 
     const DEBOUNCE_DELAY = 200;

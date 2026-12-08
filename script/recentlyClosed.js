@@ -1,9 +1,9 @@
 // "Recently closed" list under the shortcuts, using the sessions API. Clicking an entry restores it.
 
 import { settings, onSettingsChanged } from './settings.js';
+import { t, getLanguage, onLanguageChanged } from './i18n.js';
 
 const MAX_ENTRIES = 5;
-const relativeTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 // Only pages worth reopening; skips closed new tab pages and other browser-internal pages.
 function isRestorableUrl(url) {
@@ -17,7 +17,8 @@ function faviconUrl(pageUrl) {
 /** "just now", "5 minutes ago", "2 hours ago", "yesterday"... `seconds` is a Unix time in seconds. */
 function formatClosedTime(seconds) {
     const elapsed = Math.max(0, Date.now() / 1000 - seconds);
-    if (elapsed < 60) return 'just now';
+    const relativeTime = new Intl.RelativeTimeFormat(getLanguage(), { numeric: 'auto' });
+    if (elapsed < 60) return t('justNow');
     if (elapsed < 3600) return relativeTime.format(-Math.floor(elapsed / 60), 'minute');
     if (elapsed < 86400) return relativeTime.format(-Math.floor(elapsed / 3600), 'hour');
     return relativeTime.format(-Math.floor(elapsed / 86400), 'day');
@@ -38,7 +39,7 @@ function toEntries(sessions) {
             if (tabs.length > 0) {
                 entries.push({
                     sessionId: session.window.sessionId,
-                    title: `Window: ${tabs.length} ${tabs.length === 1 ? 'tab' : 'tabs'}`,
+                    title: t('closedWindow', { count: tabs.length }),
                     detail: tabs.map(tab => tab.title || tab.url).join(', '),
                     url: tabs[0].url,
                     isWindow: true,
@@ -110,6 +111,7 @@ export async function renderRecentlyClosed() {
 export function initRecentlyClosed() {
     renderRecentlyClosed();
     chrome.sessions?.onChanged.addListener(renderRecentlyClosed);
+    onLanguageChanged(renderRecentlyClosed);
     onSettingsChanged((changed) => {
         if ('showRecentlyClosed' in changed) renderRecentlyClosed();
     });

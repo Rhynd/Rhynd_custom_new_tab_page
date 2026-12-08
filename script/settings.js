@@ -49,13 +49,21 @@ export const AI_ASSISTANTS = {
     copilot: { name: 'Copilot', url: 'https://copilot.microsoft.com/' },
     chatgpt: { name: 'ChatGPT', url: 'https://chatgpt.com/' },
     claude: { name: 'Claude', url: 'https://claude.ai/' },
-    none: { name: 'Hidden', url: null }
+    none: { name: 'Hidden', nameKey: 'aiHidden', url: null }
 };
 
+// nameKey: translated name (see strings.js); options without one use their name as is.
 export const ACCENT_MODES = {
-    default: { name: 'Gold (default)' },
-    custom: { name: 'Custom colour' },
-    background: { name: 'Match background' }
+    default: { nameKey: 'accentDefault' },
+    custom: { nameKey: 'accentCustom' },
+    background: { nameKey: 'accentBackground' }
+};
+
+// Language names are always shown in their own language.
+export const LANGUAGES = {
+    auto: { nameKey: 'languageAuto' },
+    en: { name: 'English' },
+    fr: { name: 'Français' }
 };
 
 export const DEFAULT_SETTINGS = Object.freeze({
@@ -68,7 +76,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
     backgroundDim: 0, // Percent of black overlay.
     backgroundBlur: 0, // Pixels.
     accentMode: 'default',
-    accentColor: '#dec663' // The picker's colour for accentMode 'custom'; starts as the default gold.
+    accentColor: '#dec663', // The picker's colour for accentMode 'custom'; starts as the default gold.
+    language: 'auto'
 });
 
 // Live settings object; always holds a complete, valid set of values.
@@ -81,6 +90,7 @@ function isValid(key, value) {
     if (key === 'searchEngine') return value in SEARCH_ENGINES;
     if (key === 'aiAssistant') return value in AI_ASSISTANTS;
     if (key === 'accentMode') return value in ACCENT_MODES;
+    if (key === 'language') return value in LANGUAGES;
     if (key === 'accentColor') return /^#[0-9a-f]{6}$/i.test(value);
     if (typeof value === 'number') return Number.isFinite(value) && value >= 0;
     return true;

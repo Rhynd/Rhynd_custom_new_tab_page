@@ -18,6 +18,7 @@ $files = @(
     'style.css',
     'script',
     'icons',
+    '_locales',
     'src\SC_BG.webp'
 )
 $dist = Join-Path $root 'dist'

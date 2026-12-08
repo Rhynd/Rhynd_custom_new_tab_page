@@ -28,6 +28,7 @@ This is a browser extension that overrides the default new tab page with a custo
     *   Set how many shortcuts are shown, and show or hide recently closed tabs.
     *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
     *   Change the accent colour: the default gold, a colour of your choice, or one matched to the background image.
+    *   Choose the language: English or French (automatic by default, following Edge's language).
 
     Settings are saved with `chrome.storage.sync`, so they follow your browser profile if sync is on.
 
