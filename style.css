@@ -165,6 +165,12 @@ body {
     fill: var(--text-color-light);
 }
 
+.ai-favicon {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
 /* --- Suggestions Dropdown List --- */
 #matches-list {
     position: absolute;

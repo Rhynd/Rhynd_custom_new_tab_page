@@ -11,6 +11,62 @@ import { initRecentlyClosed } from './recentlyClosed.js';
 import { extendInlineCompletion, clearInlineCompletion } from './autocomplete.js';
 import { initHistoryUndo, onDeletionUndone } from './history.js';
 
+/** URL of the browser's cached icon for a page. */
+function faviconUrl(pageUrl) {
+    return chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&size=32`);
+}
+
+/** Pixels of an image as a data URL, to compare two icons. Null if it can't be loaded. */
+async function imageData(src) {
+    try {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 32;
+        canvas.getContext('2d').drawImage(img, 0, 0, 32, 32);
+        return canvas.toDataURL();
+    } catch {
+        return null;
+    }
+}
+
+// The icon the browser returns for sites it has no icon for (a grey globe), loaded once.
+let defaultFaviconData;
+function getDefaultFaviconData() {
+    defaultFaviconData ??= imageData(faviconUrl('https://unknown-site.invalid/'));
+    return defaultFaviconData;
+}
+
+/** Shows one of the AI button's icons: 'gemini', 'favicon' or 'generic'. */
+function showAiIcon(name) {
+    for (const icon of elements.aiButton.querySelectorAll('[data-ai-icon]')) {
+        // An attribute rather than .hidden, which SVG elements don't have.
+        icon.toggleAttribute('hidden', icon.dataset.aiIcon !== name);
+    }
+}
+
+let aiIconRequest = 0;
+
+/** Shows the chosen assistant's icon: the built-in one, its site icon, or a generic chat icon. */
+async function applyAiIcon(assistant) {
+    const request = ++aiIconRequest;
+    if (assistant.icon || !assistant.url) {
+        showAiIcon(assistant.icon ?? 'gemini');
+        return;
+    }
+    const src = faviconUrl(assistant.url);
+    const [data, defaultData] = await Promise.all([imageData(src), getDefaultFaviconData()]);
+    if (request !== aiIconRequest) return; // The setting changed again meanwhile.
+
+    if (data && data !== defaultData) {
+        elements.aiButton.querySelector('[data-ai-icon="favicon"]').src = src;
+        showAiIcon('favicon');
+    } else {
+        showAiIcon('generic');
+    }
+}
+
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
     const label = `Search ${getSearchEngine().name} or type a URL`;
@@ -25,6 +81,7 @@ function applyAiAssistant() {
     elements.aiButton.hidden = !assistant.url;
     elements.aiButton.title = `Open ${assistant.name}`;
     elements.aiButton.setAttribute('aria-label', `Open ${assistant.name}`);
+    applyAiIcon(assistant);
 }
 
 function openAiAssistant(inNewTab) {

@@ -12,7 +12,8 @@ export const SEARCH_ENGINES = {
 };
 
 export const AI_ASSISTANTS = {
-    gemini: { name: 'Gemini', url: 'https://gemini.google.com/' },
+    // Gemini uses the built-in sparkle icon; the others use their site's icon.
+    gemini: { name: 'Gemini', url: 'https://gemini.google.com/', icon: 'gemini' },
     copilot: { name: 'Copilot', url: 'https://copilot.microsoft.com/' },
     chatgpt: { name: 'ChatGPT', url: 'https://chatgpt.com/' },
     claude: { name: 'Claude', url: 'https://claude.ai/' },
