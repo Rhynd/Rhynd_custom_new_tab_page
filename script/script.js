@@ -4,7 +4,9 @@ import { fetchSuggestions, showInitialSuggestions } from './api.js';
 import { debounce, performSearch } from './utils.js';
 import { handleSearchInputKeyDown, handleGlobalKeyDown } from './keyboard.js';
 import { initBackgroundManager } from './backgroundManager.js';
-import { loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
+import { settings, loadSettings, onSettingsChanged, getSearchEngine, getAiAssistant } from './settings.js';
+
+const getAssistantKey = () => settings.aiAssistant;
 import { initSettingsPanel } from './settingsPanel.js';
 import { initQuickLinks } from './quickLinks.js';
 import { initRecentlyClosed } from './recentlyClosed.js';
@@ -38,7 +40,18 @@ function getDefaultFaviconData() {
     return defaultFaviconData;
 }
 
-/** Shows one of the AI button's icons: 'gemini', 'favicon' or 'generic'. */
+/** URL of the assistant's logo in src/ai, or null if there is no such file. */
+async function findLogo(key) {
+    const url = chrome.runtime.getURL(`src/ai/${key}.svg`);
+    try {
+        const response = await fetch(url);
+        return response.ok ? url : null;
+    } catch {
+        return null; // Missing files make fetch fail in extension pages.
+    }
+}
+
+/** Shows one of the AI button's icons: 'gemini', 'mask', 'favicon' or 'generic'. */
 function showAiIcon(name) {
     for (const icon of elements.aiButton.querySelectorAll('[data-ai-icon]')) {
         // An attribute rather than .hidden, which SVG elements don't have.
@@ -48,13 +61,25 @@ function showAiIcon(name) {
 
 let aiIconRequest = 0;
 
-/** Shows the chosen assistant's icon: the built-in one, its site icon, or a generic chat icon. */
+/**
+ * Shows the chosen assistant's icon: the built-in one, its logo from src/ai (in the theme colour), its site
+ * icon, or a generic chat icon.
+ */
 async function applyAiIcon(assistant) {
     const request = ++aiIconRequest;
     if (assistant.icon || !assistant.url) {
         showAiIcon(assistant.icon ?? 'gemini');
         return;
     }
+
+    const logo = await findLogo(getAssistantKey());
+    if (request !== aiIconRequest) return;
+    if (logo) {
+        elements.aiButton.style.setProperty('--ai-logo', `url("${logo}")`);
+        showAiIcon('mask');
+        return;
+    }
+
     const src = faviconUrl(assistant.url);
     const [data, defaultData] = await Promise.all([imageData(src), getDefaultFaviconData()]);
     if (request !== aiIconRequest) return; // The setting changed again meanwhile.
@@ -81,7 +106,7 @@ function applyAiAssistant() {
     elements.aiButton.hidden = !assistant.url;
     elements.aiButton.title = `Open ${assistant.name}`;
     elements.aiButton.setAttribute('aria-label', `Open ${assistant.name}`);
-    applyAiIcon(assistant);
+    applyAiIcon(assistant).finally(() => elements.aiButton.classList.remove('icon-pending'));
 }
 
 function openAiAssistant(inNewTab) {

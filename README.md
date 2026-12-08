@@ -62,6 +62,8 @@ The new tab page is designed to be fully navigable with your keyboard.
 *   **CSS3**: For all custom styling, including Flexbox, Grid, and custom properties.
 *   **JavaScript (ES6+)**: For all interactive logic, including:
     *   Fetching data from `chrome.*` APIs (`topSites`, `history`, `bookmarks`, `sessions`, `storage`).
+
+The AI button shows Gemini's sparkle built in. For the other assistants, put their logo in `src/ai/<assistant>.svg` (`copilot.svg`, `chatgpt.svg` or `claude.svg`) and it is shown in the same colour; without one, the site's own icon is used.
     *   Making `fetch` requests to Google's suggestion endpoint.
     *   DOM manipulation to dynamically render suggestions and links.
     *   Event handling for a responsive user experience.

@@ -28,8 +28,8 @@ To provide its features, the extension needs permission to access certain data s
     *   **Why?** To show each website's icon next to shortcuts, history suggestions and recently closed tabs.
     *   **Usage:** Icons are read from your browser's own local icon cache. No request is made to the websites or any other server to get them.
 
-5.  **Recently Closed Tabs (`sessions` permission)**:
-    *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click.
+5.  **Recently Closed Tabs (`sessions` and `tabs` permissions)**:
+    *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click. The `tabs` permission is what lets the extension see the titles and addresses of those closed tabs; it is not used to read or change your open tabs.
     *   **Usage:** The list is read locally from your browser when the page opens and is never stored or sent anywhere. It can be turned off in the settings panel.
 
 6.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:

@@ -21,7 +21,8 @@
     "storage",
     "unlimitedStorage",
     "favicon",
-    "sessions"
+    "sessions",
+    "tabs"
   ],
   "host_permissions": [
     "https://suggestqueries.google.com/*"

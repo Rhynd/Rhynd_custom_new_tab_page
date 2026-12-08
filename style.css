@@ -25,6 +25,13 @@ body {
     text-align: center;
 }
 
+/* The page fits the window: no scrolling, and no "rubber band" bounce with touchpads. */
+html,
+body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 /* Elements with display rules still need to disappear when hidden */
 [hidden] {
     display: none !important;
@@ -171,6 +178,20 @@ body {
     border-radius: 4px;
 }
 
+/* An assistant's logo from src/ai, drawn in the same colour as the Gemini sparkle (the SVG is used as a mask). */
+.ai-mask {
+    width: 24px;
+    height: 24px;
+    background-color: var(--text-color-light);
+    -webkit-mask: var(--ai-logo) center / contain no-repeat;
+    mask: var(--ai-logo) center / contain no-repeat;
+}
+
+/* Hides the icon until the chosen assistant's one is ready, so Gemini's doesn't flash first. */
+.ai-bubble.icon-pending > * {
+    visibility: hidden;
+}
+
 /* --- Suggestions Dropdown List --- */
 #matches-list {
     position: absolute;
@@ -185,6 +206,7 @@ body {
     padding-bottom: 12px;
     max-height: 45vh; /* Limit height to prevent it from being too long */
     overflow-y: auto; /* Enable vertical scrolling */
+    overscroll-behavior: contain; /* Scrolling the list never moves the page */
     text-align: left;
     z-index: 5;
 }

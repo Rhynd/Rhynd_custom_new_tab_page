@@ -74,5 +74,6 @@ Permissions:
 *   `bookmarks`: bookmark suggestions in the search bar (read only).
 *   `favicon`: site icons for shortcuts and suggestions, from the browser's local icon cache.
 *   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
+*   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise). Open tabs are not read or changed.
 *   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally; images can exceed the default storage quota).
 *   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (can be turned off in the settings).
