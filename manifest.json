@@ -1,8 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Rhynd's custom new tab page",
-  "version": "1.1",
-  "description": "My own custom new tab, with Chrome's Citron theme colours and a custom background from shot in Star Citizen",
+  "version": "2.0",
+  "description": "A clean new tab page with smart search, customisable shortcuts, recently closed tabs and a Star Citizen wallpaper.",
+  "homepage_url": "https://github.com/Rhynd/NewTab_Extention",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "chrome_url_overrides": {
     "newtab": "new_tab.html"
   },

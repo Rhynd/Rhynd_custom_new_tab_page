@@ -1,0 +1,25 @@
+# Changelog
+
+## 2.0
+
+### New
+
+*   **Settings panel** (gear button, bottom-right corner): choose the search engine (Google, Bing, DuckDuckGo, Brave Search, Ecosia) and the AI assistant button (Gemini, Copilot, ChatGPT, Claude or hidden), turn Google suggestions and recent history on focus on or off, set the number of shortcuts, and upload, dim or blur the background. Settings sync with your browser profile.
+*   **Customisable shortcuts**: add your own shortcuts, and pin, edit, move or remove any tile from its `⋮` menu, or drag tiles to reorder them. Removed sites can be restored from the settings.
+*   **Recently closed tabs** under the shortcuts, reopened with one click.
+*   **Smarter suggestions**: history ranked by how often and how recently you visit a site, matching text in bold, the site shown next to each page, and inline address completion (`you` → `youtube.com`).
+*   **Undo for history deletion**: a toast (or `Ctrl` + `Z`) brings removed history back for a few seconds.
+*   Extension icons.
+
+### Fixed
+
+*   History suggestions only included pages from the last 24 hours.
+*   Searches starting with "http" (e.g. "http status codes") opened a broken page, while `localhost`, IP addresses and `edge://` pages were searched instead of opened.
+*   Long pasted URLs were cut off at 250 characters.
+*   Right-clicking a suggestion or the Gemini button opened it, and right-clicking a history item's ✕ deleted it.
+*   `Enter` on a focused shortcut or button moved focus to the search bar instead of opening it.
+*   `Shift` + `Enter` didn't open typed searches in a new tab.
+*   The suggestion list could reopen after clicking away, and stayed open after tabbing out.
+*   Deleting a history group only removed the pages that were listed, not all history for the site.
+*   `Escape` cleared the search bar instead of restoring what you typed.
+*   Removed an unused network rule that could redirect google.com's own autocomplete requests, along with its permissions.

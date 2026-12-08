@@ -1,0 +1,78 @@
+# Edge Add-ons Store Listing
+
+Text and assets to paste into [Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview) when submitting an update. Partner Center shows the current length limits next to each field; check them when pasting.
+
+## Package
+
+Upload `dist\NewTab_Extension-<version>.zip`, built with `tools\package.ps1` (see the README).
+
+## Properties
+
+*   **Category:** Productivity
+*   **Privacy policy URL:** https://github.com/Rhynd/NewTab_Extention/blob/master/PRIVACY_POLICY.md
+*   **Website URL:** https://github.com/Rhynd/NewTab_Extention
+*   **Mature content:** No
+
+## Store listing (English)
+
+### Store logo
+
+`store/logo300.png` (300 × 300).
+
+### Short description
+
+A clean new tab page with smart search, customisable shortcuts, recently closed tabs and a Star Citizen wallpaper.
+
+### Description
+
+Replace the default new tab page with a clean, dark start page inspired by Chrome's Citron theme, with a wallpaper shot in Star Citizen (or your own image).
+
+SEARCH
+• Search with Google, Bing, DuckDuckGo, Brave Search or Ecosia, or type an address directly.
+• Suggestions combine your bookmarks, your history and Google suggestions, with matching text in bold.
+• History is ranked by how often and how recently you visit a site, and pages from the same site are grouped together.
+• Start typing a site you use often and its address is completed for you, like in the address bar.
+• Remove a page, or all history for a site, straight from the suggestions, with Undo if you change your mind.
+
+SHORTCUTS
+• Your most visited sites, one click away.
+• Add your own shortcuts, and pin, rename, reorder (by dragging) or remove any of them.
+
+ALSO
+• Reopen recently closed tabs and windows from the new tab page.
+• A button for your AI assistant: Gemini, Copilot, ChatGPT or Claude.
+• Upload your own background, and dim or blur it.
+• Fully usable with the keyboard: start typing anywhere to search.
+
+PRIVACY
+Everything stays in your browser. The extension has no servers and collects nothing. The only data sent anywhere is what you type in the search bar (to Google for suggestions, which you can turn off) and the searches you make with your chosen search engine.
+
+### Search terms
+
+new tab, start page, homepage, search, shortcuts, star citizen, dark theme
+
+### Screenshots
+
+Take them after installing version 2.0, at 1280 × 800 (or 640 × 480). Suggested shots:
+
+1. The new tab page with the shortcuts and recently closed tabs.
+2. The suggestion list while typing (history, bookmarks and Google suggestions).
+3. The settings panel.
+4. The page with a custom, dimmed background.
+
+## What's new (for the submission notes)
+
+See `CHANGELOG.md`, version 2.0.
+
+## Notes for certification
+
+This extension replaces the new tab page; open a new tab to test it. No account or sign-in is needed.
+
+Permissions:
+*   `history`: history suggestions and address completion in the search bar, and removing history from the suggestion list.
+*   `topSites`: the most visited sites shown as shortcuts.
+*   `bookmarks`: bookmark suggestions in the search bar (read only).
+*   `favicon`: site icons for shortcuts and suggestions, from the browser's local icon cache.
+*   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
+*   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally; images can exceed the default storage quota).
+*   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (can be turned off in the settings).

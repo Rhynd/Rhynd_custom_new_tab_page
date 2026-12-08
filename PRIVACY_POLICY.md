@@ -6,29 +6,33 @@ Thank you for using Rhynd's Custom New Tab Page. This privacy policy explains wh
 
 ## Summary
 
-This extension **does not** collect, store, or sell any of your personal data. All data accessed is used locally within your browser to provide the extension's features or is transmitted to trusted third-party services (Google) as described below to enable core functionality.
+This extension **does not** collect, store, or sell any of your personal data. All data accessed is used locally within your browser to provide the extension's features or is transmitted to the third-party services described below (Google for search suggestions, and the search engine and AI assistant you choose) to enable core functionality.
 
 ## Information We Access Locally
 
 To provide its features, the extension needs permission to access certain data stored locally in your browser. This data is not sent to the developer.
 
 1.  **Browsing History (`history` permission)**:
-    *   **Why?** To provide relevant suggestions from your past browsing as you type in the search bar. This also allows you to remove specific pages from your history directly from the suggestions list.
-    *   **Usage:** Your history is queried locally. You have direct control to delete items via the UI.
+    *   **Why?** To provide relevant suggestions from your past browsing as you type in the search bar, and to complete addresses of sites you visit often. This also allows you to remove specific pages, or all history for a site, directly from the suggestions list.
+    *   **Usage:** Your history is queried locally. You have direct control to delete items via the UI; a deletion is carried out a few seconds later, so it can be undone in the meantime.
 
 2.  **Most Visited Sites (`topSites` permission)**:
     *   **Why?** To display a grid of "Quick Links" to your most frequently visited websites on the new tab page for convenient access.
-    *   **Usage:** The extension reads your top sites and displays them.
+    *   **Usage:** The extension reads your top sites and displays them, alongside any shortcuts you add yourself.
 
 3.  **Bookmarks (`bookmarks` permission)**:
     *   **Why?** To provide relevant suggestions from your saved bookmarks as you type in the search bar.
     *   **Usage:** Your bookmarks are queried locally to be included in the search suggestions. The extension only reads bookmark data; it does not modify or delete your bookmarks.
 
-4.  **Recently Closed Tabs (`sessions` permission)**:
+4.  **Site Icons (`favicon` permission)**:
+    *   **Why?** To show each website's icon next to shortcuts, history suggestions and recently closed tabs.
+    *   **Usage:** Icons are read from your browser's own local icon cache. No request is made to the websites or any other server to get them.
+
+5.  **Recently Closed Tabs (`sessions` permission)**:
     *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click.
     *   **Usage:** The list is read locally from your browser when the page opens and is never stored or sent anywhere. It can be turned off in the settings panel.
 
-5.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
+6.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:
     *   **Why?** To allow you to upload and save a custom background image for your new tab page, and to save your settings.
     *   **Usage:** The image you upload is converted and saved entirely locally within your browser's extension storage. This data never leaves your device and is not sent to any external server.
     *   **Settings:** Your preferences (search engine, AI assistant button, shortcut count, background dim and blur) and your custom shortcuts (the addresses and names of shortcuts you add, pin or remove) are saved in the browser's extension sync storage. If you have browser sync turned on, your browser syncs them to your other devices through your browser account; they are never sent to the developer.
