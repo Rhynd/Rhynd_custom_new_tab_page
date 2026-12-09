@@ -16,6 +16,37 @@ function fillSelect(control, options) {
     control.value = String(settings[control.dataset.setting]);
 }
 
+const CUSTOM_DROPDOWNS = CSS.supports('appearance', 'base-select');
+
+/**
+ * Marks a dropdown whose list opens above it (Edge does this when there isn't room below), so the CSS joins the
+ * box and the list on the right side. Guessed just before the list opens, then checked once it's shown.
+ */
+function trackPickerSide(select) {
+    const update = () => {
+        const box = select.getBoundingClientRect();
+        let open = false;
+        try {
+            open = select.matches(':open');
+        } catch {
+            // :open not supported.
+        }
+        const firstOption = open ? select.options[0]?.getBoundingClientRect() : null;
+        if (firstOption?.height) {
+            select.classList.toggle('picker-above', firstOption.top < box.top);
+            return;
+        }
+        const listHeight = select.options.length * box.height + 4;
+        select.classList.toggle('picker-above', window.innerHeight - box.bottom < listHeight);
+    };
+    const updateAroundOpening = () => {
+        update();
+        requestAnimationFrame(update);
+    };
+    select.addEventListener('pointerdown', updateAroundOpening);
+    select.addEventListener('keydown', updateAroundOpening);
+}
+
 function getControls(dialog) {
     return Array.from(dialog.querySelectorAll('[data-setting]'));
 }
@@ -76,6 +107,7 @@ function bindControls(dialog) {
         if (control.tagName === 'SELECT' && SELECT_OPTIONS[key]) {
             fillSelect(control, SELECT_OPTIONS[key]);
             onLanguageChanged(() => fillSelect(control, SELECT_OPTIONS[key]));
+            if (CUSTOM_DROPDOWNS) trackPickerSide(control);
         }
 
         if (control.type === 'range' || control.type === 'color') {

@@ -465,8 +465,7 @@ html.translating body {
 .panel-dialog {
     width: min(520px, calc(100vw - 32px));
     max-height: calc(100vh - 64px);
-    scrollbar-width: thin; /* Shown when the window is too short for the whole panel */
-    scrollbar-color: var(--secondary-accent) transparent;
+    overflow: hidden; /* The content scrolls instead, so the scrollbar stays inside the rounded border */
     padding: 0;
     border: 3px solid var(--secondary-accent);
     border-radius: 18px;
@@ -486,8 +485,20 @@ html.translating body {
     background-color: rgba(0, 0, 0, 0.45);
 }
 
+.panel-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrolls when the window is too short for the whole panel. The margins keep the scrollbar clear of the
+   rounded corners; with the padding, the content is still 16px / 24px / 20px from the border. */
 .dialog-content {
-    padding: 16px 24px 20px;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 8px 4px 8px 0;
+    padding: 8px 20px 12px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-accent) transparent;
 }
 
 .dialog-header {
@@ -581,7 +592,7 @@ html.translating body {
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        min-width: 140px;
+        width: 220px; /* Fits the longest option, "Automatique (langue d’Edge)", so the list never scrolls sideways */
         cursor: pointer;
     }
 
@@ -607,6 +618,22 @@ html.translating body {
         border-top: none;
         border-radius: 0 0 8px 8px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Near the bottom of the window the list opens above the box instead (see settingsPanel.js), so they join
+       on the other side. */
+    .panel-dialog select.picker-above:open {
+        border-bottom-color: var(--primary-accent);
+        border-top-color: transparent;
+        border-radius: 0 0 8px 8px;
+    }
+
+    .panel-dialog select.picker-above::picker(select) {
+        padding: 4px 4px 0;
+        border-top: 1px solid var(--primary-accent);
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .panel-dialog select option {
