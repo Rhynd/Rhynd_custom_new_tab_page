@@ -1,5 +1,7 @@
 # Edge Add-ons Store Listing
 
+Edge Add-ons warns about descriptions that name other browsers, and its check also matches search engines that make a browser (Brave, DuckDuckGo), so the descriptions don't name the search engines.
+
 Text and assets to paste into [Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview) when submitting an update. Partner Center shows the current length limits next to each field; check them when pasting.
 
 ## Package
@@ -25,10 +27,10 @@ A clean new tab page with smart search, customisable shortcuts, recently closed 
 
 ### Description
 
-Replace the default new tab page with a clean, dark start page inspired by Chrome's Citron theme, with a wallpaper shot in Star Citizen (or your own image).
+Replace the default new tab page with a clean, dark start page with gold accents and a wallpaper shot in Star Citizen (or your own image).
 
 SEARCH
-• Search with Google, Bing, DuckDuckGo, Brave Search or Ecosia, or type an address directly.
+• Search with your favourite search engine (five to choose from), or type an address directly.
 • Suggestions combine your bookmarks, your history and your search engine's suggestions, with matching text in bold.
 • History is ranked by how often and how recently you visit a site, and pages from the same site are grouped together.
 • Start typing a site you use often and its address is completed for you, like in the address bar.
@@ -76,10 +78,10 @@ Une page Nouvel onglet épurée, avec recherche intelligente, raccourcis personn
 
 ### Description
 
-Remplacez la page Nouvel onglet par défaut par une page d’accueil sombre et épurée, inspirée du thème Citron de Chrome, avec un fond d’écran pris dans Star Citizen (ou votre propre image).
+Remplacez la page Nouvel onglet par défaut par une page d’accueil sombre et épurée, aux accents dorés, avec un fond d’écran pris dans Star Citizen (ou votre propre image).
 
 RECHERCHE
-• Recherchez avec Google, Bing, DuckDuckGo, Brave Search ou Ecosia, ou saisissez directement une adresse.
+• Recherchez avec votre moteur de recherche préféré (cinq au choix), ou saisissez directement une adresse.
 • Les suggestions combinent vos favoris, votre historique et les suggestions de votre moteur de recherche, avec le texte correspondant en gras.
 • L’historique est classé selon la fréquence et la date de vos visites, et les pages d’un même site sont regroupées.
 • Commencez à taper un site que vous utilisez souvent : son adresse est complétée pour vous, comme dans la barre d’adresse.
