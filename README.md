@@ -2,7 +2,9 @@
 
 This is a browser extension that overrides the default new tab page with a custom, feature-rich start page. It is designed with a dark, clean aesthetic inspired by Chrome's "Citron" theme and features a background from the game Star Citizen.
 
-![Screenshot of the New Tab Page](src/NewTab.jpg)
+![Screenshot of the New Tab Page](store/screenshots/en/1-new-tab.png)
+
+More screenshots (suggestions, shortcut menu, settings, accent colour), in English and French: [`store/screenshots`](store/screenshots).
 
 ## Features
 
