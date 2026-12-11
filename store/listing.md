@@ -4,7 +4,7 @@ Text and assets to paste into [Microsoft Partner Center](https://partner.microso
 
 ## Package
 
-Upload `dist\NewTab_Extension-<version>.zip`, built with `tools\package.ps1` (see the README).
+Upload `dist\NewTab_Extension-<version>.zip`, built with `tools\package.ps1`.
 
 ## Properties
 
@@ -42,6 +42,7 @@ ALSO
 • Reopen recently closed tabs and windows from the new tab page.
 • A button for your AI assistant: Gemini, Copilot, ChatGPT or Claude.
 • Upload your own background, and dim or blur it.
+• Keep the default gold accent, pick your own colour, or match it to the background image.
 • Fully usable with the keyboard: start typing anywhere to search.
 • Available in English and French.
 
@@ -54,12 +55,16 @@ new tab, start page, homepage, search, shortcuts, star citizen, dark theme
 
 ### Screenshots
 
-Take them after installing version 2.0, at 1280 × 800 (or 640 × 480). Suggested shots:
+Ready in `store/screenshots/en` and `store/screenshots/fr` (1280 × 800 PNG), one set per listing language:
 
 1. The new tab page with the shortcuts and recently closed tabs.
-2. The suggestion list while typing (history, bookmarks and search suggestions).
-3. The settings panel.
-4. The page with a custom, dimmed background.
+2. The suggestion list while typing (bookmarks, history grouped by site, search suggestions).
+3. A shortcut's menu (pin, edit, move, remove).
+4. The settings panel.
+5. "Match background" accent colour, with the background dimmed.
+
+They use sample data, not real browsing data. To retake them (e.g. after a design change), run
+`node tools/screenshots/capture.mjs` from the project root (needs Microsoft Edge and Node.js).
 
 ## What's new (for the submission notes)
 
@@ -75,7 +80,7 @@ Permissions:
 *   `bookmarks`: bookmark suggestions in the search bar (read only).
 *   `favicon`: site icons for shortcuts and suggestions, from the browser's local icon cache.
 *   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
-*   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise). Open tabs are not read or changed.
-*   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally; images can exceed the default storage quota).
+*   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise), to open settings in-place when clicking the toolbar button on a new tab page, and to navigate to browser-internal addresses (e.g. `edge://`). Other open tabs are not read or tracked.
+*   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally in IndexedDB; `unlimitedStorage` prevents the browser from evicting the saved background under storage pressure).
 *   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (Google is the default search engine; suggestions can be turned off in the settings).
 *   Optional host permissions for `api.bing.com`, `duckduckgo.com/ac/`, `search.brave.com/api/suggest` and `ac.ecosia.org`: requested only when the user chooses that search engine in the settings, to fetch its suggestions instead of Google's.
