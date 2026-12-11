@@ -80,7 +80,7 @@ To install and use this extension locally, you need to load it as an unpacked ex
 
 1.  **Clone or Download**: Clone this repository to your local machine or download it as a ZIP file and extract it.
     ```sh
-    git clone https://github.com/Rhynd/NewTab_Extention.git
+    git clone https://github.com/Rhynd/Rhynd_custom_new_tab_page.git
     ```
 2.  **Open Extensions Page**: Open your browser and navigate to the extensions management page:
     *   For Chrome: `chrome://extensions`

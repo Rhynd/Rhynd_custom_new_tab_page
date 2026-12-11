@@ -9,8 +9,8 @@ Upload `dist\NewTab_Extension-<version>.zip`, built with `tools\package.ps1`.
 ## Properties
 
 *   **Category:** Productivity
-*   **Privacy policy URL:** https://github.com/Rhynd/NewTab_Extention/blob/master/PRIVACY_POLICY.md
-*   **Website URL:** https://github.com/Rhynd/NewTab_Extention
+*   **Privacy policy URL:** https://github.com/Rhynd/Rhynd_custom_new_tab_page/blob/master/PRIVACY_POLICY.md
+*   **Website URL:** https://github.com/Rhynd/Rhynd_custom_new_tab_page
 *   **Mature content:** No
 
 ## Store listing (English)
@@ -66,6 +66,44 @@ Ready in `store/screenshots/en` and `store/screenshots/fr` (1280 × 800 PNG), on
 They use sample data, not real browsing data. To retake them (e.g. after a design change), run
 `node tools/screenshots/capture.mjs` from the project root (needs Microsoft Edge and Node.js).
 
+## Store listing (French)
+
+Add French in Partner Center's store listing languages, then use the same logo, the screenshots from `store/screenshots/fr`, and:
+
+### Short description
+
+Une page Nouvel onglet épurée, avec recherche intelligente, raccourcis personnalisables, onglets récemment fermés et un fond d’écran Star Citizen.
+
+### Description
+
+Remplacez la page Nouvel onglet par défaut par une page d’accueil sombre et épurée, inspirée du thème Citron de Chrome, avec un fond d’écran pris dans Star Citizen (ou votre propre image).
+
+RECHERCHE
+• Recherchez avec Google, Bing, DuckDuckGo, Brave Search ou Ecosia, ou saisissez directement une adresse.
+• Les suggestions combinent vos favoris, votre historique et les suggestions de votre moteur de recherche, avec le texte correspondant en gras.
+• L’historique est classé selon la fréquence et la date de vos visites, et les pages d’un même site sont regroupées.
+• Commencez à taper un site que vous utilisez souvent : son adresse est complétée pour vous, comme dans la barre d’adresse.
+• Supprimez une page, ou tout l’historique d’un site, directement depuis les suggestions, avec la possibilité d’annuler.
+
+RACCOURCIS
+• Vos sites les plus visités, à un clic.
+• Ajoutez vos propres raccourcis, et épinglez, renommez, réorganisez (par glisser-déposer) ou supprimez-les.
+
+ET AUSSI
+• Rouvrez les onglets et fenêtres récemment fermés depuis la page Nouvel onglet.
+• Un bouton pour votre assistant IA : Gemini, Copilot, ChatGPT ou Claude.
+• Importez votre propre arrière-plan, et assombrissez-le ou floutez-le.
+• Gardez l’accent doré par défaut, choisissez votre couleur, ou assortissez-la à l’image d’arrière-plan.
+• Entièrement utilisable au clavier : commencez à taper n’importe où pour rechercher.
+• Disponible en français et en anglais.
+
+CONFIDENTIALITÉ
+Tout reste dans votre navigateur. L’extension n’a pas de serveur et ne collecte rien. Les seules données envoyées sont ce que vous tapez dans la barre de recherche (à votre moteur de recherche, pour les suggestions, que vous pouvez désactiver) et les recherches que vous faites avec votre moteur de recherche.
+
+### Search terms
+
+nouvel onglet, page d’accueil, page de démarrage, recherche, raccourcis, star citizen, thème sombre
+
 ## What's new (for the submission notes)
 
 See `CHANGELOG.md`, version 2.0.
@@ -80,7 +118,7 @@ Permissions:
 *   `bookmarks`: bookmark suggestions in the search bar (read only).
 *   `favicon`: site icons for shortcuts and suggestions, from the browser's local icon cache.
 *   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
-*   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise), to open settings in-place when clicking the toolbar button on a new tab page, and to navigate to browser-internal addresses (e.g. `edge://`). Other open tabs are not read or tracked.
+*   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise), and to check whether the current tab is a new tab page when the toolbar button is clicked (to open the settings there). Other open tabs are not read or tracked.
 *   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally in IndexedDB; `unlimitedStorage` prevents the browser from evicting the saved background under storage pressure).
 *   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (Google is the default search engine; suggestions can be turned off in the settings).
 *   Optional host permissions for `api.bing.com`, `duckduckgo.com/ac/`, `search.brave.com/api/suggest` and `ac.ecosia.org`: requested only when the user chooses that search engine in the settings, to fetch its suggestions instead of Google's.
