@@ -2,15 +2,15 @@
 // The whole palette (borders, panels, highlights) is derived from that one colour, the way the gold theme is.
 
 import { settings, onSettingsChanged } from './settings.js';
-import { onBackgroundChanged } from './backgroundManager.js';
+import { onBackgroundChanged, getBackgroundSource } from './backgroundManager.js';
 
-// Last applied palette, read by theme-preload.js before the page is drawn so the gold theme doesn't flash first.
+// Last applied palette, read by preload.js before the page is drawn so the gold theme doesn't flash first.
 const CACHE_KEY = 'accentPalette';
 const THEME_VARS = ['--primary-accent', '--secondary-accent', '--surface-color', '--hover-color', '--sub-hover-color', '--text-color-light'];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function rgbToHsl(r, g, b) {
+export function rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
@@ -25,7 +25,7 @@ function rgbToHsl(r, g, b) {
     return [h * 60, s, l];
 }
 
-function hexToHsl(hex) {
+export function hexToHsl(hex) {
     const n = parseInt(hex.slice(1), 16);
     return rgbToHsl((n >> 16) & 255, (n >> 8) & 255, n & 255);
 }
@@ -36,7 +36,7 @@ const hsl = (h, s, l) => `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${Math.ro
  * The theme's colours for an accent colour. The ratios come from the default gold theme (#dec663), so other
  * colours get the same look: a bright accent, muted borders and dark tinted panels.
  */
-function paletteFor([h, s, l]) {
+export function paletteFor([h, s, l]) {
     return {
         '--primary-accent': hsl(h, s, clamp(l, 0.55, 0.75)), // Kept bright enough to read on the dark panels.
         '--secondary-accent': hsl(h, s * 0.3, 0.35),
@@ -96,17 +96,6 @@ async function accentFromImage(src) {
     }
     const hue = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
     return [hue, clamp(saturation / weight, 0.4, 0.85), 0.63];
-}
-
-/** The background currently shown (custom or default) and a short key identifying it, for caching. */
-async function getBackgroundSource() {
-    const { customBackground } = (await chrome.storage?.local.get('customBackground')) ?? {};
-    if (customBackground) {
-        return { src: customBackground, key: `custom:${customBackground.length}:${customBackground.slice(-64)}` };
-    }
-    const layer = document.getElementById('background');
-    const match = layer && getComputedStyle(layer).backgroundImage.match(/url\("?(.*?)"?\)/);
-    return match ? { src: match[1], key: `default:${match[1]}` } : null;
 }
 
 function readCache() {

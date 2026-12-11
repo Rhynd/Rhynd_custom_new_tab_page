@@ -77,11 +77,17 @@ async function init() {
         performSearch(elements.searchInput.value);
     });
 
+    elements.aiButton.addEventListener('click', (e) => {
+        openAiAssistant(e.ctrlKey || e.metaKey);
+    });
     elements.aiButton.addEventListener('mousedown', (e) => {
+        // Prevent middle-click autoscroll; navigation happens on auxclick.
+        if (e.button === 1) e.preventDefault();
+    });
+    elements.aiButton.addEventListener('auxclick', (e) => {
+        if (e.button !== 1) return;
         e.preventDefault();
-        // Left click opens, middle click opens in a new tab; ignore right click and other buttons.
-        if (e.button !== 0 && e.button !== 1) return;
-        openAiAssistant(e.button === 1 || e.ctrlKey || e.metaKey);
+        openAiAssistant(true);
     });
 
     elements.searchInput.addEventListener('focus', () => {
@@ -130,14 +136,6 @@ async function init() {
             handleSearchInputKeyDown(event);
         } else {
             handleGlobalKeyDown(event);
-        }
-    });
-
-    // The AI button is a div with role="button", so it needs its own keyboard activation.
-    elements.aiButton.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openAiAssistant(event.ctrlKey || event.metaKey);
         }
     });
 

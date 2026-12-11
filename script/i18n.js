@@ -12,7 +12,7 @@ const listeners = new Set();
 /** The language for a setting value: 'en', 'fr', or 'auto' (the browser's language, French or else English). */
 export function resolveLanguage(setting) {
     if (setting in STRINGS) return setting;
-    const browserLanguage = (chrome.i18n?.getUILanguage?.() || navigator.language || 'en').toLowerCase();
+    const browserLanguage = (globalThis.chrome?.i18n?.getUILanguage?.() || globalThis.navigator?.language || 'en').toLowerCase();
     return browserLanguage.startsWith('fr') ? 'fr' : 'en';
 }
 
@@ -74,4 +74,6 @@ export function onLanguageChanged(listener) {
 }
 
 // Translate the page straight away with the remembered language (the settings load a moment later).
-translateDocument();
+if (typeof document !== 'undefined') {
+    translateDocument();
+}

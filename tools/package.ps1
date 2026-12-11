@@ -8,6 +8,19 @@
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
+
+# Run the tests first. They need Node.js, so they're skipped with a warning if it isn't installed.
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    Write-Host "Running tests..."
+    $testFiles = Get-ChildItem -Path (Join-Path $root 'tests') -Filter '*.test.mjs' | ForEach-Object { $_.FullName }
+    & node --test @testFiles
+    if ($LASTEXITCODE -ne 0) {
+        throw "Tests failed (exit code $LASTEXITCODE). Packaging aborted."
+    }
+} else {
+    Write-Warning "Node.js not found: tests skipped."
+}
+
 $manifest = Get-Content -Raw -Path (Join-Path $root 'manifest.json') | ConvertFrom-Json
 $version = $manifest.version
 

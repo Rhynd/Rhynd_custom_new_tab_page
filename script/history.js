@@ -60,14 +60,24 @@ function hideToast() {
     if (toast) toast.hidden = true;
 }
 
-/** Performs the pending deletion now. */
-export function commitPendingDeletion() {
+/** Performs the pending deletion now. Set `viaBackground` when the page is unloading so the service worker finishes it. */
+export function commitPendingDeletion({ viaBackground = false } = {}) {
     if (!pending) return Promise.resolve();
     const { urls, domain, timer } = pending;
     pending = null;
     clearTimeout(timer);
     hideToast();
-    if (!chrome.history) return Promise.resolve();
+
+    if (viaBackground && globalThis.chrome?.runtime?.sendMessage) {
+        return chrome.runtime.sendMessage({ type: 'delete-history', urls, domain }).catch(() => {
+            if (!chrome.history) return;
+            return domain
+                ? deleteDomainHistory(domain, urls)
+                : Promise.all(urls.map(url => chrome.history.deleteUrl({ url })));
+        });
+    }
+
+    if (!globalThis.chrome?.history) return Promise.resolve();
 
     const deletion = domain
         ? deleteDomainHistory(domain, urls)
@@ -111,8 +121,8 @@ export function initHistoryUndo() {
     });
 
     // Don't lose a deletion when the page is closed, navigated away from, or switched away from.
-    window.addEventListener('pagehide', commitPendingDeletion);
+    window.addEventListener('pagehide', () => commitPendingDeletion({ viaBackground: true }));
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') commitPendingDeletion();
+        if (document.visibilityState === 'hidden') commitPendingDeletion({ viaBackground: true });
     });
 }

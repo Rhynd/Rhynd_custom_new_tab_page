@@ -22,7 +22,8 @@
     }
   },
   "background": {
-    "service_worker": "script/background.js"
+    "service_worker": "script/background.js",
+    "type": "module"
   },
   "chrome_url_overrides": {
     "newtab": "new_tab.html"
@@ -47,6 +48,6 @@
     "https://ac.ecosia.org/*"
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://api.bing.com https://duckduckgo.com https://search.brave.com https://ac.ecosia.org; img-src 'self' data:"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://api.bing.com https://duckduckgo.com https://search.brave.com https://ac.ecosia.org; img-src 'self' data: blob:"
   }
 }

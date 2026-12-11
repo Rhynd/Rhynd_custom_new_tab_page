@@ -1,6 +1,6 @@
 // User settings, stored in chrome.storage.sync so they follow the user's browser profile across devices.
 
-const STORAGE_AREA = chrome.storage?.sync ? 'sync' : 'local';
+const STORAGE_AREA = globalThis.chrome?.storage?.sync ? 'sync' : 'local';
 const STORAGE_KEY = 'settings';
 
 // suggestUrl: where suggestions come from while typing. suggestPermission: the host permission needed to read them

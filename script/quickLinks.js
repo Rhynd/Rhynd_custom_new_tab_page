@@ -5,11 +5,14 @@
 
 import { t, onLanguageChanged } from './i18n.js';
 import { settings, onSettingsChanged } from './settings.js';
-import { toNavigableUrl } from './utils.js';
+import { toNavigableUrl, performSearch } from './utils.js';
 
-const STORAGE_AREA = chrome.storage?.sync ? 'sync' : 'local';
+const STORAGE_AREA = globalThis.chrome?.storage?.sync ? 'sync' : 'local';
 const STORAGE_KEY = 'quickLinks';
-const MAX_HIDDEN = 200; // Keeps the stored object well under the sync storage per-item quota.
+const MAX_HIDDEN = 200;
+// Stay safely under chrome.storage.sync's 8,192-byte QUOTA_BYTES_PER_ITEM limit (including the key name).
+const SYNC_QUOTA_BUDGET = 7500;
+const textEncoder = new TextEncoder();
 
 let model = { pinned: [], hidden: [] };
 let allTiles = []; // Pinned + most visited, in display order (not limited to the visible count).
@@ -25,12 +28,23 @@ function getGrid() {
     return document.getElementById('quick-links-grid');
 }
 
-function sanitizeModel(value) {
+export function sanitizeModel(value) {
     const pinned = Array.isArray(value?.pinned)
         ? value.pinned.filter(link => typeof link?.url === 'string').map(link => ({ url: link.url, title: String(link.title ?? '') }))
         : [];
     const hidden = Array.isArray(value?.hidden) ? value.hidden.filter(url => typeof url === 'string') : [];
     return { pinned, hidden };
+}
+
+/** Keeps the model within chrome.storage.sync's per-item byte limit by trimming the oldest hidden URLs. */
+export function trimModelToQuota(value, maxBytes = SYNC_QUOTA_BUDGET) {
+    const pinned = value.pinned.slice();
+    const hidden = value.hidden.slice(-MAX_HIDDEN);
+    const result = { pinned, hidden };
+    while (hidden.length > 0 && textEncoder.encode(JSON.stringify(result)).length > maxBytes) {
+        hidden.shift();
+    }
+    return result;
 }
 
 async function loadModel() {
@@ -44,7 +58,7 @@ async function loadModel() {
 
 /** Saves the model and re-renders; the returned promise resolves once the grid is updated. */
 function saveModel() {
-    model.hidden = model.hidden.slice(-MAX_HIDDEN);
+    model = trimModelToQuota(model);
     listeners.forEach(listener => listener());
     chrome.storage?.[STORAGE_AREA].set({ [STORAGE_KEY]: model })
         .catch(error => console.error('Error saving shortcuts:', error));
@@ -83,6 +97,18 @@ function createTile(tile, index) {
     link.href = tile.url;
     link.title = tile.title || tile.url;
     link.draggable = false; // The whole tile is dragged instead.
+    if (!/^https?:/i.test(tile.url)) {
+        // Extension pages can't navigate directly to browser-internal or file:// links via <a href>.
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            performSearch(tile.url, event.ctrlKey || event.metaKey || event.shiftKey);
+        });
+        link.addEventListener('auxclick', (event) => {
+            if (event.button !== 1) return;
+            event.preventDefault();
+            performSearch(tile.url, true);
+        });
+    }
 
     const icon = document.createElement('div');
     icon.className = 'link-icon';
@@ -349,7 +375,7 @@ function bindLinkDialog() {
         event.preventDefault();
         const rawUrl = dialog.querySelector('#link-url').value.trim();
         const url = toNavigableUrl(rawUrl);
-        if (!url || !/^https?:/i.test(url)) {
+        if (!url) {
             error.textContent = t('linkUrlError');
             dialog.querySelector('#link-url').focus();
             return;

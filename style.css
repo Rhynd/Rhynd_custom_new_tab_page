@@ -53,6 +53,11 @@ html.translating body {
     transform: scale(var(--bg-scale, 1));
 }
 
+/* Suppress default wallpaper until a custom background finishes loading from IndexedDB */
+html.custom-background #background {
+    background-image: none;
+}
+
 #background::after {
     content: "";
     position: absolute;
@@ -157,6 +162,8 @@ html.translating body {
     justify-content: center;
     align-items: center;
     flex-shrink: 0; /* Prevent the button from shrinking */
+    box-sizing: content-box;
+    padding: 0;
     width: 50px;
     height: 50px;
     background-color: var(--surface-color);
