@@ -12,7 +12,14 @@
 *   **Undo for history deletion**: a toast (or `Ctrl` + `Z`) brings removed history back for a few seconds.
 *   **Accent colour**: keep the gold theme, pick your own colour, or match it to the background image.
 *   **French translation**, with a language setting (automatic by default).
+*   Shortcuts can also point to `edge://` and `file://` addresses.
 *   Extension icons.
+
+### Improved
+
+*   **Smaller and faster**: the default wallpaper is now a 250 KB WebP instead of a 4.3 MB PNG, and uploaded backgrounds are resized to at most 4K and compressed (a 13.5 MB photo takes about 0.3 MB). A custom background no longer flashes the default wallpaper while it loads.
+*   **Accessibility**: screen readers announce the selected suggestion, how many suggestions appeared and whether a site group is open; the AI button is a real button; animations and smooth scrolling follow Windows' "reduce animations" setting; shortcut names stay readable on bright backgrounds.
+*   A history deletion is still completed if you close the tab during the undo delay.
 
 ### Fixed
 
@@ -25,4 +32,5 @@
 *   The suggestion list could reopen after clicking away, and stayed open after tabbing out.
 *   Deleting a history group only removed the pages that were listed, not all history for the site.
 *   `Escape` cleared the search bar instead of restoring what you typed.
+*   Saving shortcuts could fail once many sites had been removed (browser sync storage limit).
 *   Removed an unused network rule that could redirect google.com's own autocomplete requests, along with its permissions.

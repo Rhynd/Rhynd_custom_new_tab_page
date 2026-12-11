@@ -1,6 +1,6 @@
 # Privacy Policy for Rhynd's Custom New Tab Page
 
-**Last Updated:** `08/12/2026`
+**Last Updated:** `11/12/2026`
 
 Thank you for using Rhynd's Custom New Tab Page. This privacy policy explains what information the extension accesses and how it is used. Your privacy is important to us, and this extension is designed to be as transparent as possible.
 
@@ -29,7 +29,7 @@ To provide its features, the extension needs permission to access certain data s
     *   **Usage:** Icons are read from your browser's own local icon cache. No request is made to the websites or any other server to get them.
 
 5.  **Recently Closed Tabs (`sessions` and `tabs` permissions)**:
-    *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click. The `tabs` permission is what lets the extension see the titles and addresses of those closed tabs; it is not used to read or change your open tabs.
+    *   **Why?** To list the tabs and windows you recently closed on the new tab page, so you can reopen them with one click. The `tabs` permission is what lets the extension see the titles and addresses of those closed tabs, and check whether the current tab is a new tab page when you click the extension's toolbar button (to open the settings there instead of in a new tab). It is not used to read or track your other open tabs.
     *   **Usage:** The list is read locally from your browser when the page opens and is never stored or sent anywhere. It can be turned off in the settings panel.
 
 6.  **Local Storage (`storage` and `unlimitedStorage` permissions)**:

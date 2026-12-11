@@ -18,7 +18,7 @@ This is a browser extension that overrides the default new tab page with a custo
     *   **Customisable**: Add your own shortcuts, and pin, edit, remove or reorder any tile from its `⋮` menu (or drag tiles around). Pinned shortcuts come first; the remaining slots are filled with your most visited sites.
     *   Removed sites can be brought back from the settings panel.
 *   **Recently Closed**: The last few tabs and windows you closed are listed under the shortcuts; click one to reopen it (can be turned off in settings).
-*   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click for new tab), or hide it.
+*   **AI Assistant Shortcut**: A dedicated button to quickly open Gemini, Copilot, ChatGPT or Claude (left-click for current tab, middle-click or `Ctrl`+click for new tab), or hide it.
 *   **History Management**: You can remove a specific page, or all history for a site, directly from the suggestions list. A toast lets you undo it for a few seconds (or press `Ctrl` + `Z`).
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
