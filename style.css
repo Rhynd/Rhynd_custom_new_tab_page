@@ -497,6 +497,11 @@ html.custom-background #background {
     flex-direction: column;
 }
 
+/* Only scrolled, never a focus target of its own (its controls have their own focus outlines). */
+.dialog-content:focus {
+    outline: none;
+}
+
 /* Scrolls when the window is too short for the whole panel. The margins keep the scrollbar clear of the
    rounded corners; with the padding, the content is still 16px / 24px / 20px from the border. */
 .dialog-content {

@@ -177,6 +177,9 @@ export function openSettingsPanel() {
     syncControls(dialog);
     syncSuggestionsInfo(dialog);
     dialog.showModal();
+    // Edge focuses the first visible control; while a French page is still hidden for translating there is none,
+    // and the scrolling content would get the focus instead.
+    if (!dialog.querySelector('.dialog-content :focus')) dialog.querySelector('#settings-close')?.focus();
 }
 
 /** Lets the toolbar button open the panel in this tab, and opens it when the page is loaded as new_tab.html#settings. */
