@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Rhynd's custom new tab page"
+  },
+  "extDescription": {
+    "message": "Une page Nouvel onglet épurée, avec recherche intelligente, raccourcis personnalisables, onglets récemment fermés et un fond d’écran Star Citizen."
+  },
+  "actionTitle": {
+    "message": "Ouvrir les paramètres du nouvel onglet"
+  }
+}

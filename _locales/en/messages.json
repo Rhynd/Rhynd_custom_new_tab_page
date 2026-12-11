@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Rhynd's custom new tab page",
+    "description": "Extension name, shown in the store and the browser's extension pages."
+  },
+  "extDescription": {
+    "message": "A clean new tab page with smart search, customisable shortcuts, recently closed tabs and a Star Citizen wallpaper.",
+    "description": "Extension description, shown in the store and the browser's extension pages."
+  },
+  "actionTitle": {
+    "message": "Open new tab settings",
+    "description": "Tooltip of the extension's toolbar button."
+  }
+}

@@ -1,0 +1,6 @@
+# Build output from tools/package.ps1
+dist/
+
+# Editor settings
+.idea/
+.vscode/

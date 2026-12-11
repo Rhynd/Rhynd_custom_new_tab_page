@@ -1,8 +1,30 @@
 {
   "manifest_version": 3,
-  "name": "Rhynd's custom new tab page",
-  "version": "1.1",
-  "description": "My own custom new tab, with Chrome's Citron theme colours and a custom background from shot in Star Citizen",
+  "name": "__MSG_extName__",
+  "version": "2.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/Rhynd/NewTab_Extention",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "script/background.js",
+    "type": "module"
+  },
   "chrome_url_overrides": {
     "newtab": "new_tab.html"
   },
@@ -10,26 +32,22 @@
     "history",
     "topSites",
     "bookmarks",
-    "declarativeNetRequest",
     "storage",
     "unlimitedStorage",
-    "favicon"
+    "favicon",
+    "sessions",
+    "tabs"
   ],
   "host_permissions": [
-    "https://www.google.com/*",
-    "https://suggestqueries.google.com/*",
-    "https://t2.gstatic.com/*"
+    "https://suggestqueries.google.com/*"
   ],
-  "declarative_net_request": {
-    "rule_resources": [
-      {
-        "id": "rules",
-        "enabled": true,
-        "path": "rules.json"
-      }
-    ]
-  },
+  "optional_host_permissions": [
+    "https://api.bing.com/*",
+    "https://duckduckgo.com/ac/*",
+    "https://search.brave.com/api/suggest*",
+    "https://ac.ecosia.org/*"
+  ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://www.google.com; img-src 'self' data: https://t2.gstatic.com"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://suggestqueries.google.com https://api.bing.com https://duckduckgo.com https://search.brave.com https://ac.ecosia.org; img-src 'self' data: blob:"
   }
 }

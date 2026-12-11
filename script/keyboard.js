@@ -2,13 +2,28 @@ import { state } from './state.js';
 import { elements, clearSuggestions, handleDeleteGroupSuggestion, handleDeleteSuggestion } from './ui.js';
 import { showInitialSuggestions, fetchSuggestions } from './api.js';
 import { performSearch } from './utils.js';
+import { clearInlineCompletion, getInlineCompletionUrl } from './autocomplete.js';
+
+/** Smooth scrolling, unless the system asks for reduced motion. */
+function scrollBehavior() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
 
 export function handleSearchInputKeyDown(event) {
     const selectedItem = elements.matchesList.querySelector('.suggestion-item.selected');
 
     switch (event.key) {
         case 'Escape':
-            if (elements.searchContainer.classList.contains('has-suggestions')) {
+            if (state.inlineCompletion && !selectedItem) {
+                // First Escape removes the inline completion, like the browser's address bar.
+                event.preventDefault(); // Otherwise the search input clears itself on Escape.
+                clearInlineCompletion({ removeText: true });
+            } else if (elements.searchContainer.classList.contains('has-suggestions')) {
+                // Arrowing through suggestions replaces the input text; put back what the user typed.
+                if (selectedItem && !state.isDisplayingInitialSuggestions) {
+                    event.preventDefault(); // Otherwise the search input clears itself on Escape.
+                    elements.searchInput.value = state.originalUserQuery;
+                }
                 clearSuggestions();
             } else {
                 elements.searchInput.blur();
@@ -16,12 +31,17 @@ export function handleSearchInputKeyDown(event) {
             break;
 
         case 'Enter':
+            if (event.isComposing) break; // Enter confirms an IME composition, not a search.
+            event.preventDefault();
             if (selectedItem?.suggestionData) {
-                event.preventDefault();
-                const openInNewTab = event.shiftKey;
-                performSearch(selectedItem.suggestionData.url || selectedItem.suggestionData.text, openInNewTab);
-            } else if (!elements.searchInput.value.trim()) {
-                event.preventDefault();
+                performSearch(selectedItem.suggestionData.url || selectedItem.suggestionData.text, event.shiftKey);
+            } else if (getInlineCompletionUrl()) {
+                // Open the page the completion came from (keeps http:// sites on http).
+                performSearch(getInlineCompletionUrl(), event.shiftKey);
+            } else if (elements.searchInput.value.trim()) {
+                // Handled here rather than in the form's submit event, which has no shiftKey.
+                performSearch(elements.searchInput.value, event.shiftKey);
+            } else {
                 showInitialSuggestions();
             }
             break;
@@ -53,7 +73,7 @@ export function handleSearchInputKeyDown(event) {
                 if (!state.isDisplayingInitialSuggestions) {
                     elements.searchInput.value = group.suggestionData.text;
                 }
-                group.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                group.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
             }
             break;
 
@@ -72,10 +92,15 @@ export function handleSearchInputKeyDown(event) {
 
 export function handleGlobalKeyDown(event) {
     const target = event.target;
+    // Leave keys alone inside dialogs (e.g. the settings panel), so their controls work normally.
+    if (target.closest?.('dialog')) return;
     const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
     const isActionKey = event.key.length === 1 || event.key === 'Enter';
+    // Enter and Space activate focused links and buttons, so leave those keys to them.
+    const isOnControl = Boolean(target.closest?.('a[href], button, [role="button"]'));
+    const activatesControl = event.key === 'Enter' || event.key === ' ';
 
-    if (!isTyping && isActionKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (!isTyping && isActionKey && !(isOnControl && activatesControl) && !event.ctrlKey && !event.metaKey && !event.altKey) {
         if (event.key === 'Enter') {
             event.preventDefault();
             elements.searchInput.focus();
@@ -93,6 +118,9 @@ export function navigateSuggestions(key) {
     let currentIndex = items.findIndex(item => item.classList.contains('selected'));
 
     if (currentIndex === -1) {
+        // Moving into the list drops any inline completion, so the typed text can be restored later.
+        clearInlineCompletion({ removeText: true });
+        state.allowInlineCompletion = false;
         state.originalUserQuery = elements.searchInput.value;
     }
 
@@ -125,7 +153,7 @@ export function navigateSuggestions(key) {
         }
 
         newItem.scrollIntoView({
-            behavior: 'smooth',
+            behavior: scrollBehavior(),
             block: 'nearest'
         });
     }

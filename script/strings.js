@@ -1,0 +1,158 @@
+// All text shown on the page, in English and French. `{name}` placeholders are filled in by t();
+// functions are used where the wording depends on a number.
+
+export const STRINGS = {
+    en: {
+        pageTitle: 'New Tab',
+
+        // Search
+        searchPlaceholder: 'Search {engine} or type a URL',
+        suggestionsListLabel: 'Suggestions',
+        suggestionsAnnounce: ({ count }) =>
+            `${count} ${count === 1 ? 'suggestion' : 'suggestions'}, use the up and down arrow keys to choose`,
+        groupPages: ({ count }) => `${count} ${count === 1 ? 'page' : 'pages'}`,
+        removeHistoryItem: 'Remove this history item',
+        pageRemoved: 'Page removed from history',
+        siteHistoryRemoved: 'All history for {site} removed',
+        undo: 'Undo',
+        openAssistant: 'Open {name}',
+
+        // Shortcuts
+        addShortcut: 'Add shortcut',
+        addShortcutTile: 'Add shortcut', // Short label under the tile
+        editShortcut: 'Edit shortcut',
+        shortcutOptions: 'Shortcut options',
+        optionsFor: 'Options for {name}',
+        options: 'Options',
+        menuPin: 'Pin',
+        menuUnpin: 'Unpin',
+        menuEdit: 'Edit…',
+        menuMoveLeft: 'Move left',
+        menuMoveRight: 'Move right',
+        menuRemove: 'Remove',
+        linkName: 'Name',
+        linkUrl: 'URL',
+        linkUrlError: 'Enter a web address, like example.com',
+        cancel: 'Cancel',
+        save: 'Save',
+
+        // Recently closed
+        recentlyClosed: 'Recently closed',
+        closedWindow: ({ count }) => `Window: ${count} ${count === 1 ? 'tab' : 'tabs'}`,
+        justNow: 'just now',
+
+        // Settings
+        settings: 'Settings',
+        closeSettings: 'Close settings',
+        close: 'Close',
+        sectionSearch: 'Search',
+        searchEngine: 'Search engine',
+        showSuggestions: 'Show {engine} suggestions while typing',
+        suggestionsPermission: 'Suggestions from {engine} need your permission. Turn this setting off and on again to allow them.',
+        historyOnFocus: 'Show recent history when the search bar is focused',
+        aiButton: 'AI assistant button',
+        aiHidden: 'Hidden',
+        sectionShortcuts: 'Shortcuts',
+        shortcutCount: 'Number of shortcuts',
+        removedShortcuts: 'Removed and rearranged shortcuts',
+        restoreRemoved: 'Restore removed',
+        restoreRemovedCount: 'Restore removed ({count})',
+        reset: 'Reset',
+        showRecentlyClosed: 'Show recently closed tabs',
+        sectionBackground: 'Background',
+        image: 'Image',
+        uploadImage: 'Upload image…',
+        useDefault: 'Use default',
+        dim: 'Dim',
+        blur: 'Blur',
+        imageNotImage: 'Please choose an image file.',
+        imageSaveFailed: 'The image could not be saved.',
+        sectionColours: 'Colours',
+        accentColour: 'Accent colour',
+        customColour: 'Custom colour',
+        accentDefault: 'Gold (default)',
+        accentCustom: 'Custom colour',
+        accentBackground: 'Match background',
+        sectionLanguage: 'Language',
+        language: 'Language',
+        languageAuto: 'Automatic (Edge language)',
+        resetSettings: 'Reset settings'
+    },
+
+    fr: {
+        pageTitle: 'Nouvel onglet',
+
+        // Search
+        searchPlaceholder: 'Rechercher avec {engine} ou saisir une URL',
+        suggestionsListLabel: 'Suggestions',
+        suggestionsAnnounce: ({ count }) =>
+            `${count} ${count === 1 ? 'suggestion' : 'suggestions'}, utilisez les flèches haut et bas pour choisir`,
+        groupPages: ({ count }) => `${count} ${count === 1 ? 'page' : 'pages'}`,
+        removeHistoryItem: 'Supprimer cet élément de l’historique',
+        pageRemoved: 'Page supprimée de l’historique',
+        siteHistoryRemoved: 'Tout l’historique de {site} a été supprimé',
+        undo: 'Annuler',
+        openAssistant: 'Ouvrir {name}',
+
+        // Shortcuts
+        addShortcut: 'Ajouter un raccourci',
+        addShortcutTile: 'Ajouter',
+        editShortcut: 'Modifier le raccourci',
+        shortcutOptions: 'Options du raccourci',
+        optionsFor: 'Options pour {name}',
+        options: 'Options',
+        menuPin: 'Épingler',
+        menuUnpin: 'Détacher',
+        menuEdit: 'Modifier…',
+        menuMoveLeft: 'Déplacer à gauche',
+        menuMoveRight: 'Déplacer à droite',
+        menuRemove: 'Supprimer',
+        linkName: 'Nom',
+        linkUrl: 'URL',
+        linkUrlError: 'Saisissez une adresse web, par exemple example.com',
+        cancel: 'Annuler',
+        save: 'Enregistrer',
+
+        // Recently closed
+        recentlyClosed: 'Récemment fermés',
+        closedWindow: ({ count }) => `Fenêtre : ${count} ${count === 1 ? 'onglet' : 'onglets'}`,
+        justNow: 'à l’instant',
+
+        // Settings
+        settings: 'Paramètres',
+        closeSettings: 'Fermer les paramètres',
+        close: 'Fermer',
+        sectionSearch: 'Recherche',
+        searchEngine: 'Moteur de recherche',
+        showSuggestions: 'Afficher les suggestions de {engine} pendant la saisie',
+        suggestionsPermission: 'Les suggestions de {engine} nécessitent votre autorisation. Désactivez puis réactivez ce paramètre pour les autoriser.',
+        historyOnFocus: 'Afficher l’historique récent quand la barre de recherche est sélectionnée',
+        aiButton: 'Bouton de l’assistant IA',
+        aiHidden: 'Masqué',
+        sectionShortcuts: 'Raccourcis',
+        shortcutCount: 'Nombre de raccourcis',
+        removedShortcuts: 'Raccourcis supprimés et réorganisés',
+        restoreRemoved: 'Restaurer',
+        restoreRemovedCount: 'Restaurer ({count})',
+        reset: 'Réinitialiser',
+        showRecentlyClosed: 'Afficher les onglets récemment fermés',
+        sectionBackground: 'Arrière-plan',
+        image: 'Image',
+        uploadImage: 'Importer une image…',
+        useDefault: 'Par défaut',
+        dim: 'Assombrir',
+        blur: 'Flou',
+        imageNotImage: 'Veuillez choisir un fichier image.',
+        imageSaveFailed: 'L’image n’a pas pu être enregistrée.',
+        sectionColours: 'Couleurs',
+        accentColour: 'Couleur d’accent',
+        customColour: 'Couleur personnalisée',
+        accentDefault: 'Or (par défaut)',
+        accentCustom: 'Couleur personnalisée',
+        accentBackground: 'Assortie à l’arrière-plan',
+        sectionLanguage: 'Langue',
+        language: 'Langue',
+        languageAuto: 'Automatique (langue d’Edge)',
+        resetSettings: 'Réinitialiser les paramètres'
+    }
+};

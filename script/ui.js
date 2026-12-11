@@ -1,58 +1,73 @@
 import { state } from './state.js';
 import { performSearch } from './utils.js';
+import { scheduleHistoryDeletion } from './history.js';
+import { t } from './i18n.js';
 
 export const elements = {
     get searchForm() { return document.getElementById('search-form'); },
     get searchInput() { return document.getElementById('search-input'); },
-    get geminiButton() { return document.getElementById('gemini-icon-button'); },
+    get aiButton() { return document.getElementById('ai-button'); },
     get matchesList() { return document.getElementById('matches-list'); },
     get quickLinksGrid() { return document.getElementById('quick-links-grid'); },
     get searchContainer() { return document.querySelector('.search-container'); }
 };
 
-export function displayTopSites() {
-    const MAX_QUICK_LINKS = 8;
-    if (chrome.topSites) {
-        chrome.topSites.get((sites) => {
-            const topSites = sites.slice(0, MAX_QUICK_LINKS);
-            elements.quickLinksGrid.innerHTML = '';
-            topSites.forEach(site => {
-                const linkItem = document.createElement('a');
-                linkItem.href = site.url;
-                linkItem.className = 'link-item';
-                linkItem.title = site.title;
+// --- Screen reader support ---
+// The selected row is changed in several places (keyboard, mouse, deletions), so its ARIA state is kept in sync
+// here by watching the list, instead of in each of those places.
+let optionIdCounter = 0;
 
-                const faviconUrl = chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(site.url)}&size=32`);
-
-                const linkIcon = document.createElement('div');
-                linkIcon.className = 'link-icon';
-                const img = document.createElement('img');
-                img.src = faviconUrl;
-                img.alt = `Favicon for ${site.title || site.url}`;
-                linkIcon.appendChild(img);
-
-                const linkTitle = document.createElement('span');
-                linkTitle.textContent = site.title || new URL(site.url).hostname;
-
-                linkItem.appendChild(linkIcon);
-                linkItem.appendChild(linkTitle);
-
-                elements.quickLinksGrid.appendChild(linkItem);
-            });
-        });
+function syncListAccessibility() {
+    let selected = null;
+    for (const item of elements.matchesList.querySelectorAll('[role="option"]')) {
+        const isSelected = item.classList.contains('selected');
+        item.setAttribute('aria-selected', String(isSelected));
+        if (item.classList.contains('suggestion-group')) {
+            item.setAttribute('aria-expanded', String(item.classList.contains('expanded')));
+        }
+        if (isSelected) selected = item;
+    }
+    if (selected) {
+        selected.id ||= `suggestion-option-${++optionIdCounter}`;
+        elements.searchInput.setAttribute('aria-activedescendant', selected.id);
+    } else {
+        elements.searchInput.removeAttribute('aria-activedescendant');
     }
 }
 
+/** Starts keeping the suggestion list's ARIA state (selected row, expanded groups) up to date. */
+export function initListAccessibility() {
+    // Only class changes and added/removed rows matter; the ARIA attributes set above don't retrigger it.
+    new MutationObserver(syncListAccessibility).observe(elements.matchesList, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['class']
+    });
+}
+
+/** Tells screen readers how many suggestions are shown (the list itself isn't announced when it opens). */
+function announce(message) {
+    const announcer = document.getElementById('search-announcer');
+    if (announcer && announcer.textContent !== message) announcer.textContent = message;
+}
+
 export function clearSuggestions() {
+    // Cancel pending requests so a late response can't reopen the list.
+    state.abortController.abort();
+    state.abortController = new AbortController();
     state.isDisplayingInitialSuggestions = false;
     elements.searchContainer.classList.remove('has-suggestions');
     elements.searchForm.classList.remove('suggestions-active');
     elements.matchesList.innerHTML = '';
     elements.searchInput.setAttribute('aria-expanded', 'false');
     state.expandedGroups.clear();
+    announce('');
 }
 
 export function displaySuggestions(suggestions, isInitial = false) {
+    // Results can arrive after the user has left the search bar (e.g. a debounced request firing late).
+    if (document.activeElement !== elements.searchInput) return;
     state.isDisplayingInitialSuggestions = isInitial;
     elements.matchesList.innerHTML = '';
     if (suggestions.length > 0) {
@@ -86,6 +101,7 @@ export function displaySuggestions(suggestions, isInitial = false) {
                 if (arrow) {
                     arrow.addEventListener('mousedown', (e) => {
                         e.preventDefault();
+                        if (e.button !== 0) return; // Only the left button toggles the group.
                         e.stopPropagation();
                         const isCurrentlyExpanded = item.classList.contains('expanded');
 
@@ -116,9 +132,84 @@ export function displaySuggestions(suggestions, isInitial = false) {
                 state.expandedGroups.delete(key);
             }
         }
+
+        const count = suggestions.length;
+        announce(t('suggestionsAnnounce', { count }));
     } else {
         clearSuggestions();
     }
+}
+
+function createSuggestionIcon(suggestion) {
+    if (suggestion.type === 'history' && suggestion.url) {
+        const img = document.createElement('img');
+        img.className = 'favicon';
+        img.src = chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(suggestion.url)}&size=32`);
+        img.alt = '';
+        return img;
+    }
+    const iconName = suggestion.type === 'bookmark' ? 'bookmark' : 'search';
+    const templates = document.getElementById('icon-templates').content;
+    return templates.querySelector(`[data-icon="${iconName}"]`).cloneNode(true);
+}
+
+function escapeRegExp(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Appends `text` to `parent`, bolding the parts that match the query. For search suggestions, like the
+ * browser's address bar, the part the suggestion adds after the typed text is bolded instead.
+ */
+function appendHighlighted(parent, text, query, { emphasiseCompletion = false } = {}) {
+    const bold = (part) => {
+        const strong = document.createElement('strong');
+        strong.textContent = part;
+        parent.appendChild(strong);
+    };
+    const q = (query || '').trim();
+    if (!q) {
+        parent.append(text);
+        return;
+    }
+
+    if (emphasiseCompletion) {
+        if (text.toLowerCase().startsWith(q.toLowerCase()) && text.length > q.length) {
+            parent.append(text.slice(0, q.length));
+            bold(text.slice(q.length));
+        } else {
+            parent.append(text);
+        }
+        return;
+    }
+
+    const words = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length).map(escapeRegExp);
+    // With a capturing group, split() puts the matches at the odd indexes.
+    text.split(new RegExp(`(${words.join('|')})`, 'gi')).forEach((part, index) => {
+        if (!part) return;
+        if (index % 2 === 1) {
+            bold(part);
+        } else {
+            parent.append(part);
+        }
+    });
+}
+
+/** Secondary text shown after a suggestion: the site for pages, the page count for site groups. */
+function getSuggestionDetail(suggestion) {
+    if (suggestion.isGroup) {
+        return t('groupPages', { count: suggestion.items.length });
+    }
+    if (suggestion.url && (suggestion.type === 'history' || suggestion.type === 'bookmark')) {
+        try {
+            const host = new URL(suggestion.url).hostname.replace(/^www\./, '');
+            // Untitled pages already show their URL as the text.
+            return host && suggestion.text !== suggestion.url ? host : '';
+        } catch {
+            return '';
+        }
+    }
+    return '';
 }
 
 export function createSuggestionItem(suggestion) {
@@ -130,27 +221,21 @@ export function createSuggestionItem(suggestion) {
     }
     item.setAttribute('role', 'option');
 
-    const searchIconTemplate = document.getElementById('template-search-icon');
-    const bookmarkIconTemplate = document.getElementById('template-bookmark-icon');
-
-    let iconHtml;
-    if (suggestion.type === 'history' && suggestion.url) {
-        iconHtml = `<img class="favicon" src="${chrome.runtime.getURL(`_favicon/?pageUrl=${encodeURIComponent(suggestion.url)}&size=32`)}" alt="">`;
-    } else if (suggestion.type === 'bookmark') {
-        iconHtml = bookmarkIconTemplate.outerHTML;
-    } else {
-        iconHtml = searchIconTemplate.outerHTML;
-    }
-
-    let displayText = suggestion.text.length > 70 ? suggestion.text.substring(0, 70) + '...' : suggestion.text;
-
     const content = document.createElement('div');
     content.className = 'suggestion-content';
-    content.innerHTML = iconHtml;
+    content.appendChild(createSuggestionIcon(suggestion));
     item.appendChild(content);
     const textSpan = document.createElement('span');
     textSpan.className = 'suggestion-text';
-    textSpan.textContent = displayText;
+    // Long text is cut off with an ellipsis by CSS.
+    appendHighlighted(textSpan, suggestion.text, state.suggestionQuery, { emphasiseCompletion: suggestion.type === 'search' });
+    const detail = getSuggestionDetail(suggestion);
+    if (detail) {
+        const detailSpan = document.createElement('span');
+        detailSpan.className = 'suggestion-detail';
+        detailSpan.textContent = detail;
+        textSpan.appendChild(detailSpan);
+    }
     content.appendChild(textSpan);
 
     const rightContainer = document.createElement('div');
@@ -160,16 +245,20 @@ export function createSuggestionItem(suggestion) {
     if (suggestion.isGroup) {
         const arrow = document.createElement('div');
         arrow.className = 'suggestion-arrow';
-        arrow.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>`;
+        arrow.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>`;
         rightContainer.appendChild(arrow);
     }
 
     if (suggestion.type === 'history' && !suggestion.isGroup) {
         const deleteButton = document.createElement('button');
         deleteButton.className = 'suggestion-delete-button';
-        deleteButton.title = `Remove this history item`;
+        deleteButton.type = 'button';
+        deleteButton.title = t('removeHistoryItem');
+        deleteButton.setAttribute('aria-label', t('removeHistoryItem'));
+        deleteButton.tabIndex = -1; // From the keyboard, the Delete key removes the selected row.
         deleteButton.addEventListener('mousedown', (e) => {
             e.preventDefault();
+            if (e.button !== 0) return; // Only the left button deletes.
             e.stopPropagation();
             handleDeleteSuggestion(suggestion, item);
         });
@@ -181,6 +270,8 @@ export function createSuggestionItem(suggestion) {
             return;
         }
         e.preventDefault();
+        // Left click opens, middle click opens in a new tab; ignore right click and other buttons.
+        if (e.button !== 0 && e.button !== 1) return;
         e.stopPropagation();
         performSearch(suggestion.url || suggestion.text, e.button === 1 || e.ctrlKey || e.metaKey);
     });
@@ -189,8 +280,9 @@ export function createSuggestionItem(suggestion) {
 }
 
 export async function handleDeleteSuggestion(suggestion, element) {
-    if (suggestion.type === 'history' && suggestion.url && chrome.history) {
-        await new Promise(resolve => chrome.history.deleteUrl({ url: suggestion.url }, resolve));
+    if (suggestion.type === 'history' && suggestion.url) {
+        // Deleted after a short delay, so it can still be undone from the toast.
+        scheduleHistoryDeletion({ urls: [suggestion.url], message: t('pageRemoved') });
     }
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
@@ -203,12 +295,26 @@ export async function handleDeleteSuggestion(suggestion, element) {
     selectNextItemAfterDeletion(deletedIndex);
 
     if (parentGroupElement && sublist && sublist.classList.contains('suggestion-sublist')) {
+        // Keep the group's data in sync so deleting the whole group later doesn't use stale items.
+        const groupData = parentGroupElement.suggestionData;
+        if (groupData?.items) {
+            groupData.items = groupData.items.filter(item => item.url !== suggestion.url);
+            const countLabel = parentGroupElement.querySelector(':scope > .suggestion-content .suggestion-detail');
+            if (countLabel) countLabel.textContent = t('groupPages', { count: groupData.items.length });
+        }
+
         if (sublist.childElementCount <= 1) {
             const remainingItemElement = sublist.querySelector('.suggestion-item');
             if (remainingItemElement && remainingItemElement.suggestionData) {
+                // Only one page left: replace the group with a plain row and select it (and nothing else).
                 const newItem = createSuggestionItem(remainingItemElement.suggestionData);
+                state.expandedGroups.delete(parentGroupElement.dataset.groupKey);
                 parentGroupElement.replaceWith(newItem);
+                elements.matchesList.querySelectorAll('.suggestion-item.selected').forEach(el => el.classList.remove('selected'));
                 newItem.classList.add('selected');
+                if (!state.isDisplayingInitialSuggestions) {
+                    elements.searchInput.value = newItem.suggestionData.text;
+                }
                 return;
             } else {
                 parentGroupElement.remove();
@@ -227,18 +333,18 @@ export async function handleDeleteSuggestion(suggestion, element) {
 export async function handleDeleteGroupSuggestion(groupSuggestion, groupElement) {
     if (!groupSuggestion.isGroup || !groupSuggestion.items) return;
 
-    const deletePromises = groupSuggestion.items.map(item => {
-        if (item.url && chrome.history) {
-            return new Promise(resolve => chrome.history.deleteUrl({ url: item.url }, resolve));
-        }
-        return Promise.resolve();
+    // The group's text is the site's domain; remove all of its history, not only the pages listed.
+    // Deleted after a short delay, so it can still be undone from the toast.
+    scheduleHistoryDeletion({
+        urls: groupSuggestion.items.map(item => item.url).filter(Boolean),
+        domain: groupSuggestion.text,
+        message: t('siteHistoryRemoved', { site: groupSuggestion.text })
     });
-
-    await Promise.all(deletePromises);
 
     const visibleItems = Array.from(elements.matchesList.querySelectorAll('.suggestion-item:not(.suggestion-sublist .suggestion-item), .suggestion-item.expanded .suggestion-sublist .suggestion-item'));
     const deletedIndex = visibleItems.findIndex(item => item === groupElement);
 
+    state.expandedGroups.delete(groupElement.dataset.groupKey);
     groupElement.remove();
     selectNextItemAfterDeletion(deletedIndex);
 }
