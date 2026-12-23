@@ -72,11 +72,25 @@ export function toNavigableUrl(input) {
     return `https://${text}`;
 }
 
+/** Searches with the browser's own search engine (Chrome Web Store build only). */
+async function searchWithBrowser(text, inNewTab) {
+    if (!inNewTab) return chrome.search.query({ text, disposition: 'CURRENT_TAB' });
+    // Disposition NEW_TAB would switch to the new tab; open one in the background like the other engines do.
+    const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
+    return chrome.search.query({ text, tabId: tab.id });
+}
+
 export function performSearch(queryOrUrl, inNewTab = false) {
     const query = (queryOrUrl || '').trim();
     if (!query) return;
 
-    const targetUrl = toNavigableUrl(query) ?? getSearchEngine().searchUrl.replace('%s', encodeURIComponent(query));
+    const { searchUrl } = getSearchEngine();
+    const address = toNavigableUrl(query);
+    if (!address && !searchUrl) {
+        searchWithBrowser(query, inNewTab).catch(error => console.error('Error searching:', error));
+        return;
+    }
+    const targetUrl = address ?? searchUrl.replace('%s', encodeURIComponent(query));
 
     if (inNewTab) {
         chrome.tabs.create({ url: targetUrl, active: false });

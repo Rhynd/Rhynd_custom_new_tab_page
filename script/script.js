@@ -24,7 +24,8 @@ function showAiIcon(name) {
 
 /** Updates the search bar's placeholder and labels for the chosen search engine. */
 function applySearchEngine() {
-    const label = t('searchPlaceholder', { engine: getSearchEngine().name });
+    const engine = getSearchEngine();
+    const label = engine.searchUrl ? t('searchPlaceholder', { engine: engine.name }) : t('searchPlaceholderBrowser');
     elements.searchInput.placeholder = label;
     elements.searchInput.title = label;
     elements.searchInput.setAttribute('aria-label', label);

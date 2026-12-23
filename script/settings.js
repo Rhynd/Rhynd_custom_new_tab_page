@@ -6,7 +6,14 @@ const STORAGE_KEY = 'settings';
 // suggestUrl: where suggestions come from while typing. suggestPermission: the host permission needed to read them
 // (Google's is granted at install; the others are optional and requested when the engine is chosen).
 // suggestFormat: 'list' is ["query", ["suggestion", ...]]; Bing has its own format.
+//
+// The Chrome Web Store build has the `search` permission (see tools/package.ps1). There, the default is the
+// browser's own search engine through chrome.search, as the store requires; the extension can't know which engine
+// that is, so it has no suggestUrl. The other build doesn't offer this option.
+const HAS_BROWSER_SEARCH = Boolean(globalThis.chrome?.search?.query);
+
 export const SEARCH_ENGINES = {
+    ...(HAS_BROWSER_SEARCH && { browser: { name: 'Browser default', nameKey: 'engineBrowser' } }),
     google: {
         name: 'Google',
         searchUrl: 'https://www.google.com/search?q=%s',
@@ -67,7 +74,7 @@ export const LANGUAGES = {
 };
 
 export const DEFAULT_SETTINGS = Object.freeze({
-    searchEngine: 'google',
+    searchEngine: HAS_BROWSER_SEARCH ? 'browser' : 'google',
     googleSuggestions: true, // Suggestions from the chosen search engine (the name predates the engine choice).
     historyOnFocus: true,
     aiAssistant: 'gemini',
@@ -158,6 +165,7 @@ export function getSearchEngine() {
 
 /** Whether the extension may read suggestions from the chosen search engine. */
 export async function hasSuggestPermission(engine = getSearchEngine()) {
+    if (!engine.suggestPermission) return false;
     try {
         return await chrome.permissions.contains({ origins: [engine.suggestPermission] });
     } catch {

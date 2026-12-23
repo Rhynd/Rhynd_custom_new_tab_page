@@ -121,6 +121,7 @@ export async function fetchSuggestions(query) {
     const fetchEngineSuggestions = async () => {
         if (!settings.googleSuggestions) return [];
         const engine = getSearchEngine();
+        if (!engine.suggestUrl) return [];
         // Without permission the browser would still send the request (and only hide the answer), so don't send it.
         if (!(await hasSuggestPermission(engine))) return [];
         try {

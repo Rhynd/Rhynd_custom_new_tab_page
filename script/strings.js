@@ -7,6 +7,7 @@ export const STRINGS = {
 
         // Search
         searchPlaceholder: 'Search {engine} or type a URL',
+        searchPlaceholderBrowser: 'Search or type a URL',
         suggestionsListLabel: 'Suggestions',
         suggestionsAnnounce: ({ count }) =>
             `${count} ${count === 1 ? 'suggestion' : 'suggestions'}, use the up and down arrow keys to choose`,
@@ -47,6 +48,7 @@ export const STRINGS = {
         close: 'Close',
         sectionSearch: 'Search',
         searchEngine: 'Search engine',
+        engineBrowser: 'Browser default',
         showSuggestions: 'Show {engine} suggestions while typing',
         suggestionsPermission: 'Suggestions from {engine} need your permission. Turn this setting off and on again to allow them.',
         historyOnFocus: 'Show recent history when the search bar is focused',
@@ -75,7 +77,7 @@ export const STRINGS = {
         accentBackground: 'Match background',
         sectionLanguage: 'Language',
         language: 'Language',
-        languageAuto: 'Automatic (Edge language)',
+        languageAuto: 'Automatic (browser)',
         resetSettings: 'Reset settings'
     },
 
@@ -84,6 +86,7 @@ export const STRINGS = {
 
         // Search
         searchPlaceholder: 'Rechercher avec {engine} ou saisir une URL',
+        searchPlaceholderBrowser: 'Rechercher ou saisir une URL',
         suggestionsListLabel: 'Suggestions',
         suggestionsAnnounce: ({ count }) =>
             `${count} ${count === 1 ? 'suggestion' : 'suggestions'}, utilisez les flèches haut et bas pour choisir`,
@@ -124,6 +127,7 @@ export const STRINGS = {
         close: 'Fermer',
         sectionSearch: 'Recherche',
         searchEngine: 'Moteur de recherche',
+        engineBrowser: 'Celui du navigateur',
         showSuggestions: 'Afficher les suggestions de {engine} pendant la saisie',
         suggestionsPermission: 'Les suggestions de {engine} nécessitent votre autorisation. Désactivez puis réactivez ce paramètre pour les autoriser.',
         historyOnFocus: 'Afficher l’historique récent quand la barre de recherche est sélectionnée',
@@ -152,7 +156,7 @@ export const STRINGS = {
         accentBackground: 'Assortie à l’arrière-plan',
         sectionLanguage: 'Langue',
         language: 'Langue',
-        languageAuto: 'Automatique (langue d’Edge)',
+        languageAuto: 'Automatique (navigateur)',
         resetSettings: 'Réinitialiser les paramètres'
     }
 };

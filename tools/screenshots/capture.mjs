@@ -1,7 +1,8 @@
-// Takes the Edge Add-ons store screenshots (1280 x 800, English and French) with headless Edge, using the
+// Takes the store screenshots (1280 x 800, English and French) with headless Edge, using the
 // page with sample data (mock-store.js) instead of real browsing data.
 //
 // Usage, from the project root:  node tools/screenshots/capture.mjs [output-dir] [only-shot, e.g. fr/2-suggestions]
+// For the Chrome Web Store version, set STORE=chrome (output: store/screenshots/chrome/<language>/*.png).
 // Output: store/screenshots/<language>/*.png by default. Site icons come from Google's public favicon service.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -15,9 +16,10 @@ const server = spawn(process.execPath, [path.join(here, 'server-store.mjs'), pro
 process.on('exit', () => server.kill());
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const PAGE = 'http://127.0.0.1:8766/';
+const forChrome = process.env.STORE === 'chrome';
+const PAGE = 'http://127.0.0.1:8766/' + (forChrome ? '?chrome' : '');
 const PORT = 9333;
-const outDir = path.resolve(process.argv[2] || path.join(projectRoot, 'store', 'screenshots'));
+const outDir = path.resolve(process.argv[2] || path.join(projectRoot, 'store', 'screenshots', forChrome ? 'chrome' : ''));
 const only = process.argv[3];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -73,7 +75,7 @@ async function shot(name, { settings = {}, hash = '', setup = '' } = {}) {
     if (only && name !== only) return;
     // Start from a clean state: stored settings live in the mock's localStorage.
     const loaded = once('Page.loadEventFired');
-    await send('Page.navigate', { url: PAGE + '?setup' });
+    await send('Page.navigate', { url: PAGE + (forChrome ? '&setup' : '?setup') });
     await loaded;
     const language = settings.language ?? 'en';
     await evaluate(`localStorage.clear();

@@ -14,6 +14,7 @@
 *   **French translation**, with a language setting (automatic by default).
 *   Shortcuts can also point to `edge://` and `file://` addresses.
 *   Extension icons.
+*   **Chrome version**: searches with the browser's own search engine by default; the other search engines can still be chosen in the settings.
 
 ### Improved
 

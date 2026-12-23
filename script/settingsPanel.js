@@ -77,6 +77,12 @@ function syncControls(dialog) {
 /** Names the chosen engine in the suggestions setting, and says if the browser hasn't allowed its suggestions. */
 async function syncSuggestionsInfo(dialog) {
     const engine = getSearchEngine();
+    // The browser's own engine has no suggestions to offer (see settings.js), so there's nothing to turn on or off.
+    dialog.querySelector('[data-setting="googleSuggestions"]').closest('.setting-row').hidden = !engine.suggestUrl;
+    if (!engine.suggestUrl) {
+        dialog.querySelector('#suggestions-status').textContent = '';
+        return;
+    }
     dialog.querySelector('#suggestions-label').textContent = t('showSuggestions', { engine: engine.name });
     const allowed = !settings.googleSuggestions || await hasSuggestPermission(engine);
     dialog.querySelector('#suggestions-status').textContent = allowed
@@ -90,7 +96,7 @@ async function syncSuggestionsInfo(dialog) {
  */
 function requestSuggestPermission(engineKey) {
     const engine = SEARCH_ENGINES[engineKey];
-    if (!engine) return Promise.resolve(false);
+    if (!engine?.suggestPermission) return Promise.resolve(false);
     return chrome.permissions.request({ origins: [engine.suggestPermission] }).catch(() => false);
 }
 
