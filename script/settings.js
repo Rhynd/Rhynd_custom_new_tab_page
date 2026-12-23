@@ -6,7 +6,11 @@ const STORAGE_KEY = 'settings';
 // suggestUrl: where suggestions come from while typing. suggestPermission: the host permission needed to read them
 // (Google's is granted at install; the others are optional and requested when the engine is chosen).
 // suggestFormat: 'list' is ["query", ["suggestion", ...]]; Bing has its own format.
+//
+// 'browser' is the browser's own search engine, used through chrome.search. The extension can't know which engine
+// that is, so it has no suggestUrl; the user chooses where its suggestions come from (suggestionSource).
 export const SEARCH_ENGINES = {
+    browser: { name: 'Browser default', nameKey: 'engineBrowser' },
     google: {
         name: 'Google',
         searchUrl: 'https://www.google.com/search?q=%s',
@@ -44,6 +48,18 @@ export const SEARCH_ENGINES = {
     }
 };
 
+// Where suggestions come from when searching with the browser's own engine.
+const { browser: _browser, ...SUGGESTING_ENGINES } = SEARCH_ENGINES;
+export const SUGGESTION_SOURCES = {
+    none: { nameKey: 'suggestionsOff' },
+    ...SUGGESTING_ENGINES
+};
+
+// The Chrome Web Store requires the browser's own engine to be the default. Its build is the one without access to
+// Google's suggestions at install (see tools/package.ps1).
+const manifest = globalThis.chrome?.runtime?.getManifest?.();
+const IS_CHROME_STORE_BUILD = Boolean(manifest && !manifest.host_permissions?.length);
+
 export const AI_ASSISTANTS = {
     gemini: { name: 'Gemini', url: 'https://gemini.google.com/' },
     copilot: { name: 'Copilot', url: 'https://copilot.microsoft.com/' },
@@ -67,8 +83,9 @@ export const LANGUAGES = {
 };
 
 export const DEFAULT_SETTINGS = Object.freeze({
-    searchEngine: 'google',
+    searchEngine: IS_CHROME_STORE_BUILD ? 'browser' : 'google',
     googleSuggestions: true, // Suggestions from the chosen search engine (the name predates the engine choice).
+    suggestionSource: 'none', // Used instead of googleSuggestions when searchEngine is 'browser'.
     historyOnFocus: true,
     aiAssistant: 'gemini',
     quickLinksCount: 8,
@@ -88,6 +105,7 @@ const listeners = new Set();
 function isValid(key, value) {
     if (!(key in DEFAULT_SETTINGS) || typeof value !== typeof DEFAULT_SETTINGS[key]) return false;
     if (key === 'searchEngine') return value in SEARCH_ENGINES;
+    if (key === 'suggestionSource') return value in SUGGESTION_SOURCES;
     if (key === 'aiAssistant') return value in AI_ASSISTANTS;
     if (key === 'accentMode') return value in ACCENT_MODES;
     if (key === 'language') return value in LANGUAGES;
@@ -156,8 +174,15 @@ export function getSearchEngine() {
     return SEARCH_ENGINES[settings.searchEngine];
 }
 
-/** Whether the extension may read suggestions from the chosen search engine. */
-export async function hasSuggestPermission(engine = getSearchEngine()) {
+/** The engine to get suggestions from, or null if they are turned off. */
+export function getSuggestionEngine() {
+    const engine = getSearchEngine();
+    if (engine.suggestUrl) return settings.googleSuggestions ? engine : null;
+    return settings.suggestionSource === 'none' ? null : SEARCH_ENGINES[settings.suggestionSource];
+}
+
+/** Whether the extension may read suggestions from an engine. */
+export async function hasSuggestPermission(engine) {
     try {
         return await chrome.permissions.contains({ origins: [engine.suggestPermission] });
     } catch {

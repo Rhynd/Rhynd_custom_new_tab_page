@@ -30,7 +30,7 @@ A clean new tab page with smart search, customisable shortcuts, recently closed 
 Replace the default new tab page with a clean, dark start page with gold accents and a wallpaper shot in Star Citizen (or your own image).
 
 SEARCH
-• Search with your favourite search engine (five to choose from), or type an address directly.
+• Search with your browser's own search engine or one of five others, or type an address directly.
 • Suggestions combine your bookmarks, your history and your search engine's suggestions, with matching text in bold.
 • History is ranked by how often and how recently you visit a site, and pages from the same site are grouped together.
 • Start typing a site you use often and its address is completed for you, like in the address bar.
@@ -81,7 +81,7 @@ Une page Nouvel onglet épurée, avec recherche intelligente, raccourcis personn
 Remplacez la page Nouvel onglet par défaut par une page d’accueil sombre et épurée, aux accents dorés, avec un fond d’écran pris dans Star Citizen (ou votre propre image).
 
 RECHERCHE
-• Recherchez avec votre moteur de recherche préféré (cinq au choix), ou saisissez directement une adresse.
+• Recherchez avec le moteur de recherche de votre navigateur ou l’un des cinq autres proposés, ou saisissez directement une adresse.
 • Les suggestions combinent vos favoris, votre historique et les suggestions de votre moteur de recherche, avec le texte correspondant en gras.
 • L’historique est classé selon la fréquence et la date de vos visites, et les pages d’un même site sont regroupées.
 • Commencez à taper un site que vous utilisez souvent : son adresse est complétée pour vous, comme dans la barre d’adresse.
@@ -108,7 +108,7 @@ nouvel onglet, page d’accueil, page de démarrage, recherche, raccourcis, star
 
 ## What's new (for the submission notes)
 
-See `CHANGELOG.md`, version 2.0.
+See `CHANGELOG.md`, version 2.1.
 
 ## Notes for certification
 
@@ -121,6 +121,7 @@ Permissions:
 *   `favicon`: site icons for shortcuts and suggestions, from the browser's local icon cache.
 *   `sessions`: the "Recently closed" list, so closed tabs can be reopened.
 *   `tabs`: needed for the "Recently closed" list to get the titles and addresses of closed tabs (the browser leaves them out otherwise), and to check whether the current tab is a new tab page when the toolbar button is clicked (to open the settings there). Other open tabs are not read or tracked.
+*   `search`: searching with the browser's own search engine, when the user chooses "Browser default" in the settings.
 *   `storage` / `unlimitedStorage`: settings, custom shortcuts and the user's own background image (stored locally in IndexedDB; `unlimitedStorage` prevents the browser from evicting the saved background under storage pressure).
 *   Host permission `https://suggestqueries.google.com/*`: fetching Google search suggestions while typing (Google is the default search engine; suggestions can be turned off in the settings).
-*   Optional host permissions for `api.bing.com`, `duckduckgo.com/ac/`, `search.brave.com/api/suggest` and `ac.ecosia.org`: requested only when the user chooses that search engine in the settings, to fetch its suggestions instead of Google's.
+*   Optional host permissions for `api.bing.com`, `duckduckgo.com/ac/`, `search.brave.com/api/suggest` and `ac.ecosia.org`: requested only when the user chooses that search engine, or its suggestions, in the settings, to fetch its suggestions instead of Google's.

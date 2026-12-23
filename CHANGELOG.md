@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1
+
+*   **Search with the browser's own search engine**: a new "Browser default" choice in the settings, with a separate choice of where search suggestions come from (or none).
+*   **Chrome version**, where "Browser default" is the default. The Edge version still starts with Google.
+
 ## 2.0
 
 ### New

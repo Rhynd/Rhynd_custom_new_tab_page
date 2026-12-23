@@ -1,6 +1,6 @@
 # Privacy Policy for Rhynd's Custom New Tab Page
 
-**Last Updated:** `11/12/2026`
+**Last Updated:** `23/12/2026`
 
 Thank you for using Rhynd's Custom New Tab Page. This privacy policy explains what information the extension accesses and how it is used. Your privacy is important to us, and this extension is designed to be as transparent as possible.
 
@@ -44,11 +44,13 @@ Certain features require sending data to external services. This is limited to w
 
 1.  **Search Suggestions**:
     *   **What is sent?** The text you type into the search bar. No cookies or other information are sent with it.
-    *   **Where is it sent?** To the suggestion service of the search engine you choose in the settings: Google (`suggestqueries.google.com`, the default), Bing (`api.bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ac.ecosia.org`). For engines other than Google, your browser first asks for your permission; if you decline, nothing is sent.
+    *   **"Browser default" search engine (the default in the Chrome Web Store version):** nothing you type is sent for suggestions unless you choose where they come from in the settings. In the Chrome Web Store version, your browser asks for your permission first, including for Google.
+    *   **Where is it sent?** To the suggestion service of the search engine (or, with "Browser default", the suggestion source) you choose in the settings: Google (`suggestqueries.google.com`, the default), Bing (`api.bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ac.ecosia.org`). For engines other than Google, your browser first asks for your permission; if you decline, nothing is sent.
     *   **Why?** To fetch real-time search suggestions, similar to how the browser's address bar works. You can turn this off in the settings panel, in which case nothing you type is sent until you submit a search.
 
 2.  **Search Execution**:
     *   **What is sent?** Your search query.
+    *   **"Browser default" search engine:** the query is handed to your browser (`search` permission), which searches with the search engine set in the browser's own settings.
     *   **Where is it sent?** To the search engine you choose in the settings: Google Search (`google.com`, the default), Bing (`bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ecosia.org`).
     *   **Why?** To perform a search when you submit the search form.
 
@@ -57,6 +59,10 @@ Certain features require sending data to external services. This is limited to w
     *   **Where is it sent?** To the assistant you choose in the settings: Google Gemini (`gemini.google.com`, the default), Microsoft Copilot (`copilot.microsoft.com`), ChatGPT (`chatgpt.com`) or Claude (`claude.ai`). The button can also be hidden.
     *   **Why?** To provide a convenient shortcut to an AI chat service.
 
+
+## Limited Use
+
+The use of information received from browser APIs will adhere to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use), including the Limited Use requirements.
 
 ## Data Security
 
