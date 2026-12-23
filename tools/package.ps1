@@ -1,7 +1,7 @@
 # Builds the extension for testing and for the Edge Add-ons store and the Chrome Web Store.
 #
 #   dist\unpacked\                                Edge: only the files the extension needs (for "Load unpacked").
-#   dist\NewTab_Extension-<version>.zip           Edge: the package to upload in Microsoft Partner Center.
+#   dist\NewTab_Extension-<version>-edge.zip      Edge: the package to upload in Microsoft Partner Center.
 #   dist\unpacked-chrome\                         Chrome: the same, for "Load unpacked".
 #   dist\NewTab_Extension-<version>-chrome.zip    Chrome: the package to upload in the Chrome Web Store dashboard.
 #
@@ -83,5 +83,5 @@ function Build-Package([string]$unpacked, [string]$zipPath, [bool]$forChrome) {
 }
 
 Write-Host "Version $version"
-Build-Package (Join-Path $dist 'unpacked') (Join-Path $dist "NewTab_Extension-$version.zip") $false
+Build-Package (Join-Path $dist 'unpacked') (Join-Path $dist "NewTab_Extension-$version-edge.zip") $false
 Build-Package (Join-Path $dist 'unpacked-chrome') (Join-Path $dist "NewTab_Extension-$version-chrome.zip") $true

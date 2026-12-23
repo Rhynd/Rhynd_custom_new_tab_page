@@ -6,7 +6,7 @@ Text and assets to paste into [Microsoft Partner Center](https://partner.microso
 
 ## Package
 
-Upload `dist\NewTab_Extension-<version>.zip`, built with `tools\package.ps1`.
+Upload `dist\NewTab_Extension-<version>-edge.zip`, built with `tools\package.ps1`.
 
 ## Properties
 
