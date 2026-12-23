@@ -68,6 +68,7 @@ const evaluate = async (expression) => {
 
 await send('Page.enable');
 await send('Runtime.enable');
+await send('Emulation.setFocusEmulationEnabled', { enabled: true }); // The page closes the suggestions when it loses focus.
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
 
 /** Loads the page with the given settings (and language), runs `setup`, then saves a screenshot. */
