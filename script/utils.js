@@ -72,7 +72,7 @@ export function toNavigableUrl(input) {
     return `https://${text}`;
 }
 
-/** Searches with the browser's own search engine (Chrome Web Store build only). */
+/** Searches with the browser's own search engine. */
 async function searchWithBrowser(text, inNewTab) {
     if (!inNewTab) return chrome.search.query({ text, disposition: 'CURRENT_TAB' });
     // Disposition NEW_TAB would switch to the new tab; open one in the background like the other engines do.

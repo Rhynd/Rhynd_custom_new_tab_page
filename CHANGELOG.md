@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1
+
+*   **Search with the browser's own search engine**: a new "Browser default" choice in the settings, with a separate choice of where search suggestions come from (or none).
+*   **Chrome version**, where "Browser default" is the default. The Edge version still starts with Google.
+
 ## 2.0
 
 ### New
@@ -14,7 +19,6 @@
 *   **French translation**, with a language setting (automatic by default).
 *   Shortcuts can also point to `edge://` and `file://` addresses.
 *   Extension icons.
-*   **Chrome version**: searches with the browser's own search engine by default; the other search engines can still be chosen in the settings.
 
 ### Improved
 

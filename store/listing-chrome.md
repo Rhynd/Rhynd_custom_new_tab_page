@@ -22,7 +22,7 @@ Replace the default new tab page with a clean, dark start page with gold accents
 
 SEARCH
 • Search with your browser's own search engine, or type an address directly. You can also choose another search engine in the settings.
-• Suggestions combine your bookmarks and your history (plus search suggestions, if you choose a search engine in the settings), with matching text in bold.
+• Suggestions combine your bookmarks and your history (plus search suggestions, if you turn them on in the settings), with matching text in bold.
 • History is ranked by how often and how recently you visit a site, and pages from the same site are grouped together.
 • Start typing a site you use often and its address is completed for you, like in the address bar.
 • Remove a page, or all history for a site, straight from the suggestions, with Undo if you change your mind.
@@ -40,7 +40,7 @@ ALSO
 • Available in English and French.
 
 PRIVACY
-Everything stays in your browser. The extension has no servers and collects nothing. By default, nothing you type is sent anywhere until you search. If you choose a search engine in the settings, what you type is sent to it for suggestions, which you can turn off.
+Everything stays in your browser. The extension has no servers and collects nothing. By default, nothing you type is sent anywhere until you search. If you turn on search suggestions, or choose another search engine, what you type is sent to the search engine you chose to get suggestions. You can turn them off at any time.
 
 ### Description (French)
 
@@ -48,7 +48,7 @@ Remplacez la page Nouvel onglet par défaut par une page d’accueil sombre et �
 
 RECHERCHE
 • Recherchez avec le moteur de recherche de votre navigateur, ou saisissez directement une adresse. Vous pouvez aussi choisir un autre moteur dans les paramètres.
-• Les suggestions combinent vos favoris et votre historique (et des suggestions de recherche, si vous choisissez un moteur dans les paramètres), avec le texte correspondant en gras.
+• Les suggestions combinent vos favoris et votre historique (et des suggestions de recherche, si vous les activez dans les paramètres), avec le texte correspondant en gras.
 • L’historique est classé selon la fréquence et la date de vos visites, et les pages d’un même site sont regroupées.
 • Commencez à taper un site que vous utilisez souvent : son adresse est complétée pour vous, comme dans la barre d’adresse.
 • Supprimez une page, ou tout l’historique d’un site, directement depuis les suggestions, avec la possibilité d’annuler.
@@ -66,7 +66,7 @@ ET AUSSI
 • Disponible en français et en anglais.
 
 CONFIDENTIALITÉ
-Tout reste dans votre navigateur. L’extension n’a pas de serveur et ne collecte rien. Par défaut, rien de ce que vous tapez n’est envoyé avant que vous lanciez une recherche. Si vous choisissez un moteur de recherche dans les paramètres, ce que vous tapez lui est envoyé pour obtenir des suggestions, que vous pouvez désactiver.
+Tout reste dans votre navigateur. L’extension n’a pas de serveur et ne collecte rien. Par défaut, rien de ce que vous tapez n’est envoyé avant que vous lanciez une recherche. Si vous activez les suggestions de recherche, ou choisissez un autre moteur, ce que vous tapez est envoyé au moteur choisi pour obtenir des suggestions. Vous pouvez les désactiver à tout moment.
 
 ## Privacy tab
 
@@ -85,7 +85,7 @@ Replaces the new tab page with a customisable start page: a search bar, shortcut
 *   `sessions`: Shows the "Recently closed" list and reopens a closed tab or window when the user clicks it.
 *   `tabs`: Gets the titles and addresses of recently closed tabs, and checks whether the current tab is the new tab page when the toolbar button is clicked, to open the settings there. Other open tabs are not read or tracked.
 *   `search`: Sends searches from the new tab page to the browser's default search engine, respecting the user's search settings.
-*   Host permissions (all optional): Requested only if the user chooses another search engine in the settings, to fetch that engine's suggestions while they type. Not used with the default setting.
+*   Host permissions (all optional): Requested only if the user turns on search suggestions or chooses another search engine in the settings, to fetch suggestions from the engine they chose while they type. Not used with the default setting.
 
 **Remote code:** No, I am not using remote code.
 

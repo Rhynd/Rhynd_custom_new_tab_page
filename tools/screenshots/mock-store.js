@@ -132,7 +132,8 @@
     };
     // The Chrome Web Store build (?chrome) searches with the browser's own engine and asks for Google's suggestions too.
     const chromeStore = new URLSearchParams(location.search).has('chrome');
-    if (chromeStore) window.chrome.search = { query: api((o) => record('search.query', o)) };
+    window.chrome.search = { query: api((o) => record('search.query', o)) };
+    window.chrome.runtime.getManifest = () => (chromeStore ? {} : { host_permissions: ['https://suggestqueries.google.com/*'] });
     window.__mock.granted = new Set(chromeStore ? [] : ['https://suggestqueries.google.com/*']);
     window.__mock.permissionAnswer = true;
     window.__mock.sendMessage = (msg) => new Promise(res => { let answered = false; for (const f of window.chrome.runtime.onMessage._l) f(msg, {}, (r) => { answered = true; res(r); }); if (!answered) res(undefined); });

@@ -5,9 +5,9 @@
 #   dist\unpacked-chrome\                         Chrome: the same, for "Load unpacked".
 #   dist\NewTab_Extension-<version>-chrome.zip    Chrome: the package to upload in the Chrome Web Store dashboard.
 #
-# The code is the same in both. The Chrome manifest adds the `search` permission, which makes the browser's own
-# search engine the default (a Chrome Web Store rule for new tab pages, see script\settings.js), and only asks for
-# access to Google's suggestions when the user chooses Google.
+# The code is the same in both. The Chrome manifest only asks for access to Google's suggestions when the user
+# chooses Google. settings.js recognises the Chrome version by that, and makes the browser's own search engine the
+# default there (a Chrome Web Store rule for new tab pages).
 #
 # Usage, from the project root:  powershell -ExecutionPolicy Bypass -File tools\package.ps1
 
@@ -57,8 +57,7 @@ function Build-Package([string]$unpacked, [string]$zipPath, [bool]$forChrome) {
 
     if ($forChrome) {
         $chromeManifest = Get-Content -Raw -Encoding UTF8 -Path (Join-Path $root 'manifest.json') | ConvertFrom-Json
-        $chromeManifest.permissions = @($chromeManifest.permissions) + 'search'
-        $chromeManifest.optional_host_permissions = @($chromeManifest.host_permissions) + @($chromeManifest.optional_host_permissions)
+            $chromeManifest.optional_host_permissions = @($chromeManifest.host_permissions) + @($chromeManifest.optional_host_permissions)
         $chromeManifest.PSObject.Properties.Remove('host_permissions')
         # Without a byte order mark, which Windows PowerShell's Set-Content would add.
         [System.IO.File]::WriteAllText((Join-Path $unpacked 'manifest.json'), ($chromeManifest | ConvertTo-Json -Depth 10))

@@ -44,13 +44,13 @@ Certain features require sending data to external services. This is limited to w
 
 1.  **Search Suggestions**:
     *   **What is sent?** The text you type into the search bar. No cookies or other information are sent with it.
-    *   **Chrome Web Store version:** by default, searches use your browser's own search engine and nothing you type is sent for suggestions. This only applies if you choose one of the search engines below in the settings, and your browser asks for your permission first, including for Google.
-    *   **Where is it sent?** To the suggestion service of the search engine you choose in the settings: Google (`suggestqueries.google.com`, the default), Bing (`api.bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ac.ecosia.org`). For engines other than Google, your browser first asks for your permission; if you decline, nothing is sent.
+    *   **"Browser default" search engine (the default in the Chrome Web Store version):** nothing you type is sent for suggestions unless you choose where they come from in the settings. In the Chrome Web Store version, your browser asks for your permission first, including for Google.
+    *   **Where is it sent?** To the suggestion service of the search engine (or, with "Browser default", the suggestion source) you choose in the settings: Google (`suggestqueries.google.com`, the default), Bing (`api.bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ac.ecosia.org`). For engines other than Google, your browser first asks for your permission; if you decline, nothing is sent.
     *   **Why?** To fetch real-time search suggestions, similar to how the browser's address bar works. You can turn this off in the settings panel, in which case nothing you type is sent until you submit a search.
 
 2.  **Search Execution**:
     *   **What is sent?** Your search query.
-    *   **Chrome Web Store version:** by default, the query is handed to your browser (`search` permission), which searches with the search engine set in the browser's own settings.
+    *   **"Browser default" search engine:** the query is handed to your browser (`search` permission), which searches with the search engine set in the browser's own settings.
     *   **Where is it sent?** To the search engine you choose in the settings: Google Search (`google.com`, the default), Bing (`bing.com`), DuckDuckGo (`duckduckgo.com`), Brave Search (`search.brave.com`) or Ecosia (`ecosia.org`).
     *   **Why?** To perform a search when you submit the search form.
 

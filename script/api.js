@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { displaySuggestions, clearSuggestions } from './ui.js';
-import { settings, getSearchEngine, hasSuggestPermission } from './settings.js';
+import { settings, getSuggestionEngine, hasSuggestPermission } from './settings.js';
 import { scoreHistoryItem, findInlineCompletion, applyInlineCompletion } from './autocomplete.js';
 import { isPendingDeletion } from './history.js';
 
@@ -119,9 +119,8 @@ export async function fetchSuggestions(query) {
     const signal = state.abortController.signal;
 
     const fetchEngineSuggestions = async () => {
-        if (!settings.googleSuggestions) return [];
-        const engine = getSearchEngine();
-        if (!engine.suggestUrl) return [];
+        const engine = getSuggestionEngine();
+        if (!engine) return [];
         // Without permission the browser would still send the request (and only hide the answer), so don't send it.
         if (!(await hasSuggestPermission(engine))) return [];
         try {

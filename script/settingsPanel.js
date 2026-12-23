@@ -1,9 +1,10 @@
-import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, hasSuggestPermission, SEARCH_ENGINES, AI_ASSISTANTS, ACCENT_MODES, LANGUAGES } from './settings.js';
+import { settings, updateSettings, resetSettings, onSettingsChanged, getSearchEngine, getSuggestionEngine, hasSuggestPermission, SEARCH_ENGINES, SUGGESTION_SOURCES, AI_ASSISTANTS, ACCENT_MODES, LANGUAGES } from './settings.js';
 import { t, onLanguageChanged } from './i18n.js';
 import { setCustomBackground, resetBackground, hasCustomBackground, onBackgroundChanged } from './backgroundManager.js';
 
 const SELECT_OPTIONS = {
     searchEngine: SEARCH_ENGINES,
+    suggestionSource: SUGGESTION_SOURCES,
     aiAssistant: AI_ASSISTANTS,
     accentMode: ACCENT_MODES,
     language: LANGUAGES
@@ -77,17 +78,15 @@ function syncControls(dialog) {
 /** Names the chosen engine in the suggestions setting, and says if the browser hasn't allowed its suggestions. */
 async function syncSuggestionsInfo(dialog) {
     const engine = getSearchEngine();
-    // The browser's own engine has no suggestions to offer (see settings.js), so there's nothing to turn on or off.
+    // With the browser's own engine, a menu to choose where suggestions come from replaces the on/off setting.
     dialog.querySelector('[data-setting="googleSuggestions"]').closest('.setting-row').hidden = !engine.suggestUrl;
-    if (!engine.suggestUrl) {
-        dialog.querySelector('#suggestions-status').textContent = '';
-        return;
-    }
+    dialog.querySelector('[data-setting="suggestionSource"]').closest('.setting-row').hidden = Boolean(engine.suggestUrl);
     dialog.querySelector('#suggestions-label').textContent = t('showSuggestions', { engine: engine.name });
-    const allowed = !settings.googleSuggestions || await hasSuggestPermission(engine);
+    const source = getSuggestionEngine();
+    const allowed = !source || await hasSuggestPermission(source);
     dialog.querySelector('#suggestions-status').textContent = allowed
         ? ''
-        : t('suggestionsPermission', { engine: engine.name });
+        : t('suggestionsPermission', { engine: source.name });
 }
 
 /**
@@ -130,6 +129,7 @@ function bindControls(dialog) {
             // Choosing an engine, or turning suggestions on, asks for permission to read that engine's suggestions.
             let permissionRequest;
             if (key === 'searchEngine' && settings.googleSuggestions) permissionRequest = requestSuggestPermission(value);
+            if (key === 'suggestionSource') permissionRequest = requestSuggestPermission(value);
             if (key === 'googleSuggestions' && value) permissionRequest = requestSuggestPermission(settings.searchEngine);
 
             await updateSettings({ [key]: value });
