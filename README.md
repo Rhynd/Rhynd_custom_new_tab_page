@@ -2,15 +2,17 @@
 
 This is a browser extension that overrides the default new tab page with a custom, feature-rich start page. It is designed with a dark, clean aesthetic inspired by Chrome's "Citron" theme and features a background from the game Star Citizen.
 
+**Get it for [Google Chrome](https://chromewebstore.google.com/detail/ipccmhpfjeahlfmiicoddembabeaplif) or [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/rhynds-custom-new-tab-pa/iapagninkmhggolbkonhbjpdhmhoennj).**
+
 ![Screenshot of the New Tab Page](store/screenshots/en/1-new-tab.png)
 
 More screenshots (suggestions, shortcut menu, settings, accent colour), in English and French: [`store/screenshots`](store/screenshots).
 
 ## Features
 
-*   **Unified Search Bar**: Search with your chosen engine (Google by default) or type a URL directly. The input field automatically detects whether your query is a search term or a web address.
+*   **Unified Search Bar**: Search with your chosen engine or type a URL directly. The input field automatically detects whether your query is a search term or a web address.
 *   **Dynamic Suggestions**: As you type, a dropdown appears with a combined list of:
-    *   **Search Suggestions**: Real-time suggestions from your chosen search engine (can be turned off in settings). For engines other than Google, the browser asks for permission the first time.
+    *   **Search Suggestions**: Real-time suggestions from your chosen search engine (can be turned off in settings). The browser asks for permission the first time you choose an engine's suggestions (except Google's on Edge).
     *   **Browser Bookmarks**: Your saved bookmarks appear for quick access.
     *   **Browser History**: Matching pages from your browsing history.
     *   **Grouped History**: History items from the same domain are grouped into a single, expandable entry for a cleaner look.
@@ -25,12 +27,13 @@ More screenshots (suggestions, shortcut menu, settings, accent colour), in Engli
 *   **Full Keyboard Accessibility**: Navigate and control the entire new tab page using only your keyboard.
 *   **Modern & Responsive Design**: A clean, dark theme that is easy on the eyes, with a layout that works well on different screen sizes.
 *   **Settings Panel**: Hover over the bottom-right corner (or Tab to it) to reveal the settings button, or click the extension in the browser's Extensions menu (pin it to get a toolbar button). From there you can:
-    *   Choose the search engine (Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button.
+    *   Choose the search engine (the browser's own, Google, Bing, DuckDuckGo, Brave Search or Ecosia) and the AI assistant button. The default is Google on Edge, and the browser's own engine on Chrome.
+    *   With the browser's own engine, choose where search suggestions come from (none by default).
     *   Turn search suggestions, or recent history when focusing the search bar, on or off.
     *   Set how many shortcuts are shown, and show or hide recently closed tabs.
     *   Upload your own background image or go back to the default Star Citizen wallpaper, and dim or blur the background.
     *   Change the accent colour: the default gold, a colour of your choice, or one matched to the background image.
-    *   Choose the language: English or French (automatic by default, following Edge's language).
+    *   Choose the language: English or French (automatic by default, following the browser's language).
 
     Settings are saved with `chrome.storage.sync`, so they follow your browser profile if sync is on.
 
@@ -65,14 +68,17 @@ The new tab page is designed to be fully navigable with your keyboard.
 *   **HTML5**: For the page structure.
 *   **CSS3**: For all custom styling, including Flexbox, Grid, and custom properties.
 *   **JavaScript (ES6+)**: For all interactive logic, including:
-    *   Fetching data from `chrome.*` APIs (`topSites`, `history`, `bookmarks`, `sessions`, `storage`).
+    *   Fetching data from `chrome.*` APIs (`topSites`, `history`, `bookmarks`, `sessions`, `search`, `storage`).
     *   Making `fetch` requests to the chosen search engine's suggestion endpoint.
     *   DOM manipulation to dynamically render suggestions and links.
     *   Event handling for a responsive user experience.
 
 ## Availability
 
-The extension is available on [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/rhynds-custom-new-tab-pa/iapagninkmhggolbkonhbjpdhmhoennj)
+The extension is available on:
+
+*   [Chrome Web Store](https://chromewebstore.google.com/detail/ipccmhpfjeahlfmiicoddembabeaplif)
+*   [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/rhynds-custom-new-tab-pa/iapagninkmhggolbkonhbjpdhmhoennj)
 
 ## Installation (Manual)
 
@@ -89,4 +95,4 @@ To install and use this extension locally, you need to load it as an unpacked ex
 4.  **Load Unpacked**: Click the "Load unpacked" button that appears.
 5.  **Select Folder**: In the file selection dialog, navigate to and select the root folder of this project (the one containing `manifest.json`).
 
-The extension should now be installed. Open a new tab to see it in action! After changing the code, click **Reload** on the extension's card in `edge://extensions` and open a new tab.
+The extension should now be installed. Open a new tab to see it in action! After changing the code, click **Reload** on the extension's card on the extensions page and open a new tab.
